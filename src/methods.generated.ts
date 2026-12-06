@@ -452,6 +452,13 @@ export interface YoutubeHashtagParams {
   type?: string;
 }
 
+export interface YoutubePlaylistParams {
+  /** A playlist id like PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI, or a youtube.com link with list= in it. */
+  playlist_id?: string;
+  /** The continuation_token from the previous page's response. */
+  continuation?: string;
+}
+
 export interface YoutubePostParams {
   /** A youtube.com/post/<id> link, or a channel's community link with ?lb=<id>. */
   url?: string;
@@ -517,7 +524,7 @@ export interface YoutubeVideoSponsorsParams {
   url: string;
 }
 
-/** One method per API endpoint (64). Each returns the answer's `data`. */
+/** One method per API endpoint (65). Each returns the answer's `data`. */
 export abstract class Methods {
   protected abstract request<T>(path: string, query: object, options?: RequestOptions): Promise<T>;
 
@@ -796,6 +803,11 @@ export abstract class Methods {
     return this.request<T>("/youtube/hashtag", params, options);
   }
 
+  /** The videos in a YouTube playlist: position, id, title, channel, views, length and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send playlist_id or continuation. A playlist that does not exist or is private returns 404 and is not charged. Each page is one call, charged separately. */
+  youtubePlaylist<T = any>(params: YoutubePlaylistParams = {}, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/youtube/playlist", params, options);
+  }
+
   /** One YouTube community post: text, links, date, exact like and comment counts, attached images, video or poll, and its author. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or id. */
   youtubePost<T = any>(params: YoutubePostParams = {}, options?: RequestOptions): Promise<T> {
     return this.request<T>("/youtube/post", params, options);
@@ -843,7 +855,7 @@ export abstract class Methods {
 }
 
 /** Every endpoint's method name, for tests and tooling. */
-export const METHOD_NAMES = ["accountCredits","amazonBestSellersViewer","amazonKeywordTool","amazonOffers","amazonProductSearch","appleProduct","appStoreReviewsViewer","appStoreSearch","domainAgeChecker","domainAuthorityChecker","emailVerifier","googleAdsAds","googleAdsAdvertisers","googleAutocomplete","googleFinance","googleFlights","googleHotels","googleMapsBusinessSearch","googleMapsPhotos","googleMapsPlace","googleMapsReviews","googleNewsSearch","googlePatentDetails","googlePatents","googlePlayApp","googlePlayReviews","googlePlaySearch","googleScholarAuthor","googleTrendsAutocomplete","googleTrendsExplorer","instagramHighlightViewer","instagramProfileViewer","instagramUsernameChecker","snapchatProfileViewer","tiktokEngagementRateCalculator","tiktokProfileViewer","tiktokTranscript","tiktokUsernameChecker","walmartKeywordTool","walmartProduct","walmartProductSearch","walmartReviews","websiteTrafficChecker","xVideoTranscript","youtubeBannerDownloader","youtubeChannelIdFinder","youtubeChannelPlaylists","youtubeChannelPosts","youtubeChannelSearch","youtubeChannelVideos","youtubeChannelViewer","youtubeCommentExtractor","youtubeCommentReplies","youtubeFrames","youtubeHashtag","youtubePost","youtubeSearch","youtubeSearchSuggestions","youtubeShortsTrending","youtubeTagExtractor","youtubeTranscript","youtubeTranscriptLanguages","youtubeVideoDislikes","youtubeVideoSponsors"] as const;
+export const METHOD_NAMES = ["accountCredits","amazonBestSellersViewer","amazonKeywordTool","amazonOffers","amazonProductSearch","appleProduct","appStoreReviewsViewer","appStoreSearch","domainAgeChecker","domainAuthorityChecker","emailVerifier","googleAdsAds","googleAdsAdvertisers","googleAutocomplete","googleFinance","googleFlights","googleHotels","googleMapsBusinessSearch","googleMapsPhotos","googleMapsPlace","googleMapsReviews","googleNewsSearch","googlePatentDetails","googlePatents","googlePlayApp","googlePlayReviews","googlePlaySearch","googleScholarAuthor","googleTrendsAutocomplete","googleTrendsExplorer","instagramHighlightViewer","instagramProfileViewer","instagramUsernameChecker","snapchatProfileViewer","tiktokEngagementRateCalculator","tiktokProfileViewer","tiktokTranscript","tiktokUsernameChecker","walmartKeywordTool","walmartProduct","walmartProductSearch","walmartReviews","websiteTrafficChecker","xVideoTranscript","youtubeBannerDownloader","youtubeChannelIdFinder","youtubeChannelPlaylists","youtubeChannelPosts","youtubeChannelSearch","youtubeChannelVideos","youtubeChannelViewer","youtubeCommentExtractor","youtubeCommentReplies","youtubeFrames","youtubeHashtag","youtubePlaylist","youtubePost","youtubeSearch","youtubeSearchSuggestions","youtubeShortsTrending","youtubeTagExtractor","youtubeTranscript","youtubeTranscriptLanguages","youtubeVideoDislikes","youtubeVideoSponsors"] as const;
 
 export interface EndpointParam {
   name: string;
@@ -2061,6 +2073,25 @@ export const ENDPOINTS: readonly Endpoint[] = [
         "name": "type",
         "required": false,
         "description": "videos or shorts. Defaults to videos."
+      }
+    ]
+  },
+  {
+    "name": "youtubePlaylist",
+    "path": "/youtube/playlist",
+    "summary": "YouTube Playlist API",
+    "description": "The videos in a YouTube playlist: position, id, title, channel, views, length and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send playlist_id or continuation. A playlist that does not exist or is private returns 404 and is not charged. Each page is one call, charged separately.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "playlist_id",
+        "required": false,
+        "description": "A playlist id like PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI, or a youtube.com link with list= in it."
+      },
+      {
+        "name": "continuation",
+        "required": false,
+        "description": "The continuation_token from the previous page's response."
       }
     ]
   },
