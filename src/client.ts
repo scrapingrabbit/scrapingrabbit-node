@@ -32,28 +32,59 @@ export class ScrapingRabbitError extends Error {
   }
 }
 
-const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const backoff = (attempt: number) => Math.min(1000 * 2 ** attempt, MAX_WAIT_MS);
+
+/** Waits `ms`, or rejects with the signal's reason the moment it aborts. */
+function sleep(ms: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) return reject(signal.reason);
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(signal?.reason);
+    };
+    const timer = setTimeout(() => {
+      signal?.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
+}
 
 /** Milliseconds to wait before retrying, or undefined to give up. Refusals (4xx other than 429) are final. */
 function retryDelay(error: ScrapingRabbitError, attempt: number): number | undefined {
   if (error.code === "NETWORK_ERROR") return backoff(attempt);
-  if (error.status === 429) return Math.min(error.retryAfter !== undefined ? error.retryAfter * 1000 : backoff(attempt), MAX_WAIT_MS);
-  if (error.status !== undefined && error.status >= 500) return backoff(attempt);
+  if (error.status === 429) {
+    if (error.retryAfter === undefined) return backoff(attempt);
+    // Retrying sooner than the server asked only earns another 429; past our cap, the caller decides.
+    return error.retryAfter * 1000 <= MAX_WAIT_MS ? error.retryAfter * 1000 : undefined;
+  }
+  // A 504 means a slow route already used its full time at the gateway, so repeating it rarely helps.
+  if (error.status !== undefined && error.status >= 500 && error.status !== 504) return backoff(attempt);
   return undefined;
 }
 
-/** Aborts when either signal does (AbortSignal.any needs Node 20.3; this package supports Node 18). */
-function eitherSignal(a: AbortSignal, b: AbortSignal): AbortSignal {
+/**
+ * Aborts when either signal does (AbortSignal.any needs Node 20.3; this package supports Node 18).
+ * Call `cleanup` when done, or a signal reused across calls collects one listener per call.
+ */
+function eitherSignal(a: AbortSignal, b: AbortSignal): { signal: AbortSignal; cleanup: () => void } {
   const controller = new AbortController();
+  const added: Array<[AbortSignal, () => void]> = [];
   for (const source of [a, b]) {
     if (source.aborted) {
       controller.abort(source.reason);
       break;
     }
-    source.addEventListener("abort", () => controller.abort(source.reason), { once: true });
+    const onAbort = () => controller.abort(source.reason);
+    source.addEventListener("abort", onAbort, { once: true });
+    added.push([source, onAbort]);
   }
-  return controller.signal;
+  return {
+    signal: controller.signal,
+    cleanup: () => {
+      for (const [source, onAbort] of added) source.removeEventListener("abort", onAbort);
+    },
+  };
 }
 
 function readEnvKey(): string | undefined {
@@ -61,12 +92,13 @@ function readEnvKey(): string | undefined {
   return env?.SCRAPINGRABBIT_API_KEY;
 }
 
-async function unwrap<T>(response: Response): Promise<T> {
+/** The envelope's `data` for a success, otherwise a ScrapingRabbitError. `text` is the fully read body. */
+function unwrap<T>(response: Response, text: string): T {
   let body: unknown;
   try {
-    body = await response.json();
+    body = JSON.parse(text);
   } catch {
-    body = undefined;
+    body = undefined; // not JSON (for example a proxy's HTML error page)
   }
   const envelope = body !== null && typeof body === "object" ? (body as { success?: boolean; data?: unknown; code?: unknown; message?: unknown }) : undefined;
   if (response.ok && envelope && envelope.success !== false) {
@@ -121,25 +153,31 @@ export class ScrapingRabbit extends Methods {
         if (!(error instanceof ScrapingRabbitError)) throw error;
         const wait = retryDelay(error, attempt);
         if (wait === undefined || attempt >= this.#maxRetries) throw error;
-        await sleep(wait);
+        await sleep(wait, options.signal);
       }
     }
   }
 
   async #once<T>(url: URL, options: RequestOptions): Promise<T> {
-    const timeout = AbortSignal.timeout(options.timeoutMs ?? this.#timeoutMs);
-    const signal = options.signal ? eitherSignal(options.signal, timeout) : timeout;
-    let response: Response;
+    const timeoutMs = options.timeoutMs ?? this.#timeoutMs;
+    const timeout = AbortSignal.timeout(timeoutMs);
+    const combined = options.signal ? eitherSignal(options.signal, timeout) : { signal: timeout, cleanup: () => {} };
     try {
-      // The key only travels in this header, never in the URL.
-      response = await this.#fetch(url, { headers: { "x-api-key": this.#apiKey, accept: "application/json" }, signal });
-    } catch (error) {
-      if (options.signal?.aborted) throw options.signal.reason ?? error;
-      if (timeout.aborted) {
-        throw new ScrapingRabbitError(`No answer within ${options.timeoutMs ?? this.#timeoutMs} ms`, "TIMEOUT");
+      let response: Response;
+      let text: string;
+      try {
+        // The key only travels in this header, never in the URL.
+        response = await this.#fetch(url, { headers: { "x-api-key": this.#apiKey, accept: "application/json" }, signal: combined.signal });
+        // Read the body under the same signal, so a cancel or timeout mid-download is reported as such.
+        text = await response.text();
+      } catch (error) {
+        if (options.signal?.aborted) throw options.signal.reason ?? error;
+        if (timeout.aborted) throw new ScrapingRabbitError(`No answer within ${timeoutMs} ms`, "TIMEOUT");
+        throw new ScrapingRabbitError(`Could not reach the API: ${error instanceof Error ? error.message : String(error)}`, "NETWORK_ERROR");
       }
-      throw new ScrapingRabbitError(`Could not reach the API: ${error instanceof Error ? error.message : String(error)}`, "NETWORK_ERROR");
+      return unwrap<T>(response, text);
+    } finally {
+      combined.cleanup();
     }
-    return unwrap<T>(response);
   }
 }
