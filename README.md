@@ -61,6 +61,16 @@ Keep the key on your server. Anyone who can read it can spend your credits.
 
 `ScrapingRabbitError` has `.code` (for example `RATE_LIMITED`, `PAYMENT_REQUIRED`, `INVALID_PARAMETERS`, `TIMEOUT`, `NETWORK_ERROR`), `.status` and `.retryAfter` (seconds). The full list is in the [docs](https://scrapingrabbit.com/docs).
 
+## Endpoint list
+
+`ENDPOINTS` describes every endpoint (method name, path, description, credits, and its string parameters), so you can build agent tools or forms without copying the API reference:
+
+```ts
+import { ENDPOINTS } from "scrapingrabbit";
+
+for (const endpoint of ENDPOINTS) console.log(endpoint.name, endpoint.credits, endpoint.params.map((p) => p.name));
+```
+
 ## Also available
 
 [Python client](https://github.com/scrapingrabbit/scrapingrabbit-python) · [MCP server](https://github.com/scrapingrabbit/scrapingrabbit-mcp) · [Agent skill](https://github.com/scrapingrabbit/scrapingrabbit-skills) · [Examples](https://github.com/scrapingrabbit/scrapingrabbit-examples) · [LangChain](https://github.com/scrapingrabbit/langchain-scrapingrabbit) · [LlamaIndex](https://github.com/scrapingrabbit/llama-index-tools-scrapingrabbit) · [CrewAI](https://github.com/scrapingrabbit/crewai-scrapingrabbit) · [n8n and LangChain.js](https://github.com/scrapingrabbit/scrapingrabbit-integrations)
