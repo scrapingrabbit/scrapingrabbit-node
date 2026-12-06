@@ -1,6 +1,6 @@
 {
   "name": "scrapingrabbit",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Node.js and TypeScript client for the ScrapingRabbit web data API: YouTube transcripts and comments, TikTok, Instagram, X, Amazon, Google and SEO data. Typed, zero dependencies.",
   "type": "module",
   "main": "./dist/cjs/index.js",
