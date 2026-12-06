@@ -1,0 +1,64 @@
+{
+  "name": "scrapingrabbit",
+  "version": "0.1.0",
+  "description": "Node.js and TypeScript client for the ScrapingRabbit web data API: YouTube transcripts and comments, TikTok, Instagram, X, Amazon, Google and SEO data. Typed, zero dependencies.",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "rm -rf dist && tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node -e \"require('fs').writeFileSync('dist/cjs/package.json', JSON.stringify({ type: 'commonjs' }))\"",
+    "test": "node --test test/client.test.mjs",
+    "prepare": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "scrapingrabbit",
+    "scraping",
+    "web-scraping",
+    "api",
+    "sdk",
+    "youtube-transcript",
+    "tiktok",
+    "instagram",
+    "twitter",
+    "amazon",
+    "seo",
+    "typescript"
+  ],
+  "homepage": "https://scrapingrabbit.com/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scrapingrabbit/scrapingrabbit-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/scrapingrabbit/scrapingrabbit-node/issues"
+  },
+  "license": "MIT",
+  "author": "ScrapingRabbit",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,30 @@
+name: Publish to npm
+
+# Push a version tag (for example after `npm version patch`) and this publishes that commit.
+# No npm token is stored: npm trusts this workflow through "trusted publishing" (OIDC), set once
+# on the package's Settings page on npmjs.com (repo scrapingrabbit/scrapingrabbit-node, workflow publish.yml).
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Tag must match package.json
+        run: |
+          PKG="v$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_NAME" != "$PKG" ]; then echo "Tag $GITHUB_REF_NAME does not match package.json $PKG"; exit 1; fi
+      # npm ci runs `prepare`, which builds dist/. The committed src/methods.generated.ts is published as is.
+      - run: npm ci
+      - run: npm test
+      - run: npm publish --access public --ignore-scripts
