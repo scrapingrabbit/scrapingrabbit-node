@@ -3,6 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
+import { getEventListeners } from "node:events";
 import { ScrapingRabbit, ScrapingRabbitError, METHOD_NAMES } from "../dist/esm/index.js";
 
 const KEY = "sr_live_test_key";
@@ -129,6 +130,69 @@ test("the caller's AbortSignal cancels the call", async () => {
   const controller = new AbortController();
   controller.abort(new Error("cancelled by caller"));
   await assert.rejects(client().accountCredits({ signal: controller.signal }), /cancelled by caller/);
+});
+
+// A server that sends headers and then never finishes the body.
+async function stallingServer() {
+  const stall = createServer((req, res) => {
+    res.writeHead(200, { "content-type": "application/json" });
+    res.write('{"success":true,');
+  });
+  await new Promise((resolve) => stall.listen(0, "127.0.0.1", resolve));
+  return { stall, url: `http://127.0.0.1:${stall.address().port}` };
+}
+const stop = (srv) => {
+  srv.closeAllConnections();
+  srv.close();
+};
+
+test("cancelling while the body downloads rejects with the caller's reason, not UNKNOWN", async () => {
+  const { stall, url } = await stallingServer();
+  try {
+    const controller = new AbortController();
+    setTimeout(() => controller.abort(new Error("cancelled mid-body")), 100);
+    await assert.rejects(new ScrapingRabbit({ apiKey: KEY, baseUrl: url }).accountCredits({ signal: controller.signal }), /cancelled mid-body/);
+  } finally {
+    stop(stall);
+  }
+});
+
+test("a timeout while the body downloads is TIMEOUT, not UNKNOWN", async () => {
+  const { stall, url } = await stallingServer();
+  try {
+    await assert.rejects(new ScrapingRabbit({ apiKey: KEY, baseUrl: url, timeoutMs: 150 }).accountCredits(), { code: "TIMEOUT" });
+  } finally {
+    stop(stall);
+  }
+});
+
+test("a reused signal does not collect abort listeners", async () => {
+  reset({ status: 200, body: { success: true, data: {} } });
+  const controller = new AbortController();
+  const c = client();
+  for (let i = 0; i < 20; i++) await c.accountCredits({ signal: controller.signal });
+  assert.equal(getEventListeners(controller.signal, "abort").length, 0);
+});
+
+test("cancelling during a retry wait stops at once", async () => {
+  reset({ status: 503, body: { success: false, code: "UNAVAILABLE", message: "down" } });
+  const controller = new AbortController();
+  setTimeout(() => controller.abort(new Error("cancelled while waiting")), 50);
+  const started = Date.now();
+  await assert.rejects(client().accountCredits({ signal: controller.signal }), /cancelled while waiting/);
+  assert.ok(Date.now() - started < 500, `took ${Date.now() - started} ms`);
+});
+
+test("a gateway 504 (slow route already used its time) is not retried", async () => {
+  reset({ status: 504, body: { success: false, code: "GATEWAY_TIMEOUT", message: "retry or use async" } });
+  await assert.rejects(client().accountCredits(), { code: "GATEWAY_TIMEOUT", status: 504 });
+  assert.equal(requests.length, 1);
+});
+
+test("a Retry-After longer than 30 s is handed to the caller instead of retrying early", async () => {
+  reset({ status: 429, body: { success: false, code: "RATE_LIMITED", message: "slow down" }, headers: { "retry-after": "120" } });
+  await assert.rejects(client().accountCredits(), { code: "RATE_LIMITED", retryAfter: 120 });
+  assert.equal(requests.length, 1);
 });
 
 test("every endpoint has a method, and CommonJS require works", () => {

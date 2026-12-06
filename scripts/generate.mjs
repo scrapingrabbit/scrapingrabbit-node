@@ -14,11 +14,24 @@ const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
 // Text from the spec goes inside /** */ comments; a "*/" in it would end the comment early.
 const comment = (text) => (text ?? "").replace(/\*\//g, "*\\/").replace(/\s+/g, " ").trim();
 
+// Names the client class already uses; an endpoint with one of these names would break every call.
+const RESERVED = new Set(["request", "constructor", "prototype", "toString", "valueOf", "hasOwnProperty"]);
+const SAFE_PATH = /^\/[A-Za-z0-9/_-]*$/;
+
+// This client only knows GET with query parameters. Fail loudly rather than silently drop an endpoint.
+for (const [path, item] of Object.entries(spec.paths)) {
+  const methods = Object.keys(item).filter((key) => ["get", "post", "put", "patch", "delete"].includes(key));
+  if (methods.some((m) => m !== "get")) throw new Error(`${path} uses ${methods.join("/")}; the generator only supports GET`);
+  if (!SAFE_PATH.test(path)) throw new Error(`${path} has path parameters or unusual characters; the generator does not support them`);
+}
+
 const endpoints = Object.entries(spec.paths)
   .filter(([, item]) => item.get)
   .map(([path, item]) => {
     const operation = item.get;
     if (!IDENTIFIER.test(operation.operationId)) throw new Error(`operationId is not a JS name: ${operation.operationId}`);
+    if (RESERVED.has(operation.operationId)) throw new Error(`operationId clashes with the client: ${operation.operationId}`);
+    if ((operation.parameters ?? []).some((param) => param.in === "path")) throw new Error(`${path} has a path parameter`);
     return {
       name: operation.operationId,
       path,
