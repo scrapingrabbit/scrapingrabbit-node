@@ -2,7 +2,7 @@
 
 Node.js and TypeScript client for the [ScrapingRabbit](https://scrapingrabbit.com) web data API: YouTube transcripts and comments, TikTok, Instagram, X, Amazon, Google and SEO data as JSON.
 
-- One method per API endpoint (46), generated from the API's [OpenAPI file](https://scrapingrabbit.com/openapi.json), with typed parameters.
+- One method per API endpoint (64), generated from the API's [OpenAPI file](https://scrapingrabbit.com/openapi.json), with typed parameters.
 - Zero dependencies. Node 18+, ESM and CommonJS.
 - Rate limits (`429`), server errors and network errors are retried; refusals are not.
 - You pay credits only when a call returns data. Failed calls are free, so retrying is safe.
