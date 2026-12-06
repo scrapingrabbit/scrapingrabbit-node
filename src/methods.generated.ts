@@ -322,3 +322,458 @@ export abstract class Methods {
 
 /** Every endpoint's method name, for tests and tooling. */
 export const METHOD_NAMES = ["accountCredits","amazonBestSellersViewer","amazonKeywordTool","amazonProductSearch","appStoreReviewsViewer","appStoreSearch","domainAgeChecker","domainAuthorityChecker","emailVerifier","googleAutocomplete","googleMapsBusinessSearch","googleNewsSearch","googleTrendsExplorer","instagramHighlightViewer","instagramProfileViewer","instagramUsernameChecker","snapchatProfileViewer","tiktokEngagementRateCalculator","tiktokProfileViewer","tiktokTranscript","tiktokUsernameChecker","walmartKeywordTool","walmartProductSearch","websiteTrafficChecker","xVideoTranscript","youtubeBannerDownloader","youtubeChannelIdFinder","youtubeChannelViewer","youtubeCommentExtractor","youtubeTagExtractor","youtubeTranscript"] as const;
+
+export interface EndpointParam {
+  name: string;
+  required: boolean;
+  description: string;
+}
+
+export interface Endpoint {
+  /** The client method that calls this endpoint. */
+  name: (typeof METHOD_NAMES)[number];
+  path: string;
+  summary: string;
+  description: string;
+  /** Credits charged when the call returns data (failed calls are free). */
+  credits: number;
+  /** Query parameters; every value is a string. */
+  params: readonly EndpointParam[];
+}
+
+/** Every endpoint with its parameters, for building agent tools, forms and docs. */
+export const ENDPOINTS: readonly Endpoint[] = [
+  {
+    "name": "accountCredits",
+    "path": "/account/credits",
+    "summary": "Credit balance",
+    "description": "Your current balance. Free: it does not cost a credit, but it counts toward the rate limit.",
+    "credits": 0,
+    "params": []
+  },
+  {
+    "name": "amazonBestSellersViewer",
+    "path": "/amazon/bestsellers",
+    "summary": "Amazon Best Sellers API",
+    "description": "See the top-selling products in any Amazon category. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Amazon.com only, and the list changes through the day. A wrong category id returns no results.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "category_id",
+        "required": true,
+        "description": "Category id. Use a category id such as electronics, books or home-garden. A sub-category looks like electronics/281407."
+      }
+    ]
+  },
+  {
+    "name": "amazonKeywordTool",
+    "path": "/amazon/autocomplete",
+    "summary": "Amazon Autocomplete API",
+    "description": "See the searches Amazon suggests as shoppers type. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Suggestions show what is popular, not how many searches happen. Results can differ by country and change over time.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Start of a search. Type a word or phrase a shopper might start with."
+      }
+    ]
+  },
+  {
+    "name": "amazonProductSearch",
+    "path": "/amazon/search",
+    "summary": "Amazon Product Search API",
+    "description": "Search Amazon and compare products by rating and price. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of results per search, from Amazon.com. Prices and stock change often, and some listings show no price.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Product search. Type what you would search for on Amazon."
+      }
+    ]
+  },
+  {
+    "name": "appStoreReviewsViewer",
+    "path": "/apple/reviews",
+    "summary": "App Store Reviews API",
+    "description": "Read what users say about any app on the App Store. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Shows one page of the most helpful reviews from the US store. Reviews are as the store shows them. We do not edit them.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "product_id",
+        "required": true,
+        "description": "App Store link or app id. Paste an App Store link, or the number after 'id' in it."
+      }
+    ]
+  },
+  {
+    "name": "appStoreSearch",
+    "path": "/apple/search",
+    "summary": "App Store Search API",
+    "description": "Search the App Store and compare apps by rating and price. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results are from the US App Store. The order is the store's own and changes over time.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "App name or topic. Type an app name or what the app does."
+      }
+    ]
+  },
+  {
+    "name": "domainAgeChecker",
+    "path": "/seo/domain-age",
+    "summary": "Domain Age API",
+    "description": "See when a domain was registered and how old it is. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The date is when the domain was first registered, not when the website launched. Some registries do not publish creation dates, so a few domains return no result.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "domain",
+        "required": true,
+        "description": "Domain name. Enter a domain such as example.com. Links are cleaned up for you."
+      }
+    ]
+  },
+  {
+    "name": "domainAuthorityChecker",
+    "path": "/seo/domain-authority",
+    "summary": "Domain Authority API",
+    "description": "See a website's Moz Domain Authority, Page Authority and spam score. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Domain Authority is a Moz score. It is a rough guide to link strength, not a Google ranking factor. Scores move as Moz updates its index, so compare sites on the same day. A new site with few links usually scores low even if its content is good.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "domain",
+        "required": true,
+        "description": "Domain name. Enter a domain such as example.com. Links are cleaned up for you."
+      }
+    ]
+  },
+  {
+    "name": "emailVerifier",
+    "path": "/email/verify",
+    "summary": "Email Verification API",
+    "description": "Check the format, mail servers and type of any email address. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). This checks the format and the domain's mail setup. It does not connect to the mailbox, so it cannot prove a specific inbox exists. Catch-all domains accept every address, so a valid result there is not a guarantee.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "email",
+        "required": true,
+        "description": "Email address. Enter one email address."
+      }
+    ]
+  },
+  {
+    "name": "googleAutocomplete",
+    "path": "/google/autocomplete",
+    "summary": "Google Autocomplete API",
+    "description": "See the searches Google suggests as people type. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Suggestions are not search volumes. They show what is popular, not how many searches happen. Results can differ by country, language and time.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Start of a search. Type a word or phrase. Add a trailing space to see what usually comes next."
+      }
+    ]
+  },
+  {
+    "name": "googleMapsBusinessSearch",
+    "path": "/google/maps",
+    "summary": "Google Maps Search API",
+    "description": "Find local businesses with their ratings, phone numbers and websites. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each search returns one page of results, around 20 businesses. Phone numbers and websites appear only where the business published them.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "What and where. Type a business type and a place, like a search on Google Maps."
+      }
+    ]
+  },
+  {
+    "name": "googleNewsSearch",
+    "path": "/google/news",
+    "summary": "Google News API",
+    "description": "Get the latest headlines on any topic from Google News. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Headlines come from Google News and link to the publisher's own page. Results change often, so the list can differ from one hour to the next.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Topic or company. Type a topic, a company or a person."
+      }
+    ]
+  },
+  {
+    "name": "googleTrendsExplorer",
+    "path": "/google/trends",
+    "summary": "Google Trends API",
+    "description": "See how interest in a search term moved over the past year. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Values are relative on a 0 to 100 scale, where 100 is the term's own peak. They are not search counts. Very rare terms may have too little data to chart.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search term. Type one search term."
+      }
+    ]
+  },
+  {
+    "name": "instagramHighlightViewer",
+    "path": "/instagram/highlights",
+    "summary": "Instagram Highlights API",
+    "description": "Browse a profile's Instagram highlights and the stories inside them. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Photo and video links come from Instagram's own servers and may stop working after a while, so open them while you need them. A private account may show no highlights.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "Instagram username. Type a username with or without the @, or paste a profile link."
+      }
+    ]
+  },
+  {
+    "name": "instagramProfileViewer",
+    "path": "/instagram/profile",
+    "summary": "Instagram Profile API",
+    "description": "View the public stats, bio and links of an Instagram profile. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Private accounts show their public header only. Counts are a snapshot and can differ slightly from the app.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "Instagram username. Type a username with or without the @, or paste a profile link."
+      }
+    ]
+  },
+  {
+    "name": "instagramUsernameChecker",
+    "path": "/instagram/username/check",
+    "summary": "Instagram Username Availability API",
+    "description": "See if an Instagram username is free, or who has it. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public Instagram data at the time of the search. A name shown as available can still be blocked by Instagram at sign-up.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "Instagram username. Type a username with or without the @, or paste a profile link."
+      }
+    ]
+  },
+  {
+    "name": "snapchatProfileViewer",
+    "path": "/snapchat/profile",
+    "summary": "Snapchat Profile API",
+    "description": "See a public Snapchat profile without an account. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles can be read. Private accounts show no data. Subscriber counts shown are the ones Snapchat publishes on the profile.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "Snapchat username. Enter a username, with or without the @."
+      }
+    ]
+  },
+  {
+    "name": "tiktokEngagementRateCalculator",
+    "path": "/tiktok/engagement",
+    "summary": "TikTok Engagement Rate API",
+    "description": "See an account's engagement rate from its recent videos. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The rate uses only the latest 10 videos, so a recent viral or flop video moves it a lot. Very large accounts often have a low rate by followers but a high rate by views, so read both numbers. Only public data is used.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "TikTok username. Type a username with or without the @, or paste a profile link."
+      }
+    ]
+  },
+  {
+    "name": "tiktokProfileViewer",
+    "path": "/tiktok/profile",
+    "summary": "TikTok Profile API",
+    "description": "View the public stats, bio and link of a TikTok profile. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Counts are a snapshot and can differ slightly from the app.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "TikTok username. Type a username with or without the @, or paste a profile link."
+      }
+    ]
+  },
+  {
+    "name": "tiktokTranscript",
+    "path": "/tiktok/transcript",
+    "summary": "TikTok Transcript API",
+    "description": "Get the spoken words of any TikTok video as text. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when TikTok has captions for the video. Videos with no speech or no captions return nothing. Auto-generated captions can contain mistakes. Photo posts and private videos have no transcript.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "TikTok video link. Paste the full video link. Short vm.tiktok.com links are not supported, open them first and copy the long link."
+      }
+    ]
+  },
+  {
+    "name": "tiktokUsernameChecker",
+    "path": "/tiktok/username/check",
+    "summary": "TikTok Username Availability API",
+    "description": "See if a TikTok username is free, or who has it. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public TikTok data at the time of the search. A name shown as available can still be blocked by TikTok at sign-up.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "TikTok username. Type a username with or without the @, or paste a profile link."
+      }
+    ]
+  },
+  {
+    "name": "walmartKeywordTool",
+    "path": "/walmart/autocomplete",
+    "summary": "Walmart Autocomplete API",
+    "description": "See the searches Walmart suggests as shoppers type. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Suggestions show what is popular, not how many searches happen. Results can differ over time.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Start of a search. Type a word or phrase a shopper might start with."
+      }
+    ]
+  },
+  {
+    "name": "walmartProductSearch",
+    "path": "/walmart/search",
+    "summary": "Walmart Product Search API",
+    "description": "Search Walmart and compare products by price and rating. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of results per search. Prices and stock change often, and some listings show a price range or no price. Walmart sometimes blocks a lookup. If you see an error, try again.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Product search. Type what you would search for on Walmart."
+      }
+    ]
+  },
+  {
+    "name": "websiteTrafficChecker",
+    "path": "/seo/website-traffic",
+    "summary": "Website Traffic API",
+    "description": "Estimate a site's organic search traffic and ranking keywords. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). These are estimates built from the keywords a site ranks for. They are not the site's own analytics. Brand-new sites and very small sites often show no data.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "domain",
+        "required": true,
+        "description": "Domain name. Enter a domain such as example.com. Links are cleaned up for you."
+      }
+    ]
+  },
+  {
+    "name": "xVideoTranscript",
+    "path": "/twitter/transcript",
+    "summary": "X Video Transcript API",
+    "description": "Get the spoken words of any X video as text. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when X has captions for the video. Many videos have none. Auto-generated captions can contain mistakes. Posts without a video, and private accounts, have no transcript.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "X post link. Paste the link of a post that has a video. x.com and twitter.com links both work."
+      }
+    ]
+  },
+  {
+    "name": "youtubeBannerDownloader",
+    "path": "/youtube/channel/banner",
+    "summary": "YouTube Channel Banner API",
+    "description": "Get a channel's full-size banner and profile picture. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Channels without a banner show only the profile picture. Images belong to the channel owner. Use them only as the owner allows.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "channel_id",
+        "required": true,
+        "description": "Channel handle or link. Enter a handle like @mkbhd, a youtube.com link or a channel ID."
+      }
+    ]
+  },
+  {
+    "name": "youtubeChannelIdFinder",
+    "path": "/youtube/resolve",
+    "summary": "YouTube Channel ID API",
+    "description": "Turn a YouTube @handle into the channel ID. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Needs a channel handle (starting with @) or a link that contains one. Channels that have no handle cannot be looked up this way.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "handle",
+        "required": true,
+        "description": "Channel handle or link. Enter a handle like @mkbhd, or a youtube.com/@handle link."
+      }
+    ]
+  },
+  {
+    "name": "youtubeChannelViewer",
+    "path": "/youtube/channel",
+    "summary": "YouTube Channel API",
+    "description": "See a channel's subscribers, views, video count and links. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Hidden subscriber counts show as unavailable. YouTube rounds large counts, so figures are close but not exact.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "channel_id",
+        "required": true,
+        "description": "Channel handle or link. Use a @handle, a channel link, or a channel ID that starts with UC."
+      }
+    ]
+  },
+  {
+    "name": "youtubeCommentExtractor",
+    "path": "/youtube/comments",
+    "summary": "YouTube Comments API",
+    "description": "Read the top comments of any YouTube video with likes and replies. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). This page shows the first page of top comments, not every comment on the video. Videos with comments turned off return nothing.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "YouTube video link. Works with watch, youtu.be, Shorts and embed links, or a bare video ID."
+      },
+      {
+        "name": "next_page_token",
+        "required": false,
+        "description": "Get the next page of comments. Pass the pagination.next_page_token from the previous answer, unchanged. Each page is one call."
+      }
+    ]
+  },
+  {
+    "name": "youtubeTagExtractor",
+    "path": "/youtube/video",
+    "summary": "YouTube Tags API",
+    "description": "See the tags and keywords any YouTube video uses. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Tags are only shown when the creator added them. Many videos have none. Tags are a small signal for YouTube search. Title, description and viewer behavior matter far more.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "YouTube video link. Works with watch, youtu.be, Shorts and embed links, or a bare video ID."
+      }
+    ]
+  },
+  {
+    "name": "youtubeTranscript",
+    "path": "/youtube/transcript",
+    "summary": "YouTube Transcript API",
+    "description": "Convert any YouTube video to a transcript with timestamps. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when the video has captions, written by the creator or generated by YouTube. Private videos and videos with captions turned off return no transcript. Auto-generated captions can contain mistakes, especially with names and technical terms.",
+    "credits": 1,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "YouTube video link. Works with watch, youtu.be, Shorts and embed links, or a bare video ID."
+      }
+    ]
+  }
+];

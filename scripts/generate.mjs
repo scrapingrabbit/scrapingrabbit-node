@@ -35,7 +35,9 @@ const endpoints = Object.entries(spec.paths)
     return {
       name: operation.operationId,
       path,
+      summary: operation.summary ?? "",
       description: operation.description ?? operation.summary ?? "",
+      credits: Number(operation["x-credits"] ?? 0),
       params: (operation.parameters ?? [])
         .filter((param) => param.in === "query")
         .map((param) => {
@@ -83,6 +85,27 @@ ${blocks.join("\n")}}
 
 /** Every endpoint's method name, for tests and tooling. */
 export const METHOD_NAMES = ${JSON.stringify(endpoints.map((e) => e.name))} as const;
+
+export interface EndpointParam {
+  name: string;
+  required: boolean;
+  description: string;
+}
+
+export interface Endpoint {
+  /** The client method that calls this endpoint. */
+  name: (typeof METHOD_NAMES)[number];
+  path: string;
+  summary: string;
+  description: string;
+  /** Credits charged when the call returns data (failed calls are free). */
+  credits: number;
+  /** Query parameters; every value is a string. */
+  params: readonly EndpointParam[];
+}
+
+/** Every endpoint with its parameters, for building agent tools, forms and docs. */
+export const ENDPOINTS: readonly Endpoint[] = ${JSON.stringify(endpoints, null, 2)};
 `;
 
 writeFileSync(new URL("../src/methods.generated.ts", import.meta.url), source);

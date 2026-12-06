@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { getEventListeners } from "node:events";
-import { ScrapingRabbit, ScrapingRabbitError, METHOD_NAMES } from "../dist/esm/index.js";
+import { ScrapingRabbit, ScrapingRabbitError, METHOD_NAMES, ENDPOINTS } from "../dist/esm/index.js";
 
 const KEY = "sr_live_test_key";
 let server;
@@ -202,4 +202,24 @@ test("every endpoint has a method, and CommonJS require works", () => {
   const cjs = createRequire(import.meta.url)("../dist/cjs/index.js");
   assert.equal(typeof cjs.ScrapingRabbit, "function");
   assert.equal(new cjs.ScrapingRabbit({ apiKey: KEY }).youtubeTranscript.name, "youtubeTranscript");
+});
+
+test("ENDPOINTS describes every method, with its path, credits and string params", () => {
+  assert.deepEqual(ENDPOINTS.map((e) => e.name), [...METHOD_NAMES]);
+  for (const endpoint of ENDPOINTS) {
+    assert.match(endpoint.path, /^\/[a-z0-9/_-]+$/, endpoint.name);
+    assert.equal(typeof endpoint.description, "string", endpoint.name);
+    assert.ok(Number.isInteger(endpoint.credits) && endpoint.credits >= 0, endpoint.name);
+    for (const param of endpoint.params) {
+      assert.equal(typeof param.name, "string", endpoint.name);
+      assert.equal(typeof param.required, "boolean", endpoint.name);
+    }
+  }
+  const transcript = ENDPOINTS.find((e) => e.name === "youtubeTranscript");
+  assert.ok(transcript.params.some((p) => p.required), "youtubeTranscript has a required param");
+});
+
+test("the CommonJS build exports ENDPOINTS too", () => {
+  const cjs = createRequire(import.meta.url)("../dist/cjs/index.js");
+  assert.equal(cjs.ENDPOINTS.length, METHOD_NAMES.length);
 });
