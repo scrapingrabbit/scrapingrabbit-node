@@ -48,9 +48,90 @@ export interface EmailVerifierParams {
   email: string;
 }
 
+export interface GoogleAdsAdsParams {
+  /** The advertiser id, like AR16735076323512287233 (from the advertisers endpoint). */
+  advertiser_id?: string;
+  /** A domain name, like nike.com. */
+  domain?: string;
+  /** Two-letter country code to show ads shown there, for example us. */
+  region?: string;
+  /** text, image or video. */
+  format?: string;
+  /** The next_page_token from the previous page's response. */
+  page_token?: string;
+}
+
+export interface GoogleAdsAdvertisersParams {
+  /** Search words, up to 100 characters. */
+  query: string;
+}
+
 export interface GoogleAutocompleteParams {
   /** Start of a search. Type a word or phrase. Add a trailing space to see what usually comes next. */
   query: string;
+}
+
+export interface GoogleFinanceParams {
+  /** The ticker with its exchange, like AAPL:NASDAQ, an index like .DJI:INDEXDJX, or a pair like BTC-USD. */
+  ticker: string;
+  /** Language code like en or en-US. Defaults to en. */
+  language?: string;
+}
+
+export interface GoogleFlightsParams {
+  /** Three-letter airport code to fly from, for example JFK. */
+  departure_id: string;
+  /** Three-letter airport code to fly to, for example LAX. */
+  arrival_id: string;
+  /** Departure date, YYYY-MM-DD, from today to a year ahead. */
+  outbound_date: string;
+  /** Return date for a round trip, YYYY-MM-DD, on or after outbound_date. Leave out for one way. */
+  return_date?: string;
+  /** Adults, 1 to 9. Defaults to 1. */
+  adults?: string;
+  /** Children, 0 to 8. Defaults to 0. */
+  children?: string;
+  /** Infants with their own seat, 0 to 8. Defaults to 0. */
+  infants_in_seat?: string;
+  /** Infants on a lap, 0 to 8, at most one per adult. Defaults to 0. */
+  infants_on_lap?: string;
+  /** economy, premium_economy, business or first. Defaults to economy. */
+  travel_class?: string;
+  /** any, nonstop, 1 (up to one stop) or 2 (up to two). Defaults to any. */
+  stops?: string;
+  /** Three-letter currency code, for example USD. Defaults to USD. */
+  currency?: string;
+  /** Two-letter country code, for example us. Defaults to us. */
+  country?: string;
+  /** Language code like en or en-US. Defaults to en. */
+  language?: string;
+}
+
+export interface GoogleHotelsParams {
+  /** Search words, up to 150 characters. */
+  query: string;
+  /** Check-in date, YYYY-MM-DD, from today to a year ahead. */
+  check_in_date: string;
+  /** Check-out date, YYYY-MM-DD, 1 to 30 nights after check_in_date. */
+  check_out_date: string;
+  /** Adults, 1 to 6. Defaults to 2. */
+  adults?: string;
+  /** Up to 6 children's ages from 0 to 17, comma separated, like 5,9. */
+  children_ages?: string;
+  /** Three-letter currency code, for example USD. Defaults to USD. */
+  currency?: string;
+  /** relevance, lowest_price, highest_rating or most_reviewed. Defaults to relevance. */
+  sort?: string;
+  /** Lowest guest rating: 3.5, 4 or 4.5. */
+  min_rating?: string;
+  /** Star classes from 2 to 5, comma separated, like 4,5. */
+  hotel_class?: string;
+  /** The next_page_token from the previous page's response. */
+  next_page_token?: string;
+  /** Two-letter country code, for example us. Defaults to us. */
+  country?: string;
+  /** Language code like en or en-US. Defaults to en. */
+  language?: string;
 }
 
 export interface GoogleMapsBusinessSearchParams {
@@ -58,9 +139,149 @@ export interface GoogleMapsBusinessSearchParams {
   query: string;
 }
 
+export interface GoogleMapsPhotosParams {
+  /** The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result). */
+  data_id?: string;
+  /** A Google Maps place link that contains the place's data id (0x...:0x...). */
+  url?: string;
+  /** The next_page_token from the previous page's response. */
+  next_page_token?: string;
+  /** Language code like en or en-US. Defaults to en. */
+  language?: string;
+}
+
+export interface GoogleMapsPlaceParams {
+  /** Search words, up to 200 characters. */
+  query?: string;
+  /** The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result). */
+  data_id?: string;
+  /** A Google Maps place link that contains the place's data id (0x...:0x...). */
+  url?: string;
+  /** Two-letter country code, for example us. Defaults to us. */
+  country?: string;
+  /** Language code like en or en-US. Defaults to en. */
+  language?: string;
+}
+
+export interface GoogleMapsReviewsParams {
+  /** The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result). */
+  data_id?: string;
+  /** A Google Maps place link that contains the place's data id (0x...:0x...). */
+  url?: string;
+  /** relevant, newest, highest or lowest. Defaults to relevant. */
+  sort?: string;
+  /** The next_page_token from the previous page's response. */
+  next_page_token?: string;
+  /** Two-letter country code, for example us. Defaults to us. */
+  country?: string;
+  /** Language code like en or en-US. Defaults to en. */
+  language?: string;
+}
+
 export interface GoogleNewsSearchParams {
   /** Topic or company. Type a topic, a company or a person. */
   query: string;
+}
+
+export interface GooglePatentDetailsParams {
+  /** The patent number, like US10000000B2 (a patent/US10000000B2/en id from a search works too). */
+  patent_id: string;
+  /** Two-letter language code. Defaults to en. */
+  language?: string;
+}
+
+export interface GooglePatentsParams {
+  /** Search words, up to 500 characters. Separate several terms with ;. */
+  query: string;
+  /** Page, 0 to 100. Defaults to 0. */
+  page?: string;
+  /** Results per page, 1 to 100. Defaults to 10. */
+  num?: string;
+  /** new or old. Leave out for relevance. */
+  sort?: string;
+  /** Only before this date, like priority:20200101 (or filing: or publication:). */
+  before?: string;
+  /** Only after this date, like priority:20200101 (or filing: or publication:). */
+  after?: string;
+  /** Inventor name, up to 200 characters, without & or #. */
+  inventor?: string;
+  /** Assignee name, up to 200 characters, without & or #. */
+  assignee?: string;
+  /** Patent offices as comma-separated 2-letter codes, like US,WO. */
+  country?: string;
+  /** Patent languages as comma-separated names, like ENGLISH,GERMAN. */
+  language?: string;
+  /** GRANT or APPLICATION. */
+  status?: string;
+  /** PATENT or DESIGN. */
+  type?: string;
+  /** YES or NO. */
+  litigation?: string;
+  /** true to group results by classification. Defaults to false. */
+  clustered?: string;
+  /** language to group results by family language. */
+  dups?: string;
+  /** true to include Google Scholar results. Defaults to false. */
+  scholar?: string;
+}
+
+export interface GooglePlayAppParams {
+  /** The app's package name, like com.whatsapp, or its Google Play link. */
+  app_id: string;
+  /** Two-letter country code, for example us. Defaults to us. */
+  country?: string;
+  /** Language code like en or en-US. Defaults to en. */
+  language?: string;
+}
+
+export interface GooglePlayReviewsParams {
+  /** The app's package name, like com.whatsapp, or its Google Play link. */
+  app_id: string;
+  /** newest, rating or helpfulness. Defaults to newest. */
+  sort?: string;
+  /** Reviews per page, 1 to 150. Defaults to 40. */
+  num?: string;
+  /** Only reviews with this star rating, 1 to 5. */
+  rating?: string;
+  /** The next_page_token from the previous page's response. */
+  page_token?: string;
+  /** Two-letter country code, for example us. Defaults to us. */
+  country?: string;
+  /** Language code like en or en-US. Defaults to en. */
+  language?: string;
+}
+
+export interface GooglePlaySearchParams {
+  /** Search words, up to 200 characters. */
+  query: string;
+  /** Apps to return, 1 to 50. Defaults to 20. */
+  num?: string;
+  /** all, free or paid. Defaults to all. */
+  price?: string;
+  /** Two-letter country code, for example us. Defaults to us. */
+  country?: string;
+  /** Language code like en or en-US. Defaults to en. */
+  language?: string;
+}
+
+export interface GoogleScholarAuthorParams {
+  /** The author's Scholar id, like JicYPdAAAAAJ (the user= value in a profile link). */
+  author_id: string;
+  /** Articles per page, 1 to 100. Defaults to 20. */
+  results?: string;
+  /** Page of articles, 0 to 50. Defaults to 0. */
+  page?: string;
+  /** title or pubdate. Leave out for most cited first. */
+  sort?: string;
+  /** Language code like en or en-US. Defaults to en. */
+  language?: string;
+}
+
+export interface GoogleTrendsAutocompleteParams {
+  /** Search words, up to 100 characters. */
+  query: string;
+  /** Language code like en or en-US. Defaults to en. */
+  language?: string;
 }
 
 export interface GoogleTrendsExplorerParams {
@@ -160,7 +381,7 @@ export interface YoutubeTranscriptParams {
   url: string;
 }
 
-/** One method per API endpoint (31). Each returns the answer's `data`. */
+/** One method per API endpoint (46). Each returns the answer's `data`. */
 export abstract class Methods {
   protected abstract request<T>(path: string, query: object, options?: RequestOptions): Promise<T>;
 
@@ -209,9 +430,34 @@ export abstract class Methods {
     return this.request<T>("/email/verify", params, options);
   }
 
+  /** Ads from the Google Ads Transparency Center for an advertiser or a domain, 40 per page: advertiser, creative id, format, first and last shown. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send advertiser_id or domain. Each page is one call, charged separately. */
+  googleAdsAds<T = any>(params: GoogleAdsAdsParams = {}, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/ads-transparency/ads", params, options);
+  }
+
+  /** Advertisers in the Google Ads Transparency Center whose name matches a search: advertiser id, name, country and ad count. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). */
+  googleAdsAdvertisers<T = any>(params: GoogleAdsAdvertisersParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/ads-transparency/advertisers", params, options);
+  }
+
   /** See the searches Google suggests as people type. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Suggestions are not search volumes. They show what is popular, not how many searches happen. Results can differ by country, language and time. */
   googleAutocomplete<T = any>(params: GoogleAutocompleteParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/google/autocomplete", params, options);
+  }
+
+  /** A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). */
+  googleFinance<T = any>(params: GoogleFinanceParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/finance", params, options);
+  }
+
+  /** Flights between two airports on a date: the best and other options with price, airlines, times, duration, stops and legs. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). At most 9 travellers in total. */
+  googleFlights<T = any>(params: GoogleFlightsParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/flights", params, options);
+  }
+
+  /** Hotels for a place and dates: name, price per night and total, rating, reviews, class, amenities and location, plus a next_page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. */
+  googleHotels<T = any>(params: GoogleHotelsParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/hotels", params, options);
   }
 
   /** Find local businesses with their ratings, phone numbers and websites. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each search returns one page of results, around 20 businesses. Phone numbers and websites appear only where the business published them. */
@@ -219,9 +465,59 @@ export abstract class Methods {
     return this.request<T>("/google/maps", params, options);
   }
 
+  /** Photos of a Google Maps place, 10 per page, with the full-size image link, plus a next_page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send data_id or url. Each page is one call, charged separately. */
+  googleMapsPhotos<T = any>(params: GoogleMapsPhotosParams = {}, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/maps/photos", params, options);
+  }
+
+  /** One Google Maps place: name, data_id and place_id, rating and review count, category, address, coordinates, phone, website, opening hours, description and attributes. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send one of query (the place's name; the first Maps match is used), data_id or url. */
+  googleMapsPlace<T = any>(params: GoogleMapsPlaceParams = {}, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/maps/place", params, options);
+  }
+
+  /** Reviews of a Google Maps place: rating, text, date, the reviewer and the owner's reply, plus a next_page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send data_id or url. Each page is one call, charged separately. */
+  googleMapsReviews<T = any>(params: GoogleMapsReviewsParams = {}, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/maps/reviews", params, options);
+  }
+
   /** Get the latest headlines on any topic from Google News. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Headlines come from Google News and link to the publisher's own page. Results change often, so the list can differ from one hour to the next. */
   googleNewsSearch<T = any>(params: GoogleNewsSearchParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/google/news", params, options);
+  }
+
+  /** One patent in full: title, abstract, claims, description, inventors, assignees, dates, PDF link, citations and the patents that cite it. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). */
+  googlePatentDetails<T = any>(params: GooglePatentDetailsParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/patents/details", params, options);
+  }
+
+  /** Patents matching a search: patent id and link, title, snippet, dates, inventor, assignee and the total count. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. */
+  googlePatents<T = any>(params: GooglePatentsParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/patents", params, options);
+  }
+
+  /** A Google Play app's details: title, developer, description, rating, reviews, installs, price, version, updated date and screenshots. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). */
+  googlePlayApp<T = any>(params: GooglePlayAppParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/play/app", params, options);
+  }
+
+  /** Reviews of a Google Play app: rating, text, date, likes, app version and the developer's reply, plus a page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. */
+  googlePlayReviews<T = any>(params: GooglePlayReviewsParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/play/reviews", params, options);
+  }
+
+  /** Google Play apps matching a search: app id, title, developer, icon, rating and price. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). */
+  googlePlaySearch<T = any>(params: GooglePlaySearchParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/play/search", params, options);
+  }
+
+  /** A Google Scholar author profile: name, affiliation, interests, the citation table (citations, h-index, i10-index) and their articles with citation counts. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. */
+  googleScholarAuthor<T = any>(params: GoogleScholarAuthorParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/scholar/author", params, options);
+  }
+
+  /** The topics Google Trends suggests for a search: each with its topic id, title and type. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). */
+  googleTrendsAutocomplete<T = any>(params: GoogleTrendsAutocompleteParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/trends/autocomplete", params, options);
   }
 
   /** See how interest in a search term moved over the past year. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Values are relative on a 0 to 100 scale, where 100 is the term's own peak. They are not search counts. Very rare terms may have too little data to chart. */
@@ -321,7 +617,7 @@ export abstract class Methods {
 }
 
 /** Every endpoint's method name, for tests and tooling. */
-export const METHOD_NAMES = ["accountCredits","amazonBestSellersViewer","amazonKeywordTool","amazonProductSearch","appStoreReviewsViewer","appStoreSearch","domainAgeChecker","domainAuthorityChecker","emailVerifier","googleAutocomplete","googleMapsBusinessSearch","googleNewsSearch","googleTrendsExplorer","instagramHighlightViewer","instagramProfileViewer","instagramUsernameChecker","snapchatProfileViewer","tiktokEngagementRateCalculator","tiktokProfileViewer","tiktokTranscript","tiktokUsernameChecker","walmartKeywordTool","walmartProductSearch","websiteTrafficChecker","xVideoTranscript","youtubeBannerDownloader","youtubeChannelIdFinder","youtubeChannelViewer","youtubeCommentExtractor","youtubeTagExtractor","youtubeTranscript"] as const;
+export const METHOD_NAMES = ["accountCredits","amazonBestSellersViewer","amazonKeywordTool","amazonProductSearch","appStoreReviewsViewer","appStoreSearch","domainAgeChecker","domainAuthorityChecker","emailVerifier","googleAdsAds","googleAdsAdvertisers","googleAutocomplete","googleFinance","googleFlights","googleHotels","googleMapsBusinessSearch","googleMapsPhotos","googleMapsPlace","googleMapsReviews","googleNewsSearch","googlePatentDetails","googlePatents","googlePlayApp","googlePlayReviews","googlePlaySearch","googleScholarAuthor","googleTrendsAutocomplete","googleTrendsExplorer","instagramHighlightViewer","instagramProfileViewer","instagramUsernameChecker","snapchatProfileViewer","tiktokEngagementRateCalculator","tiktokProfileViewer","tiktokTranscript","tiktokUsernameChecker","walmartKeywordTool","walmartProductSearch","websiteTrafficChecker","xVideoTranscript","youtubeBannerDownloader","youtubeChannelIdFinder","youtubeChannelViewer","youtubeCommentExtractor","youtubeTagExtractor","youtubeTranscript"] as const;
 
 export interface EndpointParam {
   name: string;
@@ -464,6 +760,54 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ]
   },
   {
+    "name": "googleAdsAds",
+    "path": "/google/ads-transparency/ads",
+    "summary": "Google Ads Transparency Ads API",
+    "description": "Ads from the Google Ads Transparency Center for an advertiser or a domain, 40 per page: advertiser, creative id, format, first and last shown. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send advertiser_id or domain. Each page is one call, charged separately.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "advertiser_id",
+        "required": false,
+        "description": "The advertiser id, like AR16735076323512287233 (from the advertisers endpoint)."
+      },
+      {
+        "name": "domain",
+        "required": false,
+        "description": "A domain name, like nike.com."
+      },
+      {
+        "name": "region",
+        "required": false,
+        "description": "Two-letter country code to show ads shown there, for example us."
+      },
+      {
+        "name": "format",
+        "required": false,
+        "description": "text, image or video."
+      },
+      {
+        "name": "page_token",
+        "required": false,
+        "description": "The next_page_token from the previous page's response."
+      }
+    ]
+  },
+  {
+    "name": "googleAdsAdvertisers",
+    "path": "/google/ads-transparency/advertisers",
+    "summary": "Google Ads Transparency Advertisers API",
+    "description": "Advertisers in the Google Ads Transparency Center whose name matches a search: advertiser id, name, country and ad count. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+    "credits": 5,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 100 characters."
+      }
+    ]
+  },
+  {
     "name": "googleAutocomplete",
     "path": "/google/autocomplete",
     "summary": "Google Autocomplete API",
@@ -474,6 +818,168 @@ export const ENDPOINTS: readonly Endpoint[] = [
         "name": "query",
         "required": true,
         "description": "Start of a search. Type a word or phrase. Add a trailing space to see what usually comes next."
+      }
+    ]
+  },
+  {
+    "name": "googleFinance",
+    "path": "/google/finance",
+    "summary": "Google Finance API",
+    "description": "A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+    "credits": 5,
+    "params": [
+      {
+        "name": "ticker",
+        "required": true,
+        "description": "The ticker with its exchange, like AAPL:NASDAQ, an index like .DJI:INDEXDJX, or a pair like BTC-USD."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en."
+      }
+    ]
+  },
+  {
+    "name": "googleFlights",
+    "path": "/google/flights",
+    "summary": "Google Flights API",
+    "description": "Flights between two airports on a date: the best and other options with price, airlines, times, duration, stops and legs. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). At most 9 travellers in total.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "departure_id",
+        "required": true,
+        "description": "Three-letter airport code to fly from, for example JFK."
+      },
+      {
+        "name": "arrival_id",
+        "required": true,
+        "description": "Three-letter airport code to fly to, for example LAX."
+      },
+      {
+        "name": "outbound_date",
+        "required": true,
+        "description": "Departure date, YYYY-MM-DD, from today to a year ahead."
+      },
+      {
+        "name": "return_date",
+        "required": false,
+        "description": "Return date for a round trip, YYYY-MM-DD, on or after outbound_date. Leave out for one way."
+      },
+      {
+        "name": "adults",
+        "required": false,
+        "description": "Adults, 1 to 9. Defaults to 1."
+      },
+      {
+        "name": "children",
+        "required": false,
+        "description": "Children, 0 to 8. Defaults to 0."
+      },
+      {
+        "name": "infants_in_seat",
+        "required": false,
+        "description": "Infants with their own seat, 0 to 8. Defaults to 0."
+      },
+      {
+        "name": "infants_on_lap",
+        "required": false,
+        "description": "Infants on a lap, 0 to 8, at most one per adult. Defaults to 0."
+      },
+      {
+        "name": "travel_class",
+        "required": false,
+        "description": "economy, premium_economy, business or first. Defaults to economy."
+      },
+      {
+        "name": "stops",
+        "required": false,
+        "description": "any, nonstop, 1 (up to one stop) or 2 (up to two). Defaults to any."
+      },
+      {
+        "name": "currency",
+        "required": false,
+        "description": "Three-letter currency code, for example USD. Defaults to USD."
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en."
+      }
+    ]
+  },
+  {
+    "name": "googleHotels",
+    "path": "/google/hotels",
+    "summary": "Google Hotels API",
+    "description": "Hotels for a place and dates: name, price per night and total, rating, reviews, class, amenities and location, plus a next_page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 150 characters."
+      },
+      {
+        "name": "check_in_date",
+        "required": true,
+        "description": "Check-in date, YYYY-MM-DD, from today to a year ahead."
+      },
+      {
+        "name": "check_out_date",
+        "required": true,
+        "description": "Check-out date, YYYY-MM-DD, 1 to 30 nights after check_in_date."
+      },
+      {
+        "name": "adults",
+        "required": false,
+        "description": "Adults, 1 to 6. Defaults to 2."
+      },
+      {
+        "name": "children_ages",
+        "required": false,
+        "description": "Up to 6 children's ages from 0 to 17, comma separated, like 5,9."
+      },
+      {
+        "name": "currency",
+        "required": false,
+        "description": "Three-letter currency code, for example USD. Defaults to USD."
+      },
+      {
+        "name": "sort",
+        "required": false,
+        "description": "relevance, lowest_price, highest_rating or most_reviewed. Defaults to relevance."
+      },
+      {
+        "name": "min_rating",
+        "required": false,
+        "description": "Lowest guest rating: 3.5, 4 or 4.5."
+      },
+      {
+        "name": "hotel_class",
+        "required": false,
+        "description": "Star classes from 2 to 5, comma separated, like 4,5."
+      },
+      {
+        "name": "next_page_token",
+        "required": false,
+        "description": "The next_page_token from the previous page's response."
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en."
       }
     ]
   },
@@ -492,6 +998,108 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ]
   },
   {
+    "name": "googleMapsPhotos",
+    "path": "/google/maps/photos",
+    "summary": "Google Maps Photos API",
+    "description": "Photos of a Google Maps place, 10 per page, with the full-size image link, plus a next_page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send data_id or url. Each page is one call, charged separately.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "data_id",
+        "required": false,
+        "description": "The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result)."
+      },
+      {
+        "name": "url",
+        "required": false,
+        "description": "A Google Maps place link that contains the place's data id (0x...:0x...)."
+      },
+      {
+        "name": "next_page_token",
+        "required": false,
+        "description": "The next_page_token from the previous page's response."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en."
+      }
+    ]
+  },
+  {
+    "name": "googleMapsPlace",
+    "path": "/google/maps/place",
+    "summary": "Google Maps Place API",
+    "description": "One Google Maps place: name, data_id and place_id, rating and review count, category, address, coordinates, phone, website, opening hours, description and attributes. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send one of query (the place's name; the first Maps match is used), data_id or url.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "query",
+        "required": false,
+        "description": "Search words, up to 200 characters."
+      },
+      {
+        "name": "data_id",
+        "required": false,
+        "description": "The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result)."
+      },
+      {
+        "name": "url",
+        "required": false,
+        "description": "A Google Maps place link that contains the place's data id (0x...:0x...)."
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en."
+      }
+    ]
+  },
+  {
+    "name": "googleMapsReviews",
+    "path": "/google/maps/reviews",
+    "summary": "Google Maps Reviews API",
+    "description": "Reviews of a Google Maps place: rating, text, date, the reviewer and the owner's reply, plus a next_page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send data_id or url. Each page is one call, charged separately.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "data_id",
+        "required": false,
+        "description": "The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result)."
+      },
+      {
+        "name": "url",
+        "required": false,
+        "description": "A Google Maps place link that contains the place's data id (0x...:0x...)."
+      },
+      {
+        "name": "sort",
+        "required": false,
+        "description": "relevant, newest, highest or lowest. Defaults to relevant."
+      },
+      {
+        "name": "next_page_token",
+        "required": false,
+        "description": "The next_page_token from the previous page's response."
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en."
+      }
+    ]
+  },
+  {
     "name": "googleNewsSearch",
     "path": "/google/news",
     "summary": "Google News API",
@@ -502,6 +1110,269 @@ export const ENDPOINTS: readonly Endpoint[] = [
         "name": "query",
         "required": true,
         "description": "Topic or company. Type a topic, a company or a person."
+      }
+    ]
+  },
+  {
+    "name": "googlePatentDetails",
+    "path": "/google/patents/details",
+    "summary": "Google Patent Details API",
+    "description": "One patent in full: title, abstract, claims, description, inventors, assignees, dates, PDF link, citations and the patents that cite it. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+    "credits": 5,
+    "params": [
+      {
+        "name": "patent_id",
+        "required": true,
+        "description": "The patent number, like US10000000B2 (a patent/US10000000B2/en id from a search works too)."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Two-letter language code. Defaults to en."
+      }
+    ]
+  },
+  {
+    "name": "googlePatents",
+    "path": "/google/patents",
+    "summary": "Google Patents Search API",
+    "description": "Patents matching a search: patent id and link, title, snippet, dates, inventor, assignee and the total count. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 500 characters. Separate several terms with ;."
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Page, 0 to 100. Defaults to 0."
+      },
+      {
+        "name": "num",
+        "required": false,
+        "description": "Results per page, 1 to 100. Defaults to 10."
+      },
+      {
+        "name": "sort",
+        "required": false,
+        "description": "new or old. Leave out for relevance."
+      },
+      {
+        "name": "before",
+        "required": false,
+        "description": "Only before this date, like priority:20200101 (or filing: or publication:)."
+      },
+      {
+        "name": "after",
+        "required": false,
+        "description": "Only after this date, like priority:20200101 (or filing: or publication:)."
+      },
+      {
+        "name": "inventor",
+        "required": false,
+        "description": "Inventor name, up to 200 characters, without & or #."
+      },
+      {
+        "name": "assignee",
+        "required": false,
+        "description": "Assignee name, up to 200 characters, without & or #."
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Patent offices as comma-separated 2-letter codes, like US,WO."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Patent languages as comma-separated names, like ENGLISH,GERMAN."
+      },
+      {
+        "name": "status",
+        "required": false,
+        "description": "GRANT or APPLICATION."
+      },
+      {
+        "name": "type",
+        "required": false,
+        "description": "PATENT or DESIGN."
+      },
+      {
+        "name": "litigation",
+        "required": false,
+        "description": "YES or NO."
+      },
+      {
+        "name": "clustered",
+        "required": false,
+        "description": "true to group results by classification. Defaults to false."
+      },
+      {
+        "name": "dups",
+        "required": false,
+        "description": "language to group results by family language."
+      },
+      {
+        "name": "scholar",
+        "required": false,
+        "description": "true to include Google Scholar results. Defaults to false."
+      }
+    ]
+  },
+  {
+    "name": "googlePlayApp",
+    "path": "/google/play/app",
+    "summary": "Google Play App API",
+    "description": "A Google Play app's details: title, developer, description, rating, reviews, installs, price, version, updated date and screenshots. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+    "credits": 5,
+    "params": [
+      {
+        "name": "app_id",
+        "required": true,
+        "description": "The app's package name, like com.whatsapp, or its Google Play link."
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en."
+      }
+    ]
+  },
+  {
+    "name": "googlePlayReviews",
+    "path": "/google/play/reviews",
+    "summary": "Google Play Reviews API",
+    "description": "Reviews of a Google Play app: rating, text, date, likes, app version and the developer's reply, plus a page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "app_id",
+        "required": true,
+        "description": "The app's package name, like com.whatsapp, or its Google Play link."
+      },
+      {
+        "name": "sort",
+        "required": false,
+        "description": "newest, rating or helpfulness. Defaults to newest."
+      },
+      {
+        "name": "num",
+        "required": false,
+        "description": "Reviews per page, 1 to 150. Defaults to 40."
+      },
+      {
+        "name": "rating",
+        "required": false,
+        "description": "Only reviews with this star rating, 1 to 5."
+      },
+      {
+        "name": "page_token",
+        "required": false,
+        "description": "The next_page_token from the previous page's response."
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en."
+      }
+    ]
+  },
+  {
+    "name": "googlePlaySearch",
+    "path": "/google/play/search",
+    "summary": "Google Play Search API",
+    "description": "Google Play apps matching a search: app id, title, developer, icon, rating and price. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+    "credits": 5,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters."
+      },
+      {
+        "name": "num",
+        "required": false,
+        "description": "Apps to return, 1 to 50. Defaults to 20."
+      },
+      {
+        "name": "price",
+        "required": false,
+        "description": "all, free or paid. Defaults to all."
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en."
+      }
+    ]
+  },
+  {
+    "name": "googleScholarAuthor",
+    "path": "/google/scholar/author",
+    "summary": "Google Scholar Author API",
+    "description": "A Google Scholar author profile: name, affiliation, interests, the citation table (citations, h-index, i10-index) and their articles with citation counts. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+    "credits": 5,
+    "params": [
+      {
+        "name": "author_id",
+        "required": true,
+        "description": "The author's Scholar id, like JicYPdAAAAAJ (the user= value in a profile link)."
+      },
+      {
+        "name": "results",
+        "required": false,
+        "description": "Articles per page, 1 to 100. Defaults to 20."
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Page of articles, 0 to 50. Defaults to 0."
+      },
+      {
+        "name": "sort",
+        "required": false,
+        "description": "title or pubdate. Leave out for most cited first."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en."
+      }
+    ]
+  },
+  {
+    "name": "googleTrendsAutocomplete",
+    "path": "/google/trends/autocomplete",
+    "summary": "Google Trends Autocomplete API",
+    "description": "The topics Google Trends suggests for a search: each with its topic id, title and type. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ",
+    "credits": 5,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 100 characters."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en."
       }
     ]
   },
