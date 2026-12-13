@@ -127,7 +127,7 @@ export class ScrapingRabbit extends Methods {
     const apiKey = options.apiKey ?? readEnvKey();
     if (!apiKey) {
       throw new ScrapingRabbitError(
-        "No API key. Pass { apiKey } or set SCRAPINGRABBIT_API_KEY. Get a free key (100 credits, no card) at https://scrapingrabbit.com/login",
+        "No API key. Pass { apiKey } or set SCRAPINGRABBIT_API_KEY. Get a free key (1,000 credits, no card) at https://scrapingrabbit.com/login",
         "MISSING_API_KEY",
       );
     }
