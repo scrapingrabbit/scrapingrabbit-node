@@ -1,21 +1,107 @@
 name: Publish to npm
 
-# Push a version tag (for example after `npm version patch`) and this publishes that commit.
+# Two ways in:
+# - Push a version tag (for example after `npm version patch`) and this publishes that commit.
+# - Every day at 02:23 UTC (after the website's scheduled release deploy at 00:10 UTC) it regenerates the methods from
+#   the live https://scrapingrabbit.com/openapi.json and releases when the API changed: new endpoints are a minor
+#   bump, changed ones a patch. If an endpoint disappeared it publishes nothing and opens an issue instead (a removal
+#   breaks callers and needs a person). If the version on main never reached npm (a failed publish), it publishes that.
 # No npm token is stored: npm trusts this workflow through "trusted publishing" (OIDC), set once
 # on the package's Settings page on npmjs.com (repo scrapingrabbit/scrapingrabbit-node, workflow publish.yml).
 on:
   push:
     tags: ["v*"]
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
 
-permissions:
-  contents: read
-  id-token: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
 
 jobs:
-  publish:
+  regenerate:
+    if: ${{ github.event_name != 'push' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+    env:
+      PACKAGE: scrapingrabbit
+      GENERATED: src/methods.generated.ts
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - id: release
+        name: Regenerate, then commit, tag and push when the API changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          CURRENT=$(node -p "require('./package.json').version")
+          # Empty output or E404 means npm does not have it; any other output (a network error) is not a reason to publish.
+          SEEN=$(npm view "$PACKAGE@$CURRENT" version 2>&1 || true)
+          # The retry below needs the version's tag. A bump merged without its tag would fail every day, so say so once
+          # and carry on with regeneration (the next release gets a new version and tag).
+          if ! git ls-remote --exit-code --tags origin "refs/tags/v$CURRENT" >/dev/null; then
+            TITLE="Version v$CURRENT on main has no tag"
+            if [ "$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq length)" = "0" ]; then
+              gh issue create --title "$TITLE" --body "main is at v$CURRENT but that tag does not exist, so it was never published. Push the tag (git tag v$CURRENT && git push origin v$CURRENT) to publish it, or ignore this: the next scheduled release bumps past it."
+            fi
+          elif [ -z "$SEEN" ] || grep -q E404 <<<"$SEEN"; then
+            echo "v$CURRENT is on main but not on npm (an earlier publish failed). Publishing it first."
+            echo "tag=v$CURRENT" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          npm run generate
+          if git diff --quiet; then echo "The live spec matches the published methods. Nothing to release."; exit 0; fi
+
+          paths() { grep -o '"/[A-Za-z0-9/_.:-]*"' | sort -u; }
+          REMOVED=$(comm -23 <(git show "HEAD:$GENERATED" | paths) <(paths < "$GENERATED"))
+          ADDED=$(comm -13 <(git show "HEAD:$GENERATED" | paths) <(paths < "$GENERATED"))
+          if [ -n "$REMOVED" ]; then
+            TITLE="Not released: endpoints removed from the API spec"
+            if [ "$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq length)" = "0" ]; then
+              gh issue create --title "$TITLE" --body "$(printf 'The live spec no longer has these paths, which would delete methods callers may use:\n\n%s\n\nRelease by hand if this is intended (npm version major or minor, then push the tag).' "$REMOVED")"
+            fi
+            echo "Endpoints were removed; not publishing automatically."
+            exit 0
+          fi
+
+          npm run build
+          npm test
+          if [ -n "$ADDED" ]; then BUMP="minor"; else BUMP="patch"; fi
+          VERSION=$(npm version "$BUMP" --no-git-tag-version)
+          git config user.name "release-bot"
+          git config user.email "release-bot@users.noreply.github.com"
+          git commit -am "${VERSION#v}: regenerate from the live spec (scheduled)"
+          git tag "$VERSION"
+          git push origin main "$VERSION"
+          echo "tag=$VERSION" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: regenerate
+    # Runs for a pushed tag (regenerate is skipped then) or when regenerate chose a tag. A tag pushed by the
+    # workflow token does not start a new run, which is why publishing happens here and not on that push.
+    if: ${{ !cancelled() && (github.event_name == 'push' || needs.regenerate.outputs.tag != '') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TAG: ${{ needs.regenerate.outputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -23,7 +109,7 @@ jobs:
       - name: Tag must match package.json
         run: |
           PKG="v$(node -p "require('./package.json').version")"
-          if [ "$GITHUB_REF_NAME" != "$PKG" ]; then echo "Tag $GITHUB_REF_NAME does not match package.json $PKG"; exit 1; fi
+          if [ "$TAG" != "$PKG" ]; then echo "Tag $TAG does not match package.json $PKG"; exit 1; fi
       # npm ci runs `prepare`, which builds dist/. The committed src/methods.generated.ts is published as is.
       - run: npm ci
       - run: npm test
