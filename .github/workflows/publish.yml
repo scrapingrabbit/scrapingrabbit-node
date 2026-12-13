@@ -1,21 +1,68 @@
 name: Publish to npm
 
-# Push a version tag (for example after `npm version patch`) and this publishes that commit.
+# Two ways in:
+# - Push a version tag (for example after `npm version patch`) and this publishes that commit.
+# - Every day at 01:00 UTC (after the website's scheduled release deploy at 00:10 UTC) it regenerates the methods from
+#   the live https://scrapingrabbit.com/openapi.json. If nothing changed it stops. If the API gained or changed
+#   endpoints it runs the tests, bumps the patch version, commits and tags that on main, and publishes it.
 # No npm token is stored: npm trusts this workflow through "trusted publishing" (OIDC), set once
 # on the package's Settings page on npmjs.com (repo scrapingrabbit/scrapingrabbit-node, workflow publish.yml).
 on:
   push:
     tags: ["v*"]
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
 
-permissions:
-  contents: read
-  id-token: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
 
 jobs:
-  publish:
+  regenerate:
+    if: ${{ github.event_name != 'push' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run generate
+      - id: release
+        name: Commit, tag and push when the API changed
+        run: |
+          if git diff --quiet; then echo "The live spec matches the published methods. Nothing to release."; exit 0; fi
+          npm test
+          VERSION=$(npm version patch --no-git-tag-version)
+          git config user.name "release-bot"
+          git config user.email "release-bot@users.noreply.github.com"
+          git commit -am "${VERSION#v}: regenerate from the live spec (scheduled)"
+          git tag "$VERSION"
+          git push origin main "$VERSION"
+          echo "tag=$VERSION" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: regenerate
+    # Runs for a pushed tag (regenerate is skipped then) or when regenerate made a new tag. A tag pushed by the
+    # workflow token does not start a new run, which is why publishing happens here and not on that push.
+    if: ${{ always() && (github.event_name == 'push' || needs.regenerate.outputs.tag != '') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TAG: ${{ needs.regenerate.outputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -23,7 +70,7 @@ jobs:
       - name: Tag must match package.json
         run: |
           PKG="v$(node -p "require('./package.json').version")"
-          if [ "$GITHUB_REF_NAME" != "$PKG" ]; then echo "Tag $GITHUB_REF_NAME does not match package.json $PKG"; exit 1; fi
+          if [ "$TAG" != "$PKG" ]; then echo "Tag $TAG does not match package.json $PKG"; exit 1; fi
       # npm ci runs `prepare`, which builds dist/. The committed src/methods.generated.ts is published as is.
       - run: npm ci
       - run: npm test
