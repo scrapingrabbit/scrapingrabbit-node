@@ -48,7 +48,14 @@ jobs:
           CURRENT=$(node -p "require('./package.json').version")
           # Empty output or E404 means npm does not have it; any other output (a network error) is not a reason to publish.
           SEEN=$(npm view "$PACKAGE@$CURRENT" version 2>&1 || true)
-          if [ -z "$SEEN" ] || grep -q E404 <<<"$SEEN"; then
+          # The retry below needs the version's tag. A bump merged without its tag would fail every day, so say so once
+          # and carry on with regeneration (the next release gets a new version and tag).
+          if ! git ls-remote --exit-code --tags origin "refs/tags/v$CURRENT" >/dev/null; then
+            TITLE="Version v$CURRENT on main has no tag"
+            if [ "$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq length)" = "0" ]; then
+              gh issue create --title "$TITLE" --body "main is at v$CURRENT but that tag does not exist, so it was never published. Push the tag (git tag v$CURRENT && git push origin v$CURRENT) to publish it, or ignore this: the next scheduled release bumps past it."
+            fi
+          elif [ -z "$SEEN" ] || grep -q E404 <<<"$SEEN"; then
             echo "v$CURRENT is on main but not on npm (an earlier publish failed). Publishing it first."
             echo "tag=v$CURRENT" >> "$GITHUB_OUTPUT"
             exit 0
