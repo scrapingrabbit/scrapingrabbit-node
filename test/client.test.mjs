@@ -196,7 +196,8 @@ test("a Retry-After longer than 30 s is handed to the caller instead of retrying
 });
 
 test("every endpoint has a method, and CommonJS require works", () => {
-  assert.equal(METHOD_NAMES.length, 65);
+  // A floor, not an exact count: the scheduled release adds endpoints without a person editing this file.
+  assert.ok(METHOD_NAMES.length >= 144, `only ${METHOD_NAMES.length} methods`);
   const instance = client();
   for (const name of METHOD_NAMES) assert.equal(typeof instance[name], "function", name);
   const cjs = createRequire(import.meta.url)("../dist/cjs/index.js");
