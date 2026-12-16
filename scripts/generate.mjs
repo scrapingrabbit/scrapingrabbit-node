@@ -18,6 +18,10 @@ const comment = (text) => (text ?? "").replace(/\*\//g, "*\\/").replace(/\s+/g, 
 const RESERVED = new Set(["request", "constructor", "prototype", "toString", "valueOf", "hasOwnProperty"]);
 const SAFE_PATH = /^\/[A-Za-z0-9/_-]*$/;
 
+// Keyless account sign-up (POST, for agents getting a key by email code). It is not a data call, so the client skips it.
+const SIGNUP_PATHS = new Set(["/signup", "/signup/verify"]);
+for (const path of SIGNUP_PATHS) delete spec.paths[path];
+
 // This client only knows GET with query parameters. Fail loudly rather than silently drop an endpoint.
 for (const [path, item] of Object.entries(spec.paths)) {
   const methods = Object.keys(item).filter((key) => ["get", "post", "put", "patch", "delete"].includes(key));
