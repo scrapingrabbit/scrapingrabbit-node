@@ -558,6 +558,13 @@ export interface IdealistaSearchParams {
   url?: string;
 }
 
+export interface InstagramExploreParams {
+  /** One section to page through: trending_now, entertainment, celebrities, browse_categories, get_inspired, learn_something_new, shop_the_trends, trending_month. */
+  section?: string;
+  /** With section: the next_cursor from the previous page. */
+  cursor?: string;
+}
+
 export interface InstagramHighlightViewerParams {
   /** Instagram username. Type a username with or without the @, or paste a profile link. */
   username: string;
@@ -848,14 +855,109 @@ export interface TelegramPostsParams {
   before?: string;
 }
 
+export interface ThreadsPostParams {
+  /** A Threads post link: https://www.threads.com/@<user>/post/<code> (threads.net works too). */
+  url: string;
+}
+
+export interface ThreadsPostsParams {
+  /** A Threads username like zuck (a leading @ is fine), or a threads.com profile link. */
+  username: string;
+}
+
+export interface ThreadsProfileParams {
+  /** A Threads username like zuck (a leading @ is fine), or a threads.com profile link. */
+  username: string;
+}
+
+export interface ThreadsSearchParams {
+  /** Search words, up to 200 characters. */
+  query: string;
+}
+
+export interface TiktokAdsAdvertisersParams {
+  /** Search words, up to 100 characters. */
+  query: string;
+  /** Ad Library region, a country code: AT, BE, BG, BR, CH, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GR, HR, HU, IE, IS, IT, LI, LT, LU, LV, MT, NL, NO, PL, PT, RO, SE, SI, SK, TR. Defaults to FR. */
+  region?: string;
+}
+
+export interface TiktokCollectionsParams {
+  /** A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. */
+  username: string;
+  /** The next_cursor from the previous page. Defaults to 0 (the first page). */
+  cursor?: string;
+}
+
+export interface TiktokCommentRepliesParams {
+  /** The numeric video id. */
+  video_id: string;
+  /** The id of a comment from the comments endpoint. */
+  comment_id: string;
+  /** Comments per page, 1 to 50. Defaults to 20. */
+  count?: string;
+  /** The next_cursor from the previous page, 0 to 5000. Defaults to 0. */
+  cursor?: string;
+}
+
+export interface TiktokCommentsParams {
+  /** A TikTok video link (tiktok.com/@user/video/<id>) or a short link (vm.tiktok.com/<code>). */
+  url?: string;
+  /** Instead of url: the numeric video id. */
+  video_id?: string;
+  /** Comments per page, 1 to 50. Defaults to 20. */
+  count?: string;
+  /** The next_cursor from the previous page, 0 to 5000. Defaults to 0. */
+  cursor?: string;
+}
+
 export interface TiktokEngagementRateCalculatorParams {
   /** TikTok username. Type a username with or without the @, or paste a profile link. */
   username: string;
 }
 
+export interface TiktokHashtagParams {
+  /** A TikTok hashtag of 1 to 100 letters, digits or underscores (with or without #), or a tiktok.com/tag/<name> link. */
+  hashtag: string;
+}
+
+export interface TiktokLiveParams {
+  /** A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. */
+  username: string;
+}
+
+export interface TiktokPlaylistsParams {
+  /** A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. */
+  username: string;
+  /** The next_cursor from the previous page. Defaults to 0 (the first page). */
+  cursor?: string;
+}
+
+export interface TiktokProfileRegionParams {
+  /** A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. */
+  username: string;
+}
+
+export interface TiktokProfileVideosParams {
+  /** A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. */
+  username: string;
+  /** The next_cursor from the previous page. */
+  cursor?: string;
+}
+
 export interface TiktokProfileViewerParams {
   /** TikTok username. Type a username with or without the @, or paste a profile link. */
   username: string;
+}
+
+export interface TiktokSearchSuggestionsParams {
+  /** Search words, up to 100 characters. */
+  query: string;
+}
+
+export interface TiktokSearchUsersParams {
+  /** Search words, up to 100 characters. */
+  query: string;
 }
 
 export interface TiktokTranscriptParams {
@@ -1026,6 +1128,31 @@ export interface YahooFinanceSearchParams {
   query: string;
 }
 
+export interface YelpBusinessParams {
+  /** A Yelp business link like https://www.yelp.com/biz/joes-pizza-new-york-148, or just its alias (joes-pizza-new-york-148). */
+  url: string;
+}
+
+export interface YelpReviewsParams {
+  /** A Yelp business link like https://www.yelp.com/biz/joes-pizza-new-york-148, or just its alias (joes-pizza-new-york-148). */
+  url: string;
+  /** Order of the reviews. Defaults to relevance. */
+  sort?: string;
+  /** Results page, 1 to 250. Defaults to 1. */
+  page?: string;
+  /** Only reviews that mention these words, up to 100 characters. */
+  query?: string;
+}
+
+export interface YelpSearchParams {
+  /** Search words, up to 100 characters. */
+  query: string;
+  /** A city, address or postcode, up to 100 characters. */
+  location: string;
+  /** How many businesses, 1 to 25. Defaults to 25. */
+  limit?: string;
+}
+
 export interface YoutubeBannerDownloaderParams {
   /** Channel handle or link. Enter a handle like @mkbhd, a youtube.com link or a channel ID. */
   channel_id: string;
@@ -1173,7 +1300,7 @@ export interface YoutubeVideoSponsorsParams {
   url: string;
 }
 
-/** One method per API endpoint (153). Each returns the answer's `data`. */
+/** One method per API endpoint (172). Each returns the answer's `data`. */
 export abstract class Methods {
   protected abstract request<T>(path: string, query: object, options?: RequestOptions): Promise<T>;
 
@@ -1482,17 +1609,22 @@ export abstract class Methods {
     return this.request<T>("/idealista/search", params, options);
   }
 
-  /** Browse a profile's Instagram highlights and the stories inside them. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Photo and video links come from Instagram's own servers and may stop working after a while, so open them while you need them. A private account may show no highlights. */
+  /** The sections of Instagram's logged-out explore page: trending keywords with post counts and a featured reel, celebrity profiles and browse categories. Without a section, each section's first 12; with one, that section 12 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). What Instagram shows depends on where the visitor is; these come from our server's location. Each page is one call, charged separately. */
+  instagramExplore<T = any>(params: InstagramExploreParams = {}, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/instagram/explore", params, options);
+  }
+
+  /** Browse a profile's Instagram highlights and the stories inside them. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Photo and video links come from Instagram's own servers and may stop working after a while, so open them while you need them. A private account may show no highlights. */
   instagramHighlightViewer<T = any>(params: InstagramHighlightViewerParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/instagram/highlights", params, options);
   }
 
-  /** View the public stats, bio and links of an Instagram profile. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Private accounts show their public header only. Counts are a snapshot and can differ slightly from the app. */
+  /** View the public stats, bio and links of an Instagram profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Private accounts show their public header only. Counts are a snapshot and can differ slightly from the app. */
   instagramProfileViewer<T = any>(params: InstagramProfileViewerParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/instagram/profile", params, options);
   }
 
-  /** See if an Instagram username is free, or who has it. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public Instagram data at the time of the search. A name shown as available can still be blocked by Instagram at sign-up. */
+  /** See if an Instagram username is free, or who has it. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public Instagram data at the time of the search. A name shown as available can still be blocked by Instagram at sign-up. */
   instagramUsernameChecker<T = any>(params: InstagramUsernameCheckerParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/instagram/username/check", params, options);
   }
@@ -1622,7 +1754,7 @@ export abstract class Methods {
     return this.request<T>("/similarweb/website", params, options);
   }
 
-  /** See a public Snapchat profile without an account. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles can be read. Private accounts show no data. Subscriber counts shown are the ones Snapchat publishes on the profile. */
+  /** See a public Snapchat profile without an account. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles can be read. Private accounts show no data. Subscriber counts shown are the ones Snapchat publishes on the profile. */
   snapchatProfileViewer<T = any>(params: SnapchatProfileViewerParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/snapchat/profile", params, options);
   }
@@ -1702,22 +1834,97 @@ export abstract class Methods {
     return this.request<T>("/telegram/posts", params, options);
   }
 
-  /** See an account's engagement rate from its recent videos. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The rate uses only the latest 10 videos, so a recent viral or flop video moves it a lot. Very large accounts often have a low rate by followers but a high rate by views, so read both numbers. Only public data is used. */
+  /** One Threads post with its text, time, counts, images, videos and link, plus the first page of replies. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only the first page of replies; has_more_replies says whether there are more. A deleted or unknown post is a 404. */
+  threadsPost<T = any>(params: ThreadsPostParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/threads/post", params, options);
+  }
+
+  /** A public Threads profile and its latest posts (about 15) with text, time, likes, replies, reposts, quotes, images, videos and links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Threads shows logged-out visitors only the latest ~15 posts, so there is no next page. A private account returns the profile with no posts. */
+  threadsPosts<T = any>(params: ThreadsPostsParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/threads/posts", params, options);
+  }
+
+  /** A public Threads profile: name, bio, bio links, follower count, verified and private flags, and profile picture. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown account is a 404. */
+  threadsProfile<T = any>(params: ThreadsProfileParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/threads/profile", params, options);
+  }
+
+  /** Top Threads posts for a keyword, with author, text, time, counts and media. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Top results only: Threads gives logged-out visitors no recent tab and no next page. */
+  threadsSearch<T = any>(params: ThreadsSearchParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/threads/search", params, options);
+  }
+
+  /** Advertisers in TikTok's Ad Library whose name matches a search, with their advertiser ids. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). TikTok's Ad Library covers ads shown in the EU, EEA, UK, Switzerland, Turkey and Brazil only. */
+  tiktokAdsAdvertisers<T = any>(params: TiktokAdsAdvertisersParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/tiktok/ads/advertisers", params, options);
+  }
+
+  /** A public TikTok account's public collections (saved-video folders) with name, video count, cover and link, 20 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged. Each page is one call, charged separately. */
+  tiktokCollections<T = any>(params: TiktokCollectionsParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/tiktok/collections", params, options);
+  }
+
+  /** Replies to one TikTok comment with text, time, likes and author, up to 50 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. */
+  tiktokCommentReplies<T = any>(params: TiktokCommentRepliesParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/tiktok/comments/replies", params, options);
+  }
+
+  /** Comments on a TikTok video with text, time, likes, reply count, language and author, up to 50 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or video_id. For a photo post send video_id: its /photo/ link is refused. An unknown video, or one with comments turned off, answers an empty list. Each page is one call, charged separately. */
+  tiktokComments<T = any>(params: TiktokCommentsParams = {}, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/tiktok/comments", params, options);
+  }
+
+  /** See an account's engagement rate from its recent videos. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The rate uses only the latest 10 videos, so a recent viral or flop video moves it a lot. Very large accounts often have a low rate by followers but a high rate by views, so read both numbers. Only public data is used. */
   tiktokEngagementRateCalculator<T = any>(params: TiktokEngagementRateCalculatorParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/tiktok/engagement", params, options);
   }
 
-  /** View the public stats, bio and link of a TikTok profile. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Counts are a snapshot and can differ slightly from the app. */
+  /** A TikTok hashtag's video and view counts plus about 30 to 60 of its top videos, with stats, author and music. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Usually takes 15 to 30 seconds. An unknown hashtag is a 404. Runs a real browser on our side. When every browser is busy the answer is a 502 UPSTREAM_ERROR, which is not charged. */
+  tiktokHashtag<T = any>(params: TiktokHashtagParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/tiktok/hashtag", params, options);
+  }
+
+  /** Whether a TikTok account is live now, with its room id, title, start time and viewer counts. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Stream links are not included. An unknown account is a 404. */
+  tiktokLive<T = any>(params: TiktokLiveParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/tiktok/live", params, options);
+  }
+
+  /** A public TikTok account's playlists with name, video count, cover and link, 20 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged. Each page is one call, charged separately. */
+  tiktokPlaylists<T = any>(params: TiktokPlaylistsParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/tiktok/playlists", params, options);
+  }
+
+  /** The country a TikTok account posts from, read from its newest posts. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). TikTok publishes no account region: this is the country the newest post was created in (up to 3 posts are tried). region can be null. A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged. */
+  tiktokProfileRegion<T = any>(params: TiktokProfileRegionParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/tiktok/profile/region", params, options);
+  }
+
+  /** A public TikTok account's videos, newest first, 15 a page, with stats, hashtags, music and video details. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged. Each page is one call, charged separately. */
+  tiktokProfileVideos<T = any>(params: TiktokProfileVideosParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/tiktok/profile/videos", params, options);
+  }
+
+  /** View the public stats, bio and link of a TikTok profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Counts are a snapshot and can differ slightly from the app. */
   tiktokProfileViewer<T = any>(params: TiktokProfileViewerParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/tiktok/profile", params, options);
   }
 
-  /** Get the spoken words of any TikTok video as text. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when TikTok has captions for the video. Videos with no speech or no captions return nothing. Auto-generated captions can contain mistakes. Photo posts and private videos have no transcript. */
+  /** The search-box suggestions TikTok shows for a keyword. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). */
+  tiktokSearchSuggestions<T = any>(params: TiktokSearchSuggestionsParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/tiktok/search/suggestions", params, options);
+  }
+
+  /** The first 10 TikTok accounts for a search, with followers, likes, bio and verified status. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Logged-out TikTok shows only the first 10 accounts, so there is no next page. Runs a real browser on our side. When every browser is busy the answer is a 502 UPSTREAM_ERROR, which is not charged. */
+  tiktokSearchUsers<T = any>(params: TiktokSearchUsersParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/tiktok/search/users", params, options);
+  }
+
+  /** Get the spoken words of any TikTok video as text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when TikTok has captions for the video. Videos with no speech or no captions return nothing. Auto-generated captions can contain mistakes. Photo posts and private videos have no transcript. */
   tiktokTranscript<T = any>(params: TiktokTranscriptParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/tiktok/transcript", params, options);
   }
 
-  /** See if a TikTok username is free, or who has it. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public TikTok data at the time of the search. A name shown as available can still be blocked by TikTok at sign-up. */
+  /** See if a TikTok username is free, or who has it. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public TikTok data at the time of the search. A name shown as available can still be blocked by TikTok at sign-up. */
   tiktokUsernameChecker<T = any>(params: TiktokUsernameCheckerParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/tiktok/username/check", params, options);
   }
@@ -1817,7 +2024,7 @@ export abstract class Methods {
     return this.request<T>("/weibo/trending", {}, options);
   }
 
-  /** Get the spoken words of any X video as text. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when X has captions for the video. Many videos have none. Auto-generated captions can contain mistakes. Posts without a video, and private accounts, have no transcript. */
+  /** Get the spoken words of any X video as text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when X has captions for the video. Many videos have none. Auto-generated captions can contain mistakes. Posts without a video, and private accounts, have no transcript. */
   xVideoTranscript<T = any>(params: XVideoTranscriptParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/twitter/transcript", params, options);
   }
@@ -1835,6 +2042,21 @@ export abstract class Methods {
   /** Tickers and news matching a company name or ticker: symbol, name, type, exchange, sector and industry, plus recent news with publisher, link, time and related tickers. Up to 10 of each. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). */
   yahooFinanceSearch<T = any>(params: YahooFinanceSearchParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/yahoo-finance/search", params, options);
+  }
+
+  /** A Yelp business's details: rating, review count, price range, categories, address, phone, website, open now and opening hours. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown business is a 404. */
+  yelpBusiness<T = any>(params: YelpBusinessParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/yelp/business", params, options);
+  }
+
+  /** Reviews of a Yelp business, 20 a page, with rating, text, date, language, reviewer stats and photos. Sort them or filter by a keyword. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A business with no reviews answers an empty list. Each page is one call, charged separately. */
+  yelpReviews<T = any>(params: YelpReviewsParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/yelp/reviews", params, options);
+  }
+
+  /** Yelp businesses for a search and location: name, rating, review count, price range, categories, address, neighbourhoods and photo. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of up to 25 businesses; there is no next page. */
+  yelpSearch<T = any>(params: YelpSearchParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/yelp/search", params, options);
   }
 
   /** Get a channel's full-size banner and profile picture. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Channels without a banner show only the profile picture. Images belong to the channel owner. Use them only as the owner allows. */
@@ -1944,7 +2166,7 @@ export abstract class Methods {
 }
 
 /** Every endpoint's method name, for tests and tooling. */
-export const METHOD_NAMES = ["accountCredits","airbnbListing","airbnbReviews","airbnbSearch","amazonBestSellersViewer","amazonKeywordTool","amazonOffers","amazonProduct","amazonProductSearch","appleMusicAlbum","appleMusicArtist","appleMusicSearch","appleMusicTrack","appleProduct","appStoreReviewsViewer","appStoreSearch","autoscout24Listing","autoscout24Search","blueskyPost","blueskyPosts","blueskyProfile","cosmosCollection","cosmosCollectionPosts","cosmosPost","cosmosProfile","cosmosSearch","cosmosUserCollections","cosmosUserPosts","creatorEmails","domainAgeChecker","domainAuthorityChecker","emailVerifier","forexfactoryCalendar","githubContributions","githubTrending","githubTrendingDevelopers","googleAdsAd","googleAdsAds","googleAdsAdvertisers","googleAutocomplete","googleFinance","googleFlights","googleGoto","googleHotels","googleMapsBusinessSearch","googleMapsPhotos","googleMapsPlace","googleMapsReviews","googleNewsSearch","googlePatentDetails","googlePatents","googlePlayApp","googlePlayReviews","googlePlaySearch","googleScholarAuthor","googleSearchLight","googleTrendsAutocomplete","googleTrendsExplorer","homeDepotProduct","homeDepotSearch","idealistaSearch","instagramHighlightViewer","instagramProfileViewer","instagramUsernameChecker","investingEconomicCalendar","kleinanzeigenSearch","kwaiPost","kwaiPosts","kwaiProfile","linkInBioPage","olxOffer","olxSearch","pinterestBoard","pinterestBoards","pinterestPin","pinterestProfile","pinterestSearch","pinterestTopic","pinterestUserPins","rumbleChannel","rumbleVideo","scholarPapersAuthor","scholarPapersAuthorSearch","scholarPapersPaper","scholarPapersSearch","shopifyStore","shopifyStoreReport","similarwebSimilarSites","similarwebWebsite","snapchatProfileViewer","snapchatSpotlight","snapchatSpotlightComments","soundcloudArtist","soundcloudTrack","soundcloudTracks","spotifyAlbum","spotifyArtist","spotifyEpisodes","spotifyPlaylist","spotifyPodcast","spotifySearch","spotifyTrack","telegramChannel","telegramPost","telegramPosts","tiktokEngagementRateCalculator","tiktokProfileViewer","tiktokTranscript","tiktokUsernameChecker","twitchChannel","twitchClip","twitchSchedule","twitchVideos","twitterProfile","twitterTweet","twitterTweets","vintedSearch","vintedSeller","vintedSellerItems","walmartKeywordTool","walmartProduct","walmartProductSearch","walmartReviews","websiteTrafficChecker","weiboComments","weiboPost","weiboProfile","weiboTrending","xVideoTranscript","yahooFinanceChart","yahooFinanceQuote","yahooFinanceSearch","youtubeBannerDownloader","youtubeChannelIdFinder","youtubeChannelPlaylists","youtubeChannelPosts","youtubeChannelSearch","youtubeChannelVideos","youtubeChannelViewer","youtubeCommentExtractor","youtubeCommentReplies","youtubeFrames","youtubeHashtag","youtubePlaylist","youtubePost","youtubeSearch","youtubeSearchSuggestions","youtubeShortsTrending","youtubeTagExtractor","youtubeTranscript","youtubeTranscriptLanguages","youtubeVideoDislikes","youtubeVideoSponsors"] as const;
+export const METHOD_NAMES = ["accountCredits","airbnbListing","airbnbReviews","airbnbSearch","amazonBestSellersViewer","amazonKeywordTool","amazonOffers","amazonProduct","amazonProductSearch","appleMusicAlbum","appleMusicArtist","appleMusicSearch","appleMusicTrack","appleProduct","appStoreReviewsViewer","appStoreSearch","autoscout24Listing","autoscout24Search","blueskyPost","blueskyPosts","blueskyProfile","cosmosCollection","cosmosCollectionPosts","cosmosPost","cosmosProfile","cosmosSearch","cosmosUserCollections","cosmosUserPosts","creatorEmails","domainAgeChecker","domainAuthorityChecker","emailVerifier","forexfactoryCalendar","githubContributions","githubTrending","githubTrendingDevelopers","googleAdsAd","googleAdsAds","googleAdsAdvertisers","googleAutocomplete","googleFinance","googleFlights","googleGoto","googleHotels","googleMapsBusinessSearch","googleMapsPhotos","googleMapsPlace","googleMapsReviews","googleNewsSearch","googlePatentDetails","googlePatents","googlePlayApp","googlePlayReviews","googlePlaySearch","googleScholarAuthor","googleSearchLight","googleTrendsAutocomplete","googleTrendsExplorer","homeDepotProduct","homeDepotSearch","idealistaSearch","instagramExplore","instagramHighlightViewer","instagramProfileViewer","instagramUsernameChecker","investingEconomicCalendar","kleinanzeigenSearch","kwaiPost","kwaiPosts","kwaiProfile","linkInBioPage","olxOffer","olxSearch","pinterestBoard","pinterestBoards","pinterestPin","pinterestProfile","pinterestSearch","pinterestTopic","pinterestUserPins","rumbleChannel","rumbleVideo","scholarPapersAuthor","scholarPapersAuthorSearch","scholarPapersPaper","scholarPapersSearch","shopifyStore","shopifyStoreReport","similarwebSimilarSites","similarwebWebsite","snapchatProfileViewer","snapchatSpotlight","snapchatSpotlightComments","soundcloudArtist","soundcloudTrack","soundcloudTracks","spotifyAlbum","spotifyArtist","spotifyEpisodes","spotifyPlaylist","spotifyPodcast","spotifySearch","spotifyTrack","telegramChannel","telegramPost","telegramPosts","threadsPost","threadsPosts","threadsProfile","threadsSearch","tiktokAdsAdvertisers","tiktokCollections","tiktokCommentReplies","tiktokComments","tiktokEngagementRateCalculator","tiktokHashtag","tiktokLive","tiktokPlaylists","tiktokProfileRegion","tiktokProfileVideos","tiktokProfileViewer","tiktokSearchSuggestions","tiktokSearchUsers","tiktokTranscript","tiktokUsernameChecker","twitchChannel","twitchClip","twitchSchedule","twitchVideos","twitterProfile","twitterTweet","twitterTweets","vintedSearch","vintedSeller","vintedSellerItems","walmartKeywordTool","walmartProduct","walmartProductSearch","walmartReviews","websiteTrafficChecker","weiboComments","weiboPost","weiboProfile","weiboTrending","xVideoTranscript","yahooFinanceChart","yahooFinanceQuote","yahooFinanceSearch","yelpBusiness","yelpReviews","yelpSearch","youtubeBannerDownloader","youtubeChannelIdFinder","youtubeChannelPlaylists","youtubeChannelPosts","youtubeChannelSearch","youtubeChannelVideos","youtubeChannelViewer","youtubeCommentExtractor","youtubeCommentReplies","youtubeFrames","youtubeHashtag","youtubePlaylist","youtubePost","youtubeSearch","youtubeSearchSuggestions","youtubeShortsTrending","youtubeTagExtractor","youtubeTranscript","youtubeTranscriptLanguages","youtubeVideoDislikes","youtubeVideoSponsors"] as const;
 
 export interface EndpointParam {
   name: string;
@@ -3440,11 +3662,30 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ]
   },
   {
+    "name": "instagramExplore",
+    "path": "/instagram/explore",
+    "summary": "Instagram Explore API",
+    "description": "The sections of Instagram's logged-out explore page: trending keywords with post counts and a featured reel, celebrity profiles and browse categories. Without a section, each section's first 12; with one, that section 12 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). What Instagram shows depends on where the visitor is; these come from our server's location. Each page is one call, charged separately.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "section",
+        "required": false,
+        "description": "One section to page through: trending_now, entertainment, celebrities, browse_categories, get_inspired, learn_something_new, shop_the_trends, trending_month."
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "With section: the next_cursor from the previous page."
+      }
+    ]
+  },
+  {
     "name": "instagramHighlightViewer",
     "path": "/instagram/highlights",
     "summary": "Instagram Highlights API",
-    "description": "Browse a profile's Instagram highlights and the stories inside them. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Photo and video links come from Instagram's own servers and may stop working after a while, so open them while you need them. A private account may show no highlights.",
-    "credits": 50,
+    "description": "Browse a profile's Instagram highlights and the stories inside them. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Photo and video links come from Instagram's own servers and may stop working after a while, so open them while you need them. A private account may show no highlights.",
+    "credits": 10,
     "params": [
       {
         "name": "username",
@@ -3457,8 +3698,8 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "instagramProfileViewer",
     "path": "/instagram/profile",
     "summary": "Instagram Profile API",
-    "description": "View the public stats, bio and links of an Instagram profile. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Private accounts show their public header only. Counts are a snapshot and can differ slightly from the app.",
-    "credits": 50,
+    "description": "View the public stats, bio and links of an Instagram profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Private accounts show their public header only. Counts are a snapshot and can differ slightly from the app.",
+    "credits": 10,
     "params": [
       {
         "name": "username",
@@ -3471,8 +3712,8 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "instagramUsernameChecker",
     "path": "/instagram/username/check",
     "summary": "Instagram Username Availability API",
-    "description": "See if an Instagram username is free, or who has it. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public Instagram data at the time of the search. A name shown as available can still be blocked by Instagram at sign-up.",
-    "credits": 50,
+    "description": "See if an Instagram username is free, or who has it. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public Instagram data at the time of the search. A name shown as available can still be blocked by Instagram at sign-up.",
+    "credits": 10,
     "params": [
       {
         "name": "username",
@@ -3980,8 +4221,8 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "snapchatProfileViewer",
     "path": "/snapchat/profile",
     "summary": "Snapchat Profile API",
-    "description": "See a public Snapchat profile without an account. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles can be read. Private accounts show no data. Subscriber counts shown are the ones Snapchat publishes on the profile.",
-    "credits": 50,
+    "description": "See a public Snapchat profile without an account. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles can be read. Private accounts show no data. Subscriber counts shown are the ones Snapchat publishes on the profile.",
+    "credits": 10,
     "params": [
       {
         "name": "username",
@@ -4231,16 +4472,248 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ]
   },
   {
+    "name": "threadsPost",
+    "path": "/threads/post",
+    "summary": "Threads Post API",
+    "description": "One Threads post with its text, time, counts, images, videos and link, plus the first page of replies. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only the first page of replies; has_more_replies says whether there are more. A deleted or unknown post is a 404.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Threads post link: https://www.threads.com/@<user>/post/<code> (threads.net works too)."
+      }
+    ]
+  },
+  {
+    "name": "threadsPosts",
+    "path": "/threads/posts",
+    "summary": "Threads Posts API",
+    "description": "A public Threads profile and its latest posts (about 15) with text, time, likes, replies, reposts, quotes, images, videos and links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Threads shows logged-out visitors only the latest ~15 posts, so there is no next page. A private account returns the profile with no posts.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "A Threads username like zuck (a leading @ is fine), or a threads.com profile link."
+      }
+    ]
+  },
+  {
+    "name": "threadsProfile",
+    "path": "/threads/profile",
+    "summary": "Threads Profile API",
+    "description": "A public Threads profile: name, bio, bio links, follower count, verified and private flags, and profile picture. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown account is a 404.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "A Threads username like zuck (a leading @ is fine), or a threads.com profile link."
+      }
+    ]
+  },
+  {
+    "name": "threadsSearch",
+    "path": "/threads/search",
+    "summary": "Threads Search API",
+    "description": "Top Threads posts for a keyword, with author, text, time, counts and media. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Top results only: Threads gives logged-out visitors no recent tab and no next page.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters."
+      }
+    ]
+  },
+  {
+    "name": "tiktokAdsAdvertisers",
+    "path": "/tiktok/ads/advertisers",
+    "summary": "TikTok Ad Library Advertisers API",
+    "description": "Advertisers in TikTok's Ad Library whose name matches a search, with their advertiser ids. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). TikTok's Ad Library covers ads shown in the EU, EEA, UK, Switzerland, Turkey and Brazil only.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 100 characters."
+      },
+      {
+        "name": "region",
+        "required": false,
+        "description": "Ad Library region, a country code: AT, BE, BG, BR, CH, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GR, HR, HU, IE, IS, IT, LI, LT, LU, LV, MT, NL, NO, PL, PT, RO, SE, SI, SK, TR. Defaults to FR."
+      }
+    ]
+  },
+  {
+    "name": "tiktokCollections",
+    "path": "/tiktok/collections",
+    "summary": "TikTok Collections API",
+    "description": "A public TikTok account's public collections (saved-video folders) with name, video count, cover and link, 20 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged. Each page is one call, charged separately.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link."
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The next_cursor from the previous page. Defaults to 0 (the first page)."
+      }
+    ]
+  },
+  {
+    "name": "tiktokCommentReplies",
+    "path": "/tiktok/comments/replies",
+    "summary": "TikTok Comment Replies API",
+    "description": "Replies to one TikTok comment with text, time, likes and author, up to 50 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "video_id",
+        "required": true,
+        "description": "The numeric video id."
+      },
+      {
+        "name": "comment_id",
+        "required": true,
+        "description": "The id of a comment from the comments endpoint."
+      },
+      {
+        "name": "count",
+        "required": false,
+        "description": "Comments per page, 1 to 50. Defaults to 20."
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The next_cursor from the previous page, 0 to 5000. Defaults to 0."
+      }
+    ]
+  },
+  {
+    "name": "tiktokComments",
+    "path": "/tiktok/comments",
+    "summary": "TikTok Comments API",
+    "description": "Comments on a TikTok video with text, time, likes, reply count, language and author, up to 50 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or video_id. For a photo post send video_id: its /photo/ link is refused. An unknown video, or one with comments turned off, answers an empty list. Each page is one call, charged separately.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "url",
+        "required": false,
+        "description": "A TikTok video link (tiktok.com/@user/video/<id>) or a short link (vm.tiktok.com/<code>)."
+      },
+      {
+        "name": "video_id",
+        "required": false,
+        "description": "Instead of url: the numeric video id."
+      },
+      {
+        "name": "count",
+        "required": false,
+        "description": "Comments per page, 1 to 50. Defaults to 20."
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The next_cursor from the previous page, 0 to 5000. Defaults to 0."
+      }
+    ]
+  },
+  {
     "name": "tiktokEngagementRateCalculator",
     "path": "/tiktok/engagement",
     "summary": "TikTok Engagement Rate API",
-    "description": "See an account's engagement rate from its recent videos. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The rate uses only the latest 10 videos, so a recent viral or flop video moves it a lot. Very large accounts often have a low rate by followers but a high rate by views, so read both numbers. Only public data is used.",
-    "credits": 50,
+    "description": "See an account's engagement rate from its recent videos. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The rate uses only the latest 10 videos, so a recent viral or flop video moves it a lot. Very large accounts often have a low rate by followers but a high rate by views, so read both numbers. Only public data is used.",
+    "credits": 10,
     "params": [
       {
         "name": "username",
         "required": true,
         "description": "TikTok username. Type a username with or without the @, or paste a profile link."
+      }
+    ]
+  },
+  {
+    "name": "tiktokHashtag",
+    "path": "/tiktok/hashtag",
+    "summary": "TikTok Hashtag API",
+    "description": "A TikTok hashtag's video and view counts plus about 30 to 60 of its top videos, with stats, author and music. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Usually takes 15 to 30 seconds. An unknown hashtag is a 404. Runs a real browser on our side. When every browser is busy the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "hashtag",
+        "required": true,
+        "description": "A TikTok hashtag of 1 to 100 letters, digits or underscores (with or without #), or a tiktok.com/tag/<name> link."
+      }
+    ]
+  },
+  {
+    "name": "tiktokLive",
+    "path": "/tiktok/live",
+    "summary": "TikTok LIVE API",
+    "description": "Whether a TikTok account is live now, with its room id, title, start time and viewer counts. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Stream links are not included. An unknown account is a 404.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link."
+      }
+    ]
+  },
+  {
+    "name": "tiktokPlaylists",
+    "path": "/tiktok/playlists",
+    "summary": "TikTok Playlists API",
+    "description": "A public TikTok account's playlists with name, video count, cover and link, 20 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged. Each page is one call, charged separately.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link."
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The next_cursor from the previous page. Defaults to 0 (the first page)."
+      }
+    ]
+  },
+  {
+    "name": "tiktokProfileRegion",
+    "path": "/tiktok/profile/region",
+    "summary": "TikTok Profile Region API",
+    "description": "The country a TikTok account posts from, read from its newest posts. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). TikTok publishes no account region: this is the country the newest post was created in (up to 3 posts are tried). region can be null. A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link."
+      }
+    ]
+  },
+  {
+    "name": "tiktokProfileVideos",
+    "path": "/tiktok/profile/videos",
+    "summary": "TikTok Profile Videos API",
+    "description": "A public TikTok account's videos, newest first, 15 a page, with stats, hashtags, music and video details. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged. Each page is one call, charged separately.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link."
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The next_cursor from the previous page."
       }
     ]
   },
@@ -4248,8 +4721,8 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "tiktokProfileViewer",
     "path": "/tiktok/profile",
     "summary": "TikTok Profile API",
-    "description": "View the public stats, bio and link of a TikTok profile. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Counts are a snapshot and can differ slightly from the app.",
-    "credits": 50,
+    "description": "View the public stats, bio and link of a TikTok profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Counts are a snapshot and can differ slightly from the app.",
+    "credits": 10,
     "params": [
       {
         "name": "username",
@@ -4259,11 +4732,39 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ]
   },
   {
+    "name": "tiktokSearchSuggestions",
+    "path": "/tiktok/search/suggestions",
+    "summary": "TikTok Search Suggestions API",
+    "description": "The search-box suggestions TikTok shows for a keyword. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 100 characters."
+      }
+    ]
+  },
+  {
+    "name": "tiktokSearchUsers",
+    "path": "/tiktok/search/users",
+    "summary": "TikTok User Search API",
+    "description": "The first 10 TikTok accounts for a search, with followers, likes, bio and verified status. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Logged-out TikTok shows only the first 10 accounts, so there is no next page. Runs a real browser on our side. When every browser is busy the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 100 characters."
+      }
+    ]
+  },
+  {
     "name": "tiktokTranscript",
     "path": "/tiktok/transcript",
     "summary": "TikTok Transcript API",
-    "description": "Get the spoken words of any TikTok video as text. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when TikTok has captions for the video. Videos with no speech or no captions return nothing. Auto-generated captions can contain mistakes. Photo posts and private videos have no transcript.",
-    "credits": 50,
+    "description": "Get the spoken words of any TikTok video as text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when TikTok has captions for the video. Videos with no speech or no captions return nothing. Auto-generated captions can contain mistakes. Photo posts and private videos have no transcript.",
+    "credits": 10,
     "params": [
       {
         "name": "url",
@@ -4276,8 +4777,8 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "tiktokUsernameChecker",
     "path": "/tiktok/username/check",
     "summary": "TikTok Username Availability API",
-    "description": "See if a TikTok username is free, or who has it. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public TikTok data at the time of the search. A name shown as available can still be blocked by TikTok at sign-up.",
-    "credits": 50,
+    "description": "See if a TikTok username is free, or who has it. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public TikTok data at the time of the search. A name shown as available can still be blocked by TikTok at sign-up.",
+    "credits": 10,
     "params": [
       {
         "name": "username",
@@ -4660,8 +5161,8 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "xVideoTranscript",
     "path": "/twitter/transcript",
     "summary": "X Video Transcript API",
-    "description": "Get the spoken words of any X video as text. Costs 50 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when X has captions for the video. Many videos have none. Auto-generated captions can contain mistakes. Posts without a video, and private accounts, have no transcript.",
-    "credits": 50,
+    "description": "Get the spoken words of any X video as text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when X has captions for the video. Many videos have none. Auto-generated captions can contain mistakes. Posts without a video, and private accounts, have no transcript.",
+    "credits": 10,
     "params": [
       {
         "name": "url",
@@ -4719,6 +5220,73 @@ export const ENDPOINTS: readonly Endpoint[] = [
         "name": "query",
         "required": true,
         "description": "Search words, up to 100 characters."
+      }
+    ]
+  },
+  {
+    "name": "yelpBusiness",
+    "path": "/yelp/business",
+    "summary": "Yelp Business API",
+    "description": "A Yelp business's details: rating, review count, price range, categories, address, phone, website, open now and opening hours. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown business is a 404.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Yelp business link like https://www.yelp.com/biz/joes-pizza-new-york-148, or just its alias (joes-pizza-new-york-148)."
+      }
+    ]
+  },
+  {
+    "name": "yelpReviews",
+    "path": "/yelp/reviews",
+    "summary": "Yelp Reviews API",
+    "description": "Reviews of a Yelp business, 20 a page, with rating, text, date, language, reviewer stats and photos. Sort them or filter by a keyword. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A business with no reviews answers an empty list. Each page is one call, charged separately.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Yelp business link like https://www.yelp.com/biz/joes-pizza-new-york-148, or just its alias (joes-pizza-new-york-148)."
+      },
+      {
+        "name": "sort",
+        "required": false,
+        "description": "Order of the reviews. Defaults to relevance."
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 250. Defaults to 1."
+      },
+      {
+        "name": "query",
+        "required": false,
+        "description": "Only reviews that mention these words, up to 100 characters."
+      }
+    ]
+  },
+  {
+    "name": "yelpSearch",
+    "path": "/yelp/search",
+    "summary": "Yelp Search API",
+    "description": "Yelp businesses for a search and location: name, rating, review count, price range, categories, address, neighbourhoods and photo. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of up to 25 businesses; there is no next page.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 100 characters."
+      },
+      {
+        "name": "location",
+        "required": true,
+        "description": "A city, address or postcode, up to 100 characters."
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "description": "How many businesses, 1 to 25. Defaults to 25."
       }
     ]
   },
