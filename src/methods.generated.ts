@@ -300,7 +300,7 @@ export interface GoogleAutocompleteParams {
 }
 
 export interface GoogleFinanceParams {
-  /** The ticker with its exchange, like AAPL:NASDAQ, an index like .DJI:INDEXDJX, or a pair like BTC-USD. */
+  /** The ticker with its exchange, like MSFT:NASDAQ, an index like .DJI:INDEXDJX, or a pair like BTC-USD. */
   ticker: string;
   /** Language code like en or en-US. Defaults to en. */
   language?: string;
@@ -513,7 +513,7 @@ export interface GoogleScholarAuthorParams {
 export interface GoogleSearchLightParams {
   /** Search words, up to 200 characters. */
   query: string;
-  /** Results page, 1 to 10 (10 results per page). Defaults to 1. */
+  /** Results page, 1 to 3 (10 results per page; Google shows no more to visitors who are not signed in). Defaults to 1. */
   page?: string;
   /** Two-letter country code, for example us. Defaults to us. */
   country?: string;
@@ -764,7 +764,7 @@ export interface SimilarwebWebsiteParams {
 }
 
 export interface SnapchatProfileViewerParams {
-  /** Snapchat username. Enter a username, with or without the @. */
+  /** Snapchat username or profile link. Enter a username, with or without the @, or paste a snapchat.com/@name or snapchat.com/add/name link. */
   username: string;
 }
 
@@ -1315,7 +1315,7 @@ export interface YoutubeVideoSponsorsParams {
 export abstract class Methods {
   protected abstract request<T>(path: string, query: object, options?: RequestOptions): Promise<T>;
 
-  /** Your current balance. Free: it does not cost a credit, but it counts toward the rate limit. */
+  /** Your current balance. It includes creditsReserved, the credits your calls that are still running or were just interrupted have set aside. Free: it does not cost a credit, but it counts toward the rate limit. */
   accountCredits<T = any>(options?: RequestOptions): Promise<T> {
     return this.request<T>("/account/credits", {}, options);
   }
@@ -1515,7 +1515,7 @@ export abstract class Methods {
     return this.request<T>("/google/autocomplete", params, options);
   }
 
-  /** A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). */
+  /** A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). about is null when Google has no company profile, or when its parts do not belong to the same company. Check about for null before reading its fields. price_history holds about a month of daily closes. price_history is empty when Google lists no closes for the last month. */
   googleFinance<T = any>(params: GoogleFinanceParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/google/finance", params, options);
   }
@@ -1525,7 +1525,7 @@ export abstract class Methods {
     return this.request<T>("/google/flights", params, options);
   }
 
-  /** The address a Google result link points to. Send a google.com /goto or /url link and get the destination, the last HTTP status and the number of hops. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The destination page itself is never requested, only Google's redirect. A /url?q= link is decoded without a request. The whole chain has a 25 second limit. */
+  /** The address a Google result link points to. Send a google.com /goto or /url link and get the destination, the last HTTP status and the number of hops. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The destination page itself is never requested, only Google's redirect. A /url?q= link is decoded without a request. The whole chain has a 25 second limit. After a link or two, Google may ask callers to wait before it opens the next one. We wait when it fits the limit; otherwise the call fails and is not charged. */
   googleGoto<T = any>(params: GoogleGotoParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/google/goto", params, options);
   }
@@ -1590,7 +1590,7 @@ export abstract class Methods {
     return this.request<T>("/google/scholar/author", params, options);
   }
 
-  /** Google's organic web results only, from its lighter results page: position, title, link, domain and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds. */
+  /** Google's organic web results only, from its lighter results page: position, title, link, domain and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Result links are usually Google /goto links (Google no longer puts the real address in the page): domain gives the site, and /google/goto resolves one link per call. Google slows down many in a row, so resolve only the links you need. Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds. */
   googleSearchLight<T = any>(params: GoogleSearchLightParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/google/search/light", params, options);
   }
@@ -1635,7 +1635,7 @@ export abstract class Methods {
     return this.request<T>("/instagram/profile", params, options);
   }
 
-  /** See if an Instagram username is free, or who has it. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public Instagram data at the time of the search. A name shown as available can still be blocked by Instagram at sign-up. */
+  /** See if a visible Instagram account uses a name and who it is. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public Instagram data at the time of the search. taken is true when a visible account was found. If none is visible, available is null, never true. The name may be free, reserved, deactivated, or used by an account that Instagram hides from logged-out visitors, such as an age-restricted one. */
   instagramUsernameChecker<T = any>(params: InstagramUsernameCheckerParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/instagram/username/check", params, options);
   }
@@ -1765,7 +1765,7 @@ export abstract class Methods {
     return this.request<T>("/similarweb/website", params, options);
   }
 
-  /** See a public Snapchat profile without an account. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles can be read. Private accounts show no data. Subscriber counts shown are the ones Snapchat publishes on the profile. */
+  /** See a public Snapchat account's bio, subscribers and Spotlight videos. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles have details. For an account without one, Snapchat shows the name and nothing else. Stories and saved highlights are not included, and neither are private snaps, friends lists or Snap scores. The Spotlight list is the first batch on the profile page (up to about 30 videos). Snapchat leaves out the view count on some of them. A free lookup is kept for 6 hours, so its counts can be that old. */
   snapchatProfileViewer<T = any>(params: SnapchatProfileViewerParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/snapchat/profile", params, options);
   }
@@ -1920,7 +1920,7 @@ export abstract class Methods {
     return this.request<T>("/tiktok/profile/videos", params, options);
   }
 
-  /** View the public stats, bio and link of a TikTok profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Counts are a snapshot and can differ slightly from the app. */
+  /** View the public stats, bio and link of a TikTok profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. A private account shows its counts and bio, but not its videos. Follower and like totals are exact. TikTok rounds the larger counts on single videos (4.2M), so averages are approximate. Counts are a snapshot and can differ slightly from the app. */
   tiktokProfileViewer<T = any>(params: TiktokProfileViewerParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/tiktok/profile", params, options);
   }
@@ -1940,7 +1940,7 @@ export abstract class Methods {
     return this.request<T>("/tiktok/transcript", params, options);
   }
 
-  /** See if a TikTok username is free, or who has it. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public TikTok data at the time of the search. A name shown as available can still be blocked by TikTok at sign-up. */
+  /** See if a visible TikTok account uses a name and who it is. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public TikTok data at the time of the search. taken is true when a visible account was found. If none is visible, available is null, never true. The name may be free, reserved, banned, or used by an account that TikTok does not show to logged-out visitors. When TikTok shows no account and does not say why, the answer is a 404 with the code UPSTREAM_NOT_FOUND, not charged. It does not mean that the name is free. */
   tiktokUsernameChecker<T = any>(params: TiktokUsernameCheckerParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/tiktok/username/check", params, options);
   }
@@ -1970,12 +1970,12 @@ export abstract class Methods {
     return this.request<T>("/twitter/profile", params, options);
   }
 
-  /** One X post: text, time, language, author, likes, reply count, hashtags, mentions, links, photos and videos (with the MP4 link), and the quoted post. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or tweet_id. A deleted or private post is a 404. View and repost counts are not in this answer; the posts endpoint has them. */
+  /** One X post: text, time, language, author, likes, reply count, hashtags, mentions, links, photos and videos (with the MP4 link), and the quoted or reposted post. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or tweet_id. A deleted or private post is a 404. View and repost counts are not in this answer; the posts endpoint has them. For a repost, reposted holds the original post with its own text, author, media and counts. The repost's own text starts with RT and its own counts are 0. For any other post reposted is null. */
   twitterTweet<T = any>(params: TwitterTweetParams = {}, options?: RequestOptions): Promise<T> {
     return this.request<T>("/twitter/tweet", params, options);
   }
 
-  /** An X account's latest posts: text, date, likes, replies, reposts, views, reply/repost/quote flags, hashtags and links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. Reposts are included (isRetweet is true). */
+  /** Posts by an X account: text, date, likes, replies, reposts, views, reply/repost/quote flags, hashtags and links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. Reposts are included (isRetweet is true). For many accounts X gives logged-out visitors older, well-known posts instead of the newest ones. Check each post's date. */
   twitterTweets<T = any>(params: TwitterTweetsParams = {}, options?: RequestOptions): Promise<T> {
     return this.request<T>("/twitter/tweets", params, options);
   }
@@ -2015,7 +2015,7 @@ export abstract class Methods {
     return this.request<T>("/walmart/reviews", params, options);
   }
 
-  /** Estimate a site's organic search traffic and ranking keywords. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). These are estimates built from the keywords a site ranks for. They are not the site's own analytics. Brand-new sites and very small sites often show no data. */
+  /** Estimate a site's organic search traffic and ranking keywords. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). These are estimates built from the keywords a site ranks for. They are not the site's own analytics. The estimate is for searches in the United States. A site whose visitors are mostly elsewhere can look smaller than it is. "No data" means the data has no ranking keywords for the domain, not that the site has no visitors. New sites, small sites and domains that do not exist all get the same answer. */
   websiteTrafficChecker<T = any>(params: WebsiteTrafficCheckerParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/seo/website-traffic", params, options);
   }
@@ -2040,7 +2040,7 @@ export abstract class Methods {
     return this.request<T>("/weibo/trending", {}, options);
   }
 
-  /** Get the spoken words of any X video as text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when X has captions for the video. Many videos have none. Auto-generated captions can contain mistakes. Posts without a video, and private accounts, have no transcript. */
+  /** Get the spoken words of any X video as text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when X has captions for the video. Many videos have none. For a repost, the transcript is of the original post's video, and reposted names that post (tweetId, url, author, description). For any other post reposted is null. Auto-generated captions can contain mistakes. Posts without a video, and private accounts, have no transcript. */
   xVideoTranscript<T = any>(params: XVideoTranscriptParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/twitter/transcript", params, options);
   }
@@ -2208,7 +2208,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "accountCredits",
     "path": "/account/credits",
     "summary": "Credit balance",
-    "description": "Your current balance. Free: it does not cost a credit, but it counts toward the rate limit.",
+    "description": "Your current balance. It includes creditsReserved, the credits your calls that are still running or were just interrupted have set aside. Free: it does not cost a credit, but it counts toward the rate limit.",
     "credits": 0,
     "params": []
   },
@@ -3002,13 +3002,13 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "googleFinance",
     "path": "/google/finance",
     "summary": "Google Finance API",
-    "description": "A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
+    "description": "A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). about is null when Google has no company profile, or when its parts do not belong to the same company. Check about for null before reading its fields. price_history holds about a month of daily closes. price_history is empty when Google lists no closes for the last month.",
     "credits": 20,
     "params": [
       {
         "name": "ticker",
         "required": true,
-        "description": "The ticker with its exchange, like AAPL:NASDAQ, an index like .DJI:INDEXDJX, or a pair like BTC-USD."
+        "description": "The ticker with its exchange, like MSFT:NASDAQ, an index like .DJI:INDEXDJX, or a pair like BTC-USD."
       },
       {
         "name": "language",
@@ -3095,7 +3095,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "googleGoto",
     "path": "/google/goto",
     "summary": "Google Link Resolver API",
-    "description": "The address a Google result link points to. Send a google.com /goto or /url link and get the destination, the last HTTP status and the number of hops. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The destination page itself is never requested, only Google's redirect. A /url?q= link is decoded without a request. The whole chain has a 25 second limit.",
+    "description": "The address a Google result link points to. Send a google.com /goto or /url link and get the destination, the last HTTP status and the number of hops. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The destination page itself is never requested, only Google's redirect. A /url?q= link is decoded without a request. The whole chain has a 25 second limit. After a link or two, Google may ask callers to wait before it opens the next one. We wait when it fits the limit; otherwise the call fails and is not charged.",
     "credits": 10,
     "params": [
       {
@@ -3552,7 +3552,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "googleSearchLight",
     "path": "/google/search/light",
     "summary": "Google Search Light API",
-    "description": "Google's organic web results only, from its lighter results page: position, title, link, domain and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds.",
+    "description": "Google's organic web results only, from its lighter results page: position, title, link, domain and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Result links are usually Google /goto links (Google no longer puts the real address in the page): domain gives the site, and /google/goto resolves one link per call. Google slows down many in a row, so resolve only the links you need. Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds.",
     "credits": 25,
     "params": [
       {
@@ -3563,7 +3563,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "page",
         "required": false,
-        "description": "Results page, 1 to 10 (10 results per page). Defaults to 1."
+        "description": "Results page, 1 to 3 (10 results per page; Google shows no more to visitors who are not signed in). Defaults to 1."
       },
       {
         "name": "country",
@@ -3728,7 +3728,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "instagramUsernameChecker",
     "path": "/instagram/username/check",
     "summary": "Instagram Username Availability API",
-    "description": "See if an Instagram username is free, or who has it. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public Instagram data at the time of the search. A name shown as available can still be blocked by Instagram at sign-up.",
+    "description": "See if a visible Instagram account uses a name and who it is. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public Instagram data at the time of the search. taken is true when a visible account was found. If none is visible, available is null, never true. The name may be free, reserved, deactivated, or used by an account that Instagram hides from logged-out visitors, such as an age-restricted one.",
     "credits": 10,
     "params": [
       {
@@ -4237,13 +4237,13 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "snapchatProfileViewer",
     "path": "/snapchat/profile",
     "summary": "Snapchat Profile API",
-    "description": "See a public Snapchat profile without an account. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles can be read. Private accounts show no data. Subscriber counts shown are the ones Snapchat publishes on the profile.",
+    "description": "See a public Snapchat account's bio, subscribers and Spotlight videos. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles have details. For an account without one, Snapchat shows the name and nothing else. Stories and saved highlights are not included, and neither are private snaps, friends lists or Snap scores. The Spotlight list is the first batch on the profile page (up to about 30 videos). Snapchat leaves out the view count on some of them. A free lookup is kept for 6 hours, so its counts can be that old.",
     "credits": 10,
     "params": [
       {
         "name": "username",
         "required": true,
-        "description": "Snapchat username. Enter a username, with or without the @."
+        "description": "Snapchat username or profile link. Enter a username, with or without the @, or paste a snapchat.com/@name or snapchat.com/add/name link."
       }
     ]
   },
@@ -4766,7 +4766,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "tiktokProfileViewer",
     "path": "/tiktok/profile",
     "summary": "TikTok Profile API",
-    "description": "View the public stats, bio and link of a TikTok profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Counts are a snapshot and can differ slightly from the app.",
+    "description": "View the public stats, bio and link of a TikTok profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. A private account shows its counts and bio, but not its videos. Follower and like totals are exact. TikTok rounds the larger counts on single videos (4.2M), so averages are approximate. Counts are a snapshot and can differ slightly from the app.",
     "credits": 10,
     "params": [
       {
@@ -4822,7 +4822,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "tiktokUsernameChecker",
     "path": "/tiktok/username/check",
     "summary": "TikTok Username Availability API",
-    "description": "See if a TikTok username is free, or who has it. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public TikTok data at the time of the search. A name shown as available can still be blocked by TikTok at sign-up.",
+    "description": "See if a visible TikTok account uses a name and who it is. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public TikTok data at the time of the search. taken is true when a visible account was found. If none is visible, available is null, never true. The name may be free, reserved, banned, or used by an account that TikTok does not show to logged-out visitors. When TikTok shows no account and does not say why, the answer is a 404 with the code UPSTREAM_NOT_FOUND, not charged. It does not mean that the name is free.",
     "credits": 10,
     "params": [
       {
@@ -4916,7 +4916,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "twitterTweet",
     "path": "/twitter/tweet",
     "summary": "X (Twitter) Post API",
-    "description": "One X post: text, time, language, author, likes, reply count, hashtags, mentions, links, photos and videos (with the MP4 link), and the quoted post. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or tweet_id. A deleted or private post is a 404. View and repost counts are not in this answer; the posts endpoint has them.",
+    "description": "One X post: text, time, language, author, likes, reply count, hashtags, mentions, links, photos and videos (with the MP4 link), and the quoted or reposted post. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or tweet_id. A deleted or private post is a 404. View and repost counts are not in this answer; the posts endpoint has them. For a repost, reposted holds the original post with its own text, author, media and counts. The repost's own text starts with RT and its own counts are 0. For any other post reposted is null.",
     "credits": 10,
     "params": [
       {
@@ -4935,7 +4935,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "twitterTweets",
     "path": "/twitter/tweets",
     "summary": "X (Twitter) Posts API",
-    "description": "An X account's latest posts: text, date, likes, replies, reposts, views, reply/repost/quote flags, hashtags and links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. Reposts are included (isRetweet is true).",
+    "description": "Posts by an X account: text, date, likes, replies, reposts, views, reply/repost/quote flags, hashtags and links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. Reposts are included (isRetweet is true). For many accounts X gives logged-out visitors older, well-known posts instead of the newest ones. Check each post's date.",
     "credits": 10,
     "params": [
       {
@@ -5132,7 +5132,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "websiteTrafficChecker",
     "path": "/seo/website-traffic",
     "summary": "Website Traffic API",
-    "description": "Estimate a site's organic search traffic and ranking keywords. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). These are estimates built from the keywords a site ranks for. They are not the site's own analytics. Brand-new sites and very small sites often show no data.",
+    "description": "Estimate a site's organic search traffic and ranking keywords. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). These are estimates built from the keywords a site ranks for. They are not the site's own analytics. The estimate is for searches in the United States. A site whose visitors are mostly elsewhere can look smaller than it is. \"No data\" means the data has no ranking keywords for the domain, not that the site has no visitors. New sites, small sites and domains that do not exist all get the same answer.",
     "credits": 10,
     "params": [
       {
@@ -5206,7 +5206,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "xVideoTranscript",
     "path": "/twitter/transcript",
     "summary": "X Video Transcript API",
-    "description": "Get the spoken words of any X video as text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when X has captions for the video. Many videos have none. Auto-generated captions can contain mistakes. Posts without a video, and private accounts, have no transcript.",
+    "description": "Get the spoken words of any X video as text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when X has captions for the video. Many videos have none. For a repost, the transcript is of the original post's video, and reposted names that post (tweetId, url, author, description). For any other post reposted is null. Auto-generated captions can contain mistakes. Posts without a video, and private accounts, have no transcript.",
     "credits": 10,
     "params": [
       {
