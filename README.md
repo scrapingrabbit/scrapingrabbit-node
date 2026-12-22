@@ -5,7 +5,7 @@ Node.js and TypeScript client for the [ScrapingRabbit](https://scrapingrabbit.co
 - One method per API endpoint, generated from the API's [OpenAPI file](https://scrapingrabbit.com/openapi.json), with typed parameters. A scheduled release adds new endpoints as they ship; the exported `ENDPOINTS` lists the ones in your version.
 - Zero dependencies. Node 18+, ESM and CommonJS.
 - Rate limits (`429`), server errors and network errors are retried; refusals are not.
-- You pay credits only when a call returns data. Failed calls are free, so retrying is safe.
+- You pay only for successful calls. Failed calls are free, and so is a 404 (not found). A successful call with an empty result, such as a profile without posts, is charged like any other. So retrying a failed call is safe.
 - New accounts get 1,000 free credits and a first key, no card needed: [scrapingrabbit.com/login](https://scrapingrabbit.com/login).
 
 ## Install

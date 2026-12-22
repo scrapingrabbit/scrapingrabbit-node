@@ -102,7 +102,7 @@ export interface Endpoint {
   path: string;
   summary: string;
   description: string;
-  /** Credits charged when the call returns data (failed calls are free). */
+  /** Credits a successful call costs, also when its result is empty (failed calls are free). */
   credits: number;
   /** Query parameters; every value is a string. */
   params: readonly EndpointParam[];
