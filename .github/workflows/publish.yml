@@ -114,3 +114,39 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm publish --access public --ignore-scripts
+
+  # A scheduled run that fails opens one issue, or comments on it if it is still open. The next scheduled or manual run
+  # that passes closes it. The issue is assigned because GitHub notifies assignees, but not people who do not watch the repo.
+  alert:
+    needs: [regenerate, publish]
+    if: ${{ always() && github.event_name != 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: "Scheduled run failed: ${{ github.workflow }}"
+      ASSIGNEE: pushkarsingh32
+      EVENT: ${{ github.event_name }}
+      FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+      JOBS: "regenerate ${{ needs.regenerate.result }}, publish ${{ needs.publish.result }}"
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Open, update or close the failure issue
+        run: |
+          set -euo pipefail
+          # Only issues this workflow's token opened: anyone can open one with the same title.
+          OPEN=$(gh api --method GET "repos/$GH_REPO/issues" -f state=open -f creator='github-actions[bot]' -f per_page=100 --jq '.[] | select(.title == env.TITLE) | .number')
+          if [ "$FAILED" = "true" ]; then
+            if [ "$EVENT" != "schedule" ]; then echo "A manual run failed; whoever started it can see that."; exit 0; fi
+            BODY="$RUN_URL failed ($JOBS). New versions may not be published until this is fixed."
+            if [ -n "$OPEN" ]; then
+              gh issue comment "$(head -n 1 <<<"$OPEN")" --body "$BODY"
+            else
+              gh issue create --title "$TITLE" --assignee "$ASSIGNEE" --body "$BODY"
+            fi
+          else
+            for NUMBER in $OPEN; do gh issue close "$NUMBER" --comment "$RUN_URL passed."; done
+          fi
