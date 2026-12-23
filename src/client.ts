@@ -93,7 +93,11 @@ function readEnvKey(): string | undefined {
 }
 
 /** The envelope's `data` for a success, otherwise a ScrapingRabbitError. `text` is the fully read body. */
-function unwrap<T>(response: Response, text: string): T {
+function unwrap<T>(response: Response, text: string, withoutKey: (text: string) => string): T {
+  // The API never redirects. Some runtimes give a redirect that is not followed as an "opaqueredirect" with status 0.
+  if ((response.status >= 300 && response.status < 400) || response.type === "opaqueredirect") {
+    throw new ScrapingRabbitError("The API address answered with a redirect, which is not followed. Check baseUrl if you have set it.", "REDIRECT", response.status);
+  }
   let body: unknown;
   try {
     body = JSON.parse(text);
@@ -108,7 +112,7 @@ function unwrap<T>(response: Response, text: string): T {
   const retryAfter = header !== null && /^\d+(\.\d+)?$/.test(header) ? Number(header) : undefined;
   const message = envelope?.message !== undefined ? String(envelope.message) : `HTTP ${response.status}`;
   const code = envelope?.code !== undefined ? String(envelope.code) : "UNKNOWN";
-  throw new ScrapingRabbitError(message, code, response.status, retryAfter);
+  throw new ScrapingRabbitError(withoutKey(message), withoutKey(code), response.status, retryAfter);
 }
 
 /**
@@ -124,11 +128,17 @@ export class ScrapingRabbit extends Methods {
 
   constructor(options: ClientOptions = {}) {
     super();
-    const apiKey = options.apiKey ?? readEnvKey();
+    const apiKey = (options.apiKey ?? readEnvKey())?.trim();
     if (!apiKey) {
       throw new ScrapingRabbitError(
         "No API key. Pass { apiKey } or set SCRAPINGRABBIT_API_KEY. Get a free key (1,000 credits, no card) at https://scrapingrabbit.com/login",
         "MISSING_API_KEY",
+      );
+    }
+    if (/[^\x21-\x7e]/.test(apiKey)) {
+      throw new ScrapingRabbitError(
+        "The API key has a line break, a space or another character that no key has. Copy the key again (it starts with sr_live_). Nothing was sent.",
+        "INVALID_API_KEY",
       );
     }
     const fetchImpl = options.fetch ?? globalThis.fetch;
@@ -161,21 +171,22 @@ export class ScrapingRabbit extends Methods {
   async #once<T>(url: URL, options: RequestOptions): Promise<T> {
     const timeoutMs = options.timeoutMs ?? this.#timeoutMs;
     const timeout = AbortSignal.timeout(timeoutMs);
+    const withoutKey = (text: string) => text.split(this.#apiKey).join("[key]");
     const combined = options.signal ? eitherSignal(options.signal, timeout) : { signal: timeout, cleanup: () => {} };
     try {
       let response: Response;
       let text: string;
       try {
         // The key only travels in this header, never in the URL.
-        response = await this.#fetch(url, { headers: { "x-api-key": this.#apiKey, accept: "application/json" }, signal: combined.signal });
+        response = await this.#fetch(url, { headers: { "x-api-key": this.#apiKey, accept: "application/json" }, redirect: "manual", signal: combined.signal });
         // Read the body under the same signal, so a cancel or timeout mid-download is reported as such.
         text = await response.text();
       } catch (error) {
         if (options.signal?.aborted) throw options.signal.reason ?? error;
         if (timeout.aborted) throw new ScrapingRabbitError(`No answer within ${timeoutMs} ms`, "TIMEOUT");
-        throw new ScrapingRabbitError(`Could not reach the API: ${error instanceof Error ? error.message : String(error)}`, "NETWORK_ERROR");
+        throw new ScrapingRabbitError(withoutKey(`Could not reach the API: ${error instanceof Error ? error.message : String(error)}`), "NETWORK_ERROR");
       }
-      return unwrap<T>(response, text);
+      return unwrap<T>(response, text, withoutKey);
     } finally {
       combined.cleanup();
     }

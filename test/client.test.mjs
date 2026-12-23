@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { getEventListeners } from "node:events";
+import { inspect } from "node:util";
 import { ScrapingRabbit, ScrapingRabbitError, METHOD_NAMES, ENDPOINTS } from "../dist/esm/index.js";
 
 const KEY = "sr_live_test_key";
@@ -223,4 +224,81 @@ test("ENDPOINTS describes every method, with its path, credits and string params
 test("the CommonJS build exports ENDPOINTS too", () => {
   const cjs = createRequire(import.meta.url)("../dist/cjs/index.js");
   assert.equal(cjs.ENDPOINTS.length, METHOD_NAMES.length);
+});
+
+// Which keys a client takes, that no error text repeats one, and that a redirect is not followed.
+const MADE_UP = "sr_live_not-a-real-key-0123456789";
+const textsOf = (error) => [error.message, error.stack, String(error.code), inspect(error, { depth: 10, showHidden: true })].join("\n");
+const refusedWithoutKey = (error) => {
+  assert.ok(error instanceof ScrapingRabbitError, String(error?.name));
+  assert.ok(!textsOf(error).includes(MADE_UP) && !textsOf(error).includes("second-half"), "the error repeats the key");
+  return true;
+};
+async function errorOf(promise) {
+  let caught;
+  await assert.rejects(promise, (error) => refusedWithoutKey((caught = error)));
+  return caught;
+}
+
+test("white space around the key is ignored", async () => {
+  reset({ status: 200, body: { success: true, data: {} } });
+  for (const apiKey of [`${MADE_UP}\n`, `  ${MADE_UP}\r\n`, `\t${MADE_UP} `]) {
+    await client({ apiKey }).accountCredits();
+    assert.equal(requests.at(-1).headers["x-api-key"], MADE_UP);
+  }
+  assert.throws(() => client({ apiKey: " \n " }), { code: "MISSING_API_KEY" });
+});
+
+test("a key with a character no key has is refused when the client is made", () => {
+  const saved = process.env.SCRAPINGRABBIT_API_KEY;
+  try {
+    for (const broken of ["\n", "\r\n", "\0", "\u007f", " ", "\u201d", "\u200b", "\u00e9"]) {
+      const apiKey = `${MADE_UP}${broken}second-half`;
+      assert.throws(() => client({ apiKey }), (error) => refusedWithoutKey(error) && error.code === "INVALID_API_KEY");
+      if (broken === "\0") continue; // an environment variable cannot hold it
+      process.env.SCRAPINGRABBIT_API_KEY = apiKey;
+      assert.throws(() => new ScrapingRabbit({ baseUrl }), (error) => refusedWithoutKey(error) && error.code === "INVALID_API_KEY");
+    }
+  } finally {
+    if (saved === undefined) delete process.env.SCRAPINGRABBIT_API_KEY;
+    else process.env.SCRAPINGRABBIT_API_KEY = saved;
+  }
+});
+
+test("no error text holds the key", async () => {
+  reset({ status: 400, body: { success: false, code: `BAD ${MADE_UP}`, message: `No such key: ${MADE_UP}` } });
+  assert.equal((await errorOf(client({ apiKey: MADE_UP }).accountCredits())).message, "BAD [key]: No such key: [key]");
+  for (const wrap of [(text) => new TypeError(text), (text) => text]) {
+    const failing = async (_url, { headers }) => {
+      throw wrap(`"${headers["x-api-key"]}" is an invalid header value.`);
+    };
+    const error = await errorOf(client({ apiKey: MADE_UP, fetch: failing, maxRetries: 0 }).accountCredits());
+    assert.equal(error.message, 'NETWORK_ERROR: Could not reach the API: "[key]" is an invalid header value.');
+  }
+});
+
+test("a redirect is not followed and not retried", async () => {
+  const elsewhere = [];
+  const other = createServer((req, res) => {
+    elsewhere.push(req.headers);
+    res.end(JSON.stringify({ success: true, data: {} }));
+  });
+  await new Promise((resolve) => other.listen(0, "127.0.0.1", resolve));
+  try {
+    for (const status of [301, 302, 303, 307, 308]) {
+      reset({ status, body: "", headers: { location: `http://127.0.0.1:${other.address().port}/v1` } });
+      const error = await errorOf(client({ apiKey: MADE_UP }).accountCredits());
+      assert.deepEqual([error.code, error.status], ["REDIRECT", status]);
+      assert.match(error.message, /answered with a redirect, which is not followed/);
+      assert.equal(requests.length, 1);
+    }
+    assert.equal(elsewhere.length, 0);
+  } finally {
+    stop(other);
+  }
+});
+
+test("the opaque answer some runtimes give for a redirect is the same error", async () => {
+  const opaque = async () => ({ type: "opaqueredirect", status: 0, ok: false, headers: new Headers(), text: async () => "" });
+  assert.equal((await errorOf(client({ apiKey: MADE_UP, fetch: opaque }).accountCredits())).code, "REDIRECT");
 });
