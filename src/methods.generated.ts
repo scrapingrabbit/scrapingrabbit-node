@@ -114,11 +114,21 @@ export interface AppleProductParams {
 export interface AppStoreReviewsViewerParams {
   /** App Store link or app id. Paste an App Store link, or the number after 'id' in it. */
   product_id: string;
+  /** Two-letter country code of the App Store to read, for example gb. Defaults to us. */
+  country?: string;
+  /** Order of the reviews: mosthelpful, mostrecent (newest first) or mostcritical (lowest ratings). Defaults to mosthelpful. */
+  sort?: string;
+  /** Page of reviews, 0 to 50, 10 reviews each. Defaults to 0. While has_more is true, send next_page from the last answer, up to 50. Each page is one call, charged separately. */
+  page?: string;
 }
 
 export interface AppStoreSearchParams {
   /** App name or topic. Type an app name or what the app does. */
   query: string;
+  /** Two-letter country code of the App Store to read, for example gb. Defaults to us. */
+  country?: string;
+  /** How many apps to return, 1 to 50. Defaults to 10. The store can have fewer. */
+  num?: string;
 }
 
 export interface Autoscout24ListingParams {
@@ -233,6 +243,73 @@ export interface DomainAuthorityCheckerParams {
 export interface EmailVerifierParams {
   /** Email address. Enter one email address. */
   email: string;
+}
+
+export interface FacebookAdLibraryAdParams {
+  /** A Meta Ad Library ad id like 1016451784037642, or its https://www.facebook.com/ads/library/?id=<id> link. */
+  id: string;
+}
+
+export interface FacebookAdLibraryCompaniesParams {
+  /** Search words, up to 100 characters. */
+  query: string;
+  /** Two-letter code of the country to search advertisers in, or ALL. Defaults to ALL. */
+  country?: string;
+}
+
+export interface FacebookAdLibrarySearchParams {
+  /** Search words, up to 100 characters. */
+  query?: string;
+  /** Instead of query: a Facebook page's numeric id, for every ad that page runs. */
+  page_id?: string;
+  /** Two-letter code of the country the ads ran in, or ALL. Defaults to ALL. */
+  country?: string;
+  /** Active ads, inactive ones, or both. Defaults to active. */
+  active_status?: string;
+  /** All ads, or only political and issue ads. Defaults to all. */
+  ad_type?: string;
+  /** Only ads with this kind of media. Defaults to all. */
+  media_type?: string;
+}
+
+export interface FacebookMarketplaceItemParams {
+  /** A Marketplace listing id like 1392062299542603, or its https://www.facebook.com/marketplace/item/<id>/ link. */
+  id: string;
+}
+
+export interface FacebookMarketplaceSearchParams {
+  /** Search words, up to 100 characters. */
+  query: string;
+  /** A Marketplace city slug like nyc, la or chicago, or a numeric city id. Defaults to nyc. */
+  location?: string;
+  /** Lowest price, a whole number. */
+  min_price?: string;
+  /** Highest price, a whole number. */
+  max_price?: string;
+  /** Only listings from the last N days, for example 1, 7 or 30. */
+  days_since_listed?: string;
+  /** Order of the listings. Defaults to Facebook's own order. */
+  sort?: string;
+}
+
+export interface FacebookProfileParams {
+  /** A Facebook page name like NASA (a leading @ is fine), or a facebook.com page or profile link (profile.php?id= links work too). */
+  username: string;
+}
+
+export interface FacebookTranscriptParams {
+  /** A Facebook video or reel link (facebook.com/reel/<id>, /watch/?v=<id>, /<page>/videos/<id>) or the numeric video id. Share links (fb.watch, /share/) are not supported. */
+  url?: string;
+  /** Instead of url: the numeric video id. */
+  video_id?: string;
+  /** A caption language like en, en_US or pt-BR. Defaults to the uploaded captions, else the auto-generated ones. */
+  language?: string;
+  /** segments (timed lines and the text) or text (the text only). Defaults to segments. */
+  format?: string;
+  /** With format=text: the character to start from, for paging long text. Defaults to 0. */
+  offset?: string;
+  /** With format=text: at most this many characters, 1000 to 1000000. */
+  max_chars?: string;
 }
 
 export interface ForexfactoryCalendarParams {
@@ -370,6 +447,8 @@ export interface GoogleHotelsParams {
 export interface GoogleMapsBusinessSearchParams {
   /** What and where. Type a business type and a place, like a search on Google Maps. */
   query: string;
+  /** Page of results, 1 to 10, around 20 businesses each. Defaults to 1. Read on while has_more is true: a page past the last one is empty and still charged. Each page is one call, charged separately. */
+  page?: string;
 }
 
 export interface GoogleMapsPhotosParams {
@@ -487,7 +566,7 @@ export interface GooglePlayReviewsParams {
 export interface GooglePlaySearchParams {
   /** Search words, up to 200 characters. */
   query: string;
-  /** Apps to return, 1 to 50. Defaults to 20. */
+  /** Apps to return. Google Play gives up to 30 for a search, without a next page. Defaults to 20. Values up to 50 are accepted and bring no more. */
   num?: string;
   /** all, free or paid. Defaults to all. */
   price?: string;
@@ -558,6 +637,20 @@ export interface IdealistaSearchParams {
   url?: string;
 }
 
+export interface InstagramCommentsParams {
+  /** An Instagram post or reel link: https://www.instagram.com/p/<code>/ (/reel/ and /tv/ work too). */
+  url?: string;
+  /** Instead of url: the post's code, the part after /p/ or /reel/. */
+  shortcode?: string;
+}
+
+export interface InstagramEngagementParams {
+  /** An Instagram username like natgeo (a leading @ is fine), or an instagram.com profile link. */
+  username: string;
+  /** How many recent reels to measure, 3 to 24. Defaults to 12. */
+  reels?: string;
+}
+
 export interface InstagramExploreParams {
   /** One section to page through: trending_now, entertainment, celebrities, browse_categories, get_inspired, learn_something_new, shop_the_trends, trending_month. */
   section?: string;
@@ -565,14 +658,50 @@ export interface InstagramExploreParams {
   cursor?: string;
 }
 
+export interface InstagramHashtagParams {
+  /** A hashtag or keyword, up to 100 characters (# optional), without / ? # or &. */
+  tag: string;
+  /** How many posts, 1 to 24. Defaults to 24. */
+  limit?: string;
+}
+
 export interface InstagramHighlightViewerParams {
   /** Instagram username. Type a username with or without the @, or paste a profile link. */
+  username: string;
+}
+
+export interface InstagramLocationParams {
+  /** An Instagram location id like 212988663, or its instagram.com/explore/locations/<id>/ link. */
+  location_id: string;
+}
+
+export interface InstagramPostsParams {
+  /** An Instagram username like natgeo (a leading @ is fine), or an instagram.com profile link. */
+  username: string;
+  /** The next_cursor from the previous page. */
+  cursor?: string;
+}
+
+export interface InstagramProfileByIdParams {
+  /** A numeric Instagram user id like 13460080 (the id field on other Instagram answers). */
+  id: string;
+}
+
+export interface InstagramProfileEmbedParams {
+  /** An Instagram username like natgeo (a leading @ is fine), or an instagram.com profile link. */
   username: string;
 }
 
 export interface InstagramProfileViewerParams {
   /** Instagram username. Type a username with or without the @, or paste a profile link. */
   username: string;
+}
+
+export interface InstagramReelsParams {
+  /** An Instagram username like natgeo (a leading @ is fine), or an instagram.com profile link. */
+  username: string;
+  /** The next_cursor from the previous page. */
+  cursor?: string;
 }
 
 export interface InstagramUsernameCheckerParams {
@@ -625,6 +754,72 @@ export interface KwaiPostsParams {
 export interface KwaiProfileParams {
   /** A Kwai handle, 2 to 40 letters, digits, periods, underscores or hyphens (a leading @ is fine). */
   username: string;
+}
+
+export interface LinkedinAdLibrarySearchParams {
+  /** Words in the ad, up to 500 characters. */
+  keyword?: string;
+  /** The advertiser's name, up to 500 characters. */
+  company?: string;
+  /** Up to 20 comma-separated two-letter country codes where the ads ran, or ALL. */
+  country?: string;
+  /** Ads shown in this period. Or send start_date and end_date instead. */
+  date_option?: string;
+  /** With end_date: ads shown from this day, like 2026-11-01. */
+  start_date?: string;
+  /** With start_date: ads shown up to this day, like 2026-11-15. */
+  end_date?: string;
+  /** The next_cursor from the previous page. It contains #, so URL-encode it. */
+  cursor?: string;
+}
+
+export interface LinkedinCompanyParams {
+  /** A LinkedIn company page name like microsoft, or a linkedin.com/company/<name> or /showcase/<name> link. */
+  company: string;
+}
+
+export interface LinkedinJobsParams {
+  /** Job title, skill or company words, up to 200 characters. */
+  keywords?: string;
+  /** A place like United States or Berlin, up to 100 characters. */
+  location?: string;
+  /** LinkedIn's numeric location id. */
+  geo_id?: string;
+  /** Up to 10 comma-separated LinkedIn company ids (the id on /linkedin/company). */
+  company_id?: string;
+  /** Only jobs posted in the last day, week or month. */
+  time_posted?: string;
+  /** Comma-separated: full_time, part_time, contract, temporary, internship, volunteer, other. */
+  job_type?: string;
+  /** Comma-separated: internship, entry, associate, mid_senior, director, executive. */
+  experience?: string;
+  /** Comma-separated: onsite, remote, hybrid. */
+  workplace?: string;
+  /** Most relevant or most recent first. Defaults to LinkedIn's order. */
+  sort?: string;
+  /** Results page, 1 to 100. Defaults to 1. */
+  page?: string;
+}
+
+export interface LinkedinProfileParams {
+  /** A LinkedIn profile link like https://www.linkedin.com/in/williamhgates, or just its slug (williamhgates). */
+  url: string;
+}
+
+export interface LinkedinSearchPostsParams {
+  /** Search words, up to 100 characters. */
+  query: string;
+  /** Only posts published in this window: past-day, past-week, past-month or past-year. */
+  date?: string;
+  /** Page 1 or 2 (there is no page 3). Defaults to 1. */
+  page?: string;
+  /** Posts per page, 1 to 10. Defaults to 10. */
+  limit?: string;
+}
+
+export interface LinkedinUrlParams {
+  /** A LinkedIn profile (/in/), company or showcase page (/company/, /showcase/), or job (/jobs/view/) link. Post and article links (/posts/, /feed/update/, /pulse/) are not supported yet. */
+  url: string;
 }
 
 export interface LinkInBioPageParams {
@@ -766,6 +961,8 @@ export interface SimilarwebWebsiteParams {
 export interface SnapchatProfileViewerParams {
   /** Snapchat username or profile link. Enter a username, with or without the @, or paste a snapchat.com/@name or snapchat.com/add/name link. */
   username: string;
+  /** The sections to return, as a comma list without spaces: story, highlights, spotlight. Left out, you get all three, with a title, cover and snapCount for each highlight. Name highlights to also get the snaps inside them (a big account can have over 1,000, about 300 KB). A section you do not name is an empty list. */
+  include?: string;
 }
 
 export interface SnapchatSpotlightParams {
@@ -1260,7 +1457,7 @@ export interface YoutubeSearchParams {
   continuation?: string;
   /** video or channel. Defaults to video. */
   type?: string;
-  /** Results to return, 1 to 50. Defaults to 20. */
+  /** Results to return. A call reads one page of YouTube: usually no more than 20, often fewer. Defaults to 20. Values up to 50 are accepted. */
   limit?: string;
   /** A YouTube search filter, the sp= value of a YouTube results link, like CAI%3D (newest first). */
   sp?: string;
@@ -1280,7 +1477,7 @@ export interface YoutubeSearchSuggestionsParams {
 }
 
 export interface YoutubeShortsTrendingParams {
-  /** Shorts to return, 1 to 24. Defaults to 24. */
+  /** Shorts to return at most, 1 to 24. Defaults to 24. */
   limit?: string;
   /** The continuation from the previous page's response. */
   continuation?: string;
@@ -1294,6 +1491,8 @@ export interface YoutubeTagExtractorParams {
 export interface YoutubeTranscriptParams {
   /** YouTube video link. Works with watch, youtu.be, Shorts and embed links, or a bare video ID. */
   url: string;
+  /** Caption language code, such as de or pt-BR. /youtube/transcript/languages lists the codes a video has. A language the video does not have is a 404 that names the ones it has. Without this parameter you get the captions with the code en or, when there are none, other captions the video has. */
+  language?: string;
 }
 
 export interface YoutubeTranscriptLanguagesParams {
@@ -1311,7 +1510,7 @@ export interface YoutubeVideoSponsorsParams {
   url: string;
 }
 
-/** One method per API endpoint (173). Each returns the answer's `data`. */
+/** One method per API endpoint (194). Each returns the answer's `data`. */
 export abstract class Methods {
   protected abstract request<T>(path: string, query: object, options?: RequestOptions): Promise<T>;
 
@@ -1320,7 +1519,7 @@ export abstract class Methods {
     return this.request<T>("/account/credits", {}, options);
   }
 
-  /** One Airbnb listing in full: title, type, guests, rooms, description, location, rating with its categories, host (name, superhost, stats, response rate), highlights, amenities, house rules, safety notes and all photos. No price: search with dates for that. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send listing_id or url. A removed or private listing is a 404. Airbnb answers only through proxy exits on our side, which is why this costs the proxied tier. */
+  /** One Airbnb listing in full: title, type, guests, rooms, description, location, rating with its categories, host (name, superhost, stats, response rate), highlights, amenities, house rules, safety notes and all photos. No price: search with dates for that. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send listing_id or url. A removed or private listing is a 404. Airbnb answers only through proxy exits on our side. */
   airbnbListing<T = any>(params: AirbnbListingParams = {}, options?: RequestOptions): Promise<T> {
     return this.request<T>("/airbnb/listing", params, options);
   }
@@ -1330,12 +1529,12 @@ export abstract class Methods {
     return this.request<T>("/airbnb/reviews", params, options);
   }
 
-  /** Airbnb stays for a place: listing id, title, type, rating, review count, price for the dates, badges, map position, photos and link, with cursors for the next pages. About 18 stays a page. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Airbnb answers only through proxy exits on our side, which is why this costs the proxied tier. */
+  /** Airbnb stays for a place: listing id, title, type, rating, review count, price for the dates, badges, map position, photos and link, with cursors for the next pages. About 18 stays a page. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Airbnb answers only through proxy exits on our side. */
   airbnbSearch<T = any>(params: AirbnbSearchParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/airbnb/search", params, options);
   }
 
-  /** See the top 100 best-selling products in any Amazon category. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Amazon.com (US) Best Sellers lists only, ranks 1 to 100. Other Amazon country sites and other lists such as New Releases are not covered. Rank is Amazon's best sellers rank, updated through the day. Amazon does not publish units sold, so there are no sales numbers. Amazon sometimes sends only part of a list. Some ranks are then missing: this page says so in the heading, and the API sets partial to true. Try again later. A list takes about 10 seconds to load. On this page, results are kept for an hour, so a list read again in that time shows the same ranks. */
+  /** See the top 100 best-selling products in any Amazon category. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Amazon.com (US) Best Sellers lists only, ranks 1 to 100. Other Amazon country sites and other lists such as New Releases are not covered. Rank is Amazon's best sellers rank, updated through the day. Amazon does not publish units sold, so there are no sales numbers. Amazon sometimes sends only part of a list. Then partial is true, notice names the missing ranks, and the call is not charged. Try again later. A list takes about 10 seconds to load. */
   amazonBestSellersViewer<T = any>(params: AmazonBestSellersViewerParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/amazon/bestsellers", params, options);
   }
@@ -1350,12 +1549,12 @@ export abstract class Methods {
     return this.request<T>("/amazon/offers", params, options);
   }
 
-  /** One Amazon product page as JSON: title, price, availability, seller, images, description, feature bullets, technical details and specifications, plus the star rating, rating breakdown and number of ratings, and the review topics and "Customers say" summary when the page shows them. Costs 20 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The page is fetched from the Amazon site in the link, by ASIN. Amazon sometimes answers with a variant's page. The answer carries asin (the page's ASIN) and requested_asin (the one in your link): if they differ, the price and details belong to the variant, so compare them before saving a price. amazon.com hides review texts from signed-out visitors, so reviews.top_reviews is often empty (reviews.top_reviews_need_sign_in is then true); the rating and breakdown are still filled. reviews.review_summary is the "Customers say" text and reviews.review_highlights lists topics, each with its sentiment, Amazon's mention counts and short quotes. Both are left out when the page has no highlights. */
+  /** One Amazon product page as JSON: title, price, availability, seller, images, description, feature bullets, technical details and specifications, plus the star rating, rating breakdown and number of ratings, and the review topics and "Customers say" summary when the page shows them. Costs 20 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The page is fetched from the Amazon site in the link, by ASIN. Amazon shows prices and availability for the place a visitor comes from. amazon.co.uk is asked from the United Kingdom, amazon.de from Germany and every other site from the United States. When Amazon refuses that first try, the .co.uk or .de page is asked from the United States too, and some products then show another price or are not available. Amazon sometimes answers with a variant's page. The answer carries asin (the page's ASIN) and requested_asin (the one in your link): if they differ, the price and details belong to the variant, so compare them before saving a price. amazon.com hides review texts from signed-out visitors, so reviews.top_reviews is often empty (reviews.top_reviews_need_sign_in is then true); the rating and breakdown are still filled. reviews.review_summary is the "Customers say" text and reviews.review_highlights lists topics, each with its sentiment, Amazon's mention counts and short quotes. Both are left out when the page has no highlights. */
   amazonProduct<T = any>(params: AmazonProductParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/amazon/products", params, options);
   }
 
-  /** Search Amazon and compare products by rating and price. Costs 20 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of results per search, about 16 products, from Amazon.com. The API takes page to read on (1 to 20). Prices and stock change often, and some listings show no price. */
+  /** Search Amazon and compare products by rating and price. Costs 20 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of results per search, about 16 to 60 products, from Amazon.com. The API takes page to read on (1 to 20). Prices and stock change often, and some listings show no price. */
   amazonProductSearch<T = any>(params: AmazonProductSearchParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/amazon/search", params, options);
   }
@@ -1385,12 +1584,12 @@ export abstract class Methods {
     return this.request<T>("/apple/product", params, options);
   }
 
-  /** Read what users say about any app on the App Store. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Shows one page of the most helpful reviews from the US store. Reviews are as the store shows them. We do not edit them. */
+  /** Read what users say about any app on the App Store. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each country's store has its own reviews, so one call reads one country. Reviews are as the store shows them. We do not edit them. */
   appStoreReviewsViewer<T = any>(params: AppStoreReviewsViewerParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/apple/reviews", params, options);
   }
 
-  /** Search the App Store and compare apps by rating and price. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results are from the US App Store. The order is the store's own and changes over time. */
+  /** Search the App Store and compare apps by rating and price. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One call returns up to 50 apps (num), and there is no next page. The order is the store's own and changes over time. */
   appStoreSearch<T = any>(params: AppStoreSearchParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/apple/search", params, options);
   }
@@ -1460,7 +1659,7 @@ export abstract class Methods {
     return this.request<T>("/social-profiles/emails", params, options);
   }
 
-  /** See when a domain was registered and how old it is. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The date is when the domain was first registered, not when the website launched. Some registries do not publish creation dates, so a few domains return no result. */
+  /** See when a domain was registered and how old it is. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The date is when the domain was first registered, not when the website launched. If a domain expired and was registered again, the date is the newer one. The registry's record does not show the earlier life of the name. Some registries do not publish creation dates, so a few domains return no result. A subdomain has no registration date of its own, so blog.example.com gives the age of example.com. */
   domainAgeChecker<T = any>(params: DomainAgeCheckerParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/seo/domain-age", params, options);
   }
@@ -1470,9 +1669,44 @@ export abstract class Methods {
     return this.request<T>("/seo/domain-authority", params, options);
   }
 
-  /** Check the format, mail servers and type of any email address. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). This checks the format and the domain's mail setup. It does not connect to the mailbox, so it cannot prove a specific inbox exists. Catch-all domains accept every address, so a valid result there is not a guarantee. */
+  /** Check the format, mail servers and type of any email address. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). This checks the format and the domain's mail setup. It does not connect to the mailbox, so it cannot prove a specific inbox exists. Catch-all domains accept every address, so a valid result there is not a guarantee. isValid and validSyntax are always true or false. In every other yes/no field, and in mxRecords, null means that it was not checked, which is not the same as false. */
   emailVerifier<T = any>(params: EmailVerifierParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/email/verify", params, options);
+  }
+
+  /** One ad from Meta's Ad Library by its id: advertiser, dates, platforms, text, call to action, images, videos and cards, plus the ids of the page's other ads. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only ads the Ad Library still shows by id; an ad it no longer shows, or an unknown id, is a 404 (not charged). Fetched through residential proxies on our side. */
+  facebookAdLibraryAd<T = any>(params: FacebookAdLibraryAdParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/facebook/ad-library/ad", params, options);
+  }
+
+  /** Advertisers in Meta's Ad Library whose name matches a search, up to 15: page id, name, category, likes, verification, page link and picture, the linked Instagram account with its followers, and a link to all of the page's ads, plus related searches. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Pass a page_id to the Facebook Ad Library Search API for the ads that page runs. ads_url always opens the page's ads in every country, whatever country was searched. A country code the Ad Library does not know is a 502 UPSTREAM_ERROR, which is not charged. */
+  facebookAdLibraryCompanies<T = any>(params: FacebookAdLibraryCompaniesParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/facebook/ad-library/companies", params, options);
+  }
+
+  /** Ads from Meta's Ad Library for a keyword or a Facebook page: advertiser, dates, platforms, text, call to action, images, videos and cards, 30 a call, plus the total count. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send query or page_id. One call returns the first 30 ads; has_more says whether there are more, but there is no next page. total_count stops at 50,001 (meaning 50,000+). Fetched through residential proxies on our side. */
+  facebookAdLibrarySearch<T = any>(params: FacebookAdLibrarySearchParams = {}, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/facebook/ad-library/search", params, options);
+  }
+
+  /** One Facebook Marketplace listing: title, price, description, condition, location with coordinates, listing time, status, photos and seller name. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A removed or unknown listing is a 404. Fetched through residential proxies on our side. */
+  facebookMarketplaceItem<T = any>(params: FacebookMarketplaceItemParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/facebook/marketplace/item", params, options);
+  }
+
+  /** Facebook Marketplace listings for a search in a city: title, price, location, photo, listing time and sold or pending status, about 15 a call. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only the first page Facebook shows logged-out visitors (about 15 listings); there is no next page. An unknown city is a 404. Fetched through residential proxies on our side. */
+  facebookMarketplaceSearch<T = any>(params: FacebookMarketplaceSearchParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/facebook/marketplace/search", params, options);
+  }
+
+  /** A public Facebook page or profile: name, numeric id, bio, followers, people talking about it and profile picture. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Counts are what Facebook shows logged-out visitors. An unknown page is a 404. */
+  facebookProfile<T = any>(params: FacebookProfileParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/facebook/profile", params, options);
+  }
+
+  /** The captions of a public Facebook video or reel as timed segments and plain text, in the language you ask for when Facebook has it. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or video_id. Uses Facebook's own captions: a video without captions, or without the language asked for, is a 404 (not charged); availableLanguages in a successful answer lists the languages it has. Machine translations are returned only when asked for with language. */
+  facebookTranscript<T = any>(params: FacebookTranscriptParams = {}, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/facebook/transcript", params, options);
   }
 
   /** Events from the Forex Factory calendar: date and time, currency and country, impact, actual, forecast and previous values (with revisions), how the actual compared with the forecast, and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). from and to are days, both included; the default is today and the next 6 days, and a range can span at most 31 days. All-day events (holidays) carry their market's morning, so in UTC a New Zealand or Australian holiday falls on the day before its local date: ask with that market's timezone for local dates. A range with no matching events answers an empty list. */
@@ -1515,7 +1749,7 @@ export abstract class Methods {
     return this.request<T>("/google/autocomplete", params, options);
   }
 
-  /** A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). about is null when Google has no company profile, or when its parts do not belong to the same company. Check about for null before reading its fields. price_history holds about a month of daily closes. price_history is empty when Google lists no closes for the last month. */
+  /** A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). about is null when Google has no company profile, or when its parts do not belong to the same company. Check about for null before reading its fields. In other languages, title and about.name are in English. title and about are null when the English names could not be read. price_history holds about a month of daily closes. price_history is empty when Google lists no closes for the last month. If Google gives an average volume but no closes, its answer is incomplete: you get a 502 (UPSTREAM_ERROR), not charged. */
   googleFinance<T = any>(params: GoogleFinanceParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/google/finance", params, options);
   }
@@ -1535,7 +1769,7 @@ export abstract class Methods {
     return this.request<T>("/google/hotels", params, options);
   }
 
-  /** Find local businesses with their ratings, phone numbers and websites. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each search returns one page of results, around 20 businesses. Phone numbers and websites appear only where the business published them. */
+  /** Find local businesses with their ratings, phone numbers and websites. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Name the place in the search, such as coffee in austin tx, so that every page is about the same area. Phone numbers and websites appear only where the business published them. */
   googleMapsBusinessSearch<T = any>(params: GoogleMapsBusinessSearchParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/google/maps", params, options);
   }
@@ -1555,7 +1789,7 @@ export abstract class Methods {
     return this.request<T>("/google/maps/reviews", params, options);
   }
 
-  /** Search Google News and export the headlines with source, date and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Headlines, sources, dates and links only: Google News search results carry no article text or summary. Up to about 100 stories per search, in the order Google News lists them, which is not strictly newest first. Links open through Google News, which forwards to the publisher's page. On this page, results are kept for 30 minutes, so the same search run again in that time shows the same list. */
+  /** Search Google News and export the headlines with source, date and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Headlines, sources, dates and links only: Google News search results carry no article text or summary. Up to about 100 stories per search, in the order Google News lists them, which is not strictly newest first. Links open through Google News, which forwards to the publisher's page. */
   googleNewsSearch<T = any>(params: GoogleNewsSearchParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/google/news", params, options);
   }
@@ -1575,7 +1809,7 @@ export abstract class Methods {
     return this.request<T>("/google/play/app", params, options);
   }
 
-  /** Reviews of a Google Play app: rating, text, date, likes, app version and the developer's reply, plus a page_token for more. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. */
+  /** Reviews of a Google Play app: rating, text, date, likes, app version and the developer's reply, plus a next_page_token for more. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. */
   googlePlayReviews<T = any>(params: GooglePlayReviewsParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/google/play/reviews", params, options);
   }
@@ -1590,7 +1824,7 @@ export abstract class Methods {
     return this.request<T>("/google/scholar/author", params, options);
   }
 
-  /** Google's organic web results only, from its lighter results page: position, title, link, domain and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Result links are usually Google /goto links (Google no longer puts the real address in the page): domain gives the site, and /google/goto resolves one link per call. Google slows down many in a row, so resolve only the links you need. Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds. */
+  /** Google's organic web results only, from its lighter results page: position, title, link, resolved_url (the real address, when Google opens the link), domain (null when Google shows only the site's name), source (that name) and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). resolved_url is the page's real address, or null when Google did not open its link within 2 seconds. Expect it on about a third of the results: Google opens only some links of each page, from almost none to nearly all. link is always Google's own /goto link and opens the page in a browser, so use resolved_url when it is there and link when it is not. /google/goto can resolve a link later, one per call; Google slows down many in a row. The srsltid tracking parameter Google adds to shop links is removed from resolved_url. domain comes from the real address when that is known, else from the results page. It is null when Google shows only a name that several addresses share, like Quora or LinkedIn (source then has the name). Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds. */
   googleSearchLight<T = any>(params: GoogleSearchLightParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/google/search/light", params, options);
   }
@@ -1610,14 +1844,24 @@ export abstract class Methods {
     return this.request<T>("/homedepot/product", params, options);
   }
 
-  /** Products on homedepot.com for a search: title, brand, model, price and original price, rating, review count, department, badges, image and link. 24 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Some searches open a Home Depot category page instead of a results page (type is category in the answer). Category pages have 12 products a page (page_size in the answer); a department page that lists its own products has page 1 only, and page 2 or later is a 502 UPSTREAM_ERROR, which is not charged. Home Depot answers only on US residential exits, which is why this costs the proxied tier. */
+  /** Products on homedepot.com for a search: title, brand, model, price and original price, rating, review count, department, badges, image and link. 24 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Some searches open a Home Depot category page instead of a results page (type is category in the answer). Category pages have 12 products a page (page_size in the answer); a department page that lists its own products has page 1 only, and page 2 or later is a 502 UPSTREAM_ERROR, which is not charged. Home Depot answers only on US residential exits. */
   homeDepotSearch<T = any>(params: HomeDepotSearchParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/homedepot/search", params, options);
   }
 
-  /** Homes for sale or rent in Spain from Idealista: price, price per m², rooms, size, details, description, agency, link and photos. 30 homes a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send location or url, not both. Each page is one call, charged separately. Idealista answers only on Spanish residential exits, which is why this costs the proxied tier. */
+  /** Homes for sale or rent in Spain from Idealista: price, price per m², rooms, size, details, description, agency, link and photos. 30 homes a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send location or url, not both. Each page is one call, charged separately. Idealista answers only on Spanish residential exits. */
   idealistaSearch<T = any>(params: IdealistaSearchParams = {}, options?: RequestOptions): Promise<T> {
     return this.request<T>("/idealista/search", params, options);
+  }
+
+  /** The newest comments on a public post or reel (about a dozen) with text, time and author, plus the total comment count. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or shortcode. Only the first page: Instagram gives logged-out visitors no next page. total_comments says how many there are. likes, replies and comments_disabled are null when Instagram does not send them. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged. */
+  instagramComments<T = any>(params: InstagramCommentsParams = {}, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/instagram/comments", params, options);
+  }
+
+  /** A public account's engagement rate over its recent reels (pinned ones left out), with average plays, likes and comments, and the reels measured. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The answer states its formula. Reels with hidden likes are left out of the like-based figures. A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged. */
+  instagramEngagement<T = any>(params: InstagramEngagementParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/instagram/engagement", params, options);
   }
 
   /** The sections of Instagram's logged-out explore page: trending keywords with post counts and a featured reel, celebrity profiles and browse categories. Without a section, each section's first 12; with one, that section 12 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). What Instagram shows depends on where the visitor is; these come from our server's location. Each page is one call, charged separately. */
@@ -1625,14 +1869,44 @@ export abstract class Methods {
     return this.request<T>("/instagram/explore", params, options);
   }
 
-  /** Browse a profile's Instagram highlights and the stories inside them. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Photo and video links come from Instagram's own servers and may stop working after a while, so open them while you need them. A private account may show no highlights. */
+  /** The top public posts Instagram shows for a hashtag or keyword (up to 24), with caption, date, plays, media and author, plus related keywords. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Top posts only (Instagram's logged-out popular page): no recent posts and no next page. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged. */
+  instagramHashtag<T = any>(params: InstagramHashtagParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/instagram/hashtag", params, options);
+  }
+
+  /** Browse the story highlights of a public Instagram profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Cover links come from Instagram's own servers and may stop working after a while. A private account may show no highlights. */
   instagramHighlightViewer<T = any>(params: InstagramHighlightViewerParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/instagram/highlights", params, options);
+  }
+
+  /** A place on Instagram by its location id: name, category, post count, coordinates, address and about 15 top posts. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Top posts only; there is no next page. An unknown id is a 404. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged. */
+  instagramLocation<T = any>(params: InstagramLocationParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/instagram/location", params, options);
+  }
+
+  /** A public account's posts, 12 a page with pinned posts first, with caption, type, thumbnail and alt text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Instagram's logged-out grid has no dates or counts; /instagram/reels and /instagram/profile/embed carry counts. A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged. Each page is one call, charged separately. */
+  instagramPosts<T = any>(params: InstagramPostsParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/instagram/posts", params, options);
+  }
+
+  /** A public Instagram account looked up by its numeric user id: username, name, bio and links, profile picture, followers, following, post count, verified and private flags, and highlight count. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The answer matches the Instagram profile endpoint's, so a username can be read from an id. An unknown id is a 404. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged. */
+  instagramProfileById<T = any>(params: InstagramProfileByIdParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/instagram/profile/id", params, options);
+  }
+
+  /** A public account's embed widget data: name, followers, post count, verified flag, story flag and its 6 newest posts with likes, comments and dates. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown or hidden account is a 404. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged. */
+  instagramProfileEmbed<T = any>(params: InstagramProfileEmbedParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/instagram/profile/embed", params, options);
   }
 
   /** View the public stats, bio and links of an Instagram profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Private accounts show their public header only. Counts are a snapshot and can differ slightly from the app. */
   instagramProfileViewer<T = any>(params: InstagramProfileViewerParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/instagram/profile", params, options);
+  }
+
+  /** A public account's reels, 12 a page, with plays, likes, comments and pinned flag. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged. Each page is one call, charged separately. */
+  instagramReels<T = any>(params: InstagramReelsParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/instagram/reels", params, options);
   }
 
   /** See if a visible Instagram account uses a name and who it is. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public Instagram data at the time of the search. taken is true when a visible account was found. If none is visible, available is null, never true. The name may be free, reserved, deactivated, or used by an account that Instagram hides from logged-out visitors, such as an age-restricted one. */
@@ -1663,6 +1937,36 @@ export abstract class Methods {
   /** A Kwai profile: name, bio, avatar, verification, whether it is private, and follower, following, like and post counts. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A private account still returns its profile, with private set to true. */
   kwaiProfile<T = any>(params: KwaiProfileParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/kwai/profile", params, options);
+  }
+
+  /** Ads from LinkedIn's Ad Library for a keyword or advertiser, 24 a page, with advertiser, format, text, headline and images. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send keyword, company or both. Each page is one call, charged separately. */
+  linkedinAdLibrarySearch<T = any>(params: LinkedinAdLibrarySearchParams = {}, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/linkedin/ad-library/search", params, options);
+  }
+
+  /** A public LinkedIn company page: industry, description, website, size, employee and follower counts, headquarters, specialties, locations, recent posts and similar pages. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only what LinkedIn shows logged-out visitors. An unknown company is a 404. logoUrl (also on similarPages and affiliatedPages) and the imageUrl of featuredEmployees are null when LinkedIn has only its grey placeholder. Fetched through residential proxies on our side. */
+  linkedinCompany<T = any>(params: LinkedinCompanyParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/linkedin/company", params, options);
+  }
+
+  /** LinkedIn job listings for a search, 10 a page, with title, company, location, posting date and link. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send at least one of keywords, location, geo_id and company_id. When nothing fits the keywords, LinkedIn sends other jobs instead of an empty list, so check the titles. companyLogoUrl is null when the company has no logo. Fetched through residential proxies on our side. Each page is one call, charged separately. */
+  linkedinJobs<T = any>(params: LinkedinJobsParams = {}, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/linkedin/jobs", params, options);
+  }
+
+  /** A public LinkedIn profile: name, headline, about, location, followers, current and past roles, education, awards, languages, recent posts and articles. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only what LinkedIn shows logged-out visitors. An unknown profile is a 404. On many profiles LinkedIn hides job titles, employers and schools from logged-out visitors. Hidden job titles, awards and languages are left out. A hidden employer, school or membership has name: null when its years or link are shown, and is left out otherwise. headline, location and about are null when LinkedIn hides them, and missing when the profile has none. about is plain text. imageUrl is null when the profile or article has only LinkedIn's grey placeholder. Fetched through residential proxies on our side. */
+  linkedinProfile<T = any>(params: LinkedinProfileParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/linkedin/profile", params, options);
+  }
+
+  /** Public LinkedIn posts for a keyword, up to 10 a page: link, author with profile link and photo, text, shared title, publish date, likes, comment count and images. Costs 40 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). LinkedIn's own search needs a login, so the posts are found through a search engine: usually 0 to 20 per keyword over the two pages. A keyword with no posts is a normal answer with an empty list and is charged. A post that cannot be read in time is left out of the page. author.image is null when the author has no photo. With a date filter, posts published outside the window (or with no date) are dropped, so a page can hold fewer than limit. Each post page is fetched through residential proxies on our side, which is why this costs more than the other LinkedIn endpoints. Each page is one call, charged separately. */
+  linkedinSearchPosts<T = any>(params: LinkedinSearchPostsParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/linkedin/search/posts", params, options);
+  }
+
+  /** Any public LinkedIn profile, company or job link: works out which it is and returns that page's data. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Answers { type, data }: type is profile, company or job; for a profile or company, data matches /linkedin/profile or /linkedin/company, including what is null or left out there. For a job, companyLogoUrl is null when the company has no logo. Post and article links (/posts/, /feed/update/ and /pulse/) are refused with a 400 for now. Fetched through residential proxies on our side. */
+  linkedinUrl<T = any>(params: LinkedinUrlParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/linkedin/url", params, options);
   }
 
   /** A link-in-bio page from Linktree, Komi, Pillar or link.me: name, bio, avatar, verification, its links and its social profiles, in one shape for all four. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each platform fills different fields: verified is always null on Komi, bio is always null on Pillar, and any page can come back with no links. The platform field says which one answered. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. */
@@ -1765,7 +2069,7 @@ export abstract class Methods {
     return this.request<T>("/similarweb/website", params, options);
   }
 
-  /** See a public Snapchat account's bio, subscribers and Spotlight videos. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles have details. For an account without one, Snapchat shows the name and nothing else. Stories and saved highlights are not included, and neither are private snaps, friends lists or Snap scores. The Spotlight list is the first batch on the profile page (up to about 30 videos). Snapchat leaves out the view count on some of them. A free lookup is kept for 6 hours, so its counts can be that old. */
+  /** See a public Snapchat account's bio, story, highlights and Spotlight videos. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles have details. For an account without one, Snapchat shows the name and nothing else. Private snaps, friends lists and Snap scores are not included. In the API, story and highlights are an empty list when Snapchat shows none, and null when they could not be read, so check for null first. If include names only story, highlights or both, and none of them could be read, you get a 502 that is not charged. In the API, only the newest snap of a story has postedAt, and a story can hold fewer snaps than Snapchat counts. A highlight's snapCount is null when Snapchat lists it without any snaps, or when not all of them could be read. The Spotlight list is the first batch on the profile page (up to about 30 videos). Snapchat leaves out the view count on some of them. In the API, hasMoreHighlights and hasMoreSpotlight say whether the account has any that the answer does not hold. true: it has some and the answer holds none of them. false: Snapchat says it has none. null: Snapchat does not say, which is usual when the answer holds some. We have not seen Snapchat send more than 32 highlights. */
   snapchatProfileViewer<T = any>(params: SnapchatProfileViewerParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/snapchat/profile", params, options);
   }
@@ -1800,7 +2104,7 @@ export abstract class Methods {
     return this.request<T>("/spotify/album", params, options);
   }
 
-  /** A Spotify artist: name, verification, followers, monthly listeners, world rank, biography, images, top cities, links, top tracks and latest release. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). */
+  /** A Spotify artist: name, verification, followers, monthly listeners, world rank, biography, images, top cities, links, top tracks and latest release. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). biography is plain text: a link in it keeps its words, not its address. Escape it like any other text when you put it into a web page. */
   spotifyArtist<T = any>(params: SpotifyArtistParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/spotify/artist", params, options);
   }
@@ -1810,7 +2114,7 @@ export abstract class Methods {
     return this.request<T>("/spotify/episodes", params, options);
   }
 
-  /** A Spotify playlist: name, description, owner, followers, cover and its tracks, 100 per page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. */
+  /** A Spotify playlist: name, description, owner, followers, cover and its tracks, 100 per page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A playlist's description is plain text: a link in it keeps its words, not its address. Escape it like any other text when you put it into a web page. Each page is one call, charged separately. */
   spotifyPlaylist<T = any>(params: SpotifyPlaylistParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/spotify/playlist", params, options);
   }
@@ -1820,7 +2124,7 @@ export abstract class Methods {
     return this.request<T>("/spotify/podcast", params, options);
   }
 
-  /** Search Spotify for tracks, artists, albums, playlists, podcasts and episodes. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. */
+  /** Search Spotify for tracks, artists, albums, playlists, podcasts and episodes. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A playlist's description is plain text: a link in it keeps its words, not its address. Escape it like any other text when you put it into a web page. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. */
   spotifySearch<T = any>(params: SpotifySearchParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/spotify/search", params, options);
   }
@@ -1850,7 +2154,7 @@ export abstract class Methods {
     return this.request<T>("/threads/post", params, options);
   }
 
-  /** A public Threads profile and its latest posts (about 15) with text, time, likes, replies, reposts, quotes, images, videos and links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Threads shows logged-out visitors only the latest ~15 posts, so there is no next page. A private account returns the profile with no posts. */
+  /** A public Threads profile and its latest posts (about 15 to 25) with text, time, likes, replies, reposts, quotes, images, videos and links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Threads shows logged-out visitors only the latest 15 to 25 posts or so, so there is no next page. A private account returns the profile with no posts. */
   threadsPosts<T = any>(params: ThreadsPostsParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/threads/posts", params, options);
   }
@@ -2050,7 +2354,7 @@ export abstract class Methods {
     return this.request<T>("/yahoo-finance/chart", params, options);
   }
 
-  /** Live quotes for up to 50 tickers (stocks, ETFs, indexes, currencies, crypto): price, change, day range, volume, pre- and after-market price, market cap, 52-week range, averages, P/E, EPS, dividend, analyst rating and earnings date. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Unknown tickers are listed in not_found. A call where every ticker is unknown still answers with an empty quotes list and is charged 10 credits. */
+  /** Live quotes for up to 50 tickers (stocks, ETFs, indexes, currencies, crypto): price, change, day range, volume, pre- and after-market price, market cap, 52-week range, averages, P/E, EPS, dividend, analyst rating and earnings date. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Unknown tickers are listed in not_found. A call where every ticker is unknown is a 404 and is not charged. */
   yahooFinanceQuote<T = any>(params: YahooFinanceQuoteParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/yahoo-finance/quote", params, options);
   }
@@ -2075,7 +2379,7 @@ export abstract class Methods {
     return this.request<T>("/yelp/search", params, options);
   }
 
-  /** Get a channel's full-size banner and profile picture. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Channels without a banner show only the profile picture. Images belong to the channel owner. Use them only as the owner allows. */
+  /** Get a channel's full-size banner and profile picture. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Channels without a banner show only the profile picture. Some channels use a video as their banner. We link the video, because YouTube has no banner image then. Images belong to the channel owner. Use them only as the owner allows. */
   youtubeBannerDownloader<T = any>(params: YoutubeBannerDownloaderParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/youtube/channel/banner", params, options);
   }
@@ -2110,7 +2414,7 @@ export abstract class Methods {
     return this.request<T>("/youtube/channel", params, options);
   }
 
-  /** Read the top comments of any YouTube video with likes and replies. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). This page shows the first page of top comments, not every comment on the video. Videos with comments turned off return nothing. */
+  /** Read the top comments of any YouTube video with likes and replies. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A video with comments turned off gives an error that says so. The API does not charge for it. */
   youtubeCommentExtractor<T = any>(params: YoutubeCommentExtractorParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/youtube/comments", params, options);
   }
@@ -2140,7 +2444,7 @@ export abstract class Methods {
     return this.request<T>("/youtube/post", params, options);
   }
 
-  /** YouTube videos or channels matching a search: title, link, video id, channel, date, views, length, description and thumbnail, plus a continuation_token for more. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send query or continuation. With continuation, limit still applies; the token carries the rest. Each page is one call, charged separately. */
+  /** YouTube videos or channels matching a search: title, link, video id, channel, date, views, length, description and thumbnail, plus a continuation_token for more. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send query or continuation. With continuation, limit still applies. The token goes on with YouTube's next page, so results that a smaller limit left out are skipped. Each page is one call, charged separately. */
   youtubeSearch<T = any>(params: YoutubeSearchParams = {}, options?: RequestOptions): Promise<T> {
     return this.request<T>("/youtube/search", params, options);
   }
@@ -2160,12 +2464,12 @@ export abstract class Methods {
     return this.request<T>("/youtube/video", params, options);
   }
 
-  /** Convert any YouTube video to a transcript with timestamps. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when the video has captions, written by the creator or generated by YouTube. Private videos and videos with captions turned off return no transcript. Auto-generated captions can contain mistakes, especially with names and technical terms. */
+  /** Convert any YouTube video to a transcript with timestamps. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when the video has captions, written by the creator or generated by YouTube. Private videos and videos with captions turned off return no transcript. Auto-generated captions can contain mistakes, especially with names and technical terms. language in the answer says which captions you got. A code without a region also finds a regional one: en can give en-GB. A code with a region is exact: pt-BR never gives pt-PT. For Chinese, send the full code, such as zh-CN or zh-TW. The answer and the 404 use YouTube's own codes: he works for Hebrew, but YouTube calls it iw. Captions with exactly the code you send come first, then regional ones. Among those, captions the creator added come before automatic ones (isAutoGenerated), then YouTube's order counts. Captions are not translated: you get the languages the video has. */
   youtubeTranscript<T = any>(params: YoutubeTranscriptParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/youtube/transcript", params, options);
   }
 
-  /** The caption languages a YouTube video has, including auto-generated ones, to pick a language for the transcript endpoint. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). */
+  /** The caption languages a YouTube video has, including auto-generated ones. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send a code from this list as language to /youtube/transcript, without "(auto-generated)": for "en (auto-generated)" send en. When a language has both, the transcript is the one the creator added. */
   youtubeTranscriptLanguages<T = any>(params: YoutubeTranscriptLanguagesParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/youtube/transcript/languages", params, options);
   }
@@ -2182,7 +2486,7 @@ export abstract class Methods {
 }
 
 /** Every endpoint's method name, for tests and tooling. */
-export const METHOD_NAMES = ["accountCredits","airbnbListing","airbnbReviews","airbnbSearch","amazonBestSellersViewer","amazonKeywordTool","amazonOffers","amazonProduct","amazonProductSearch","appleMusicAlbum","appleMusicArtist","appleMusicSearch","appleMusicTrack","appleProduct","appStoreReviewsViewer","appStoreSearch","autoscout24Listing","autoscout24Search","blueskyPost","blueskyPosts","blueskyProfile","cosmosCollection","cosmosCollectionPosts","cosmosPost","cosmosProfile","cosmosSearch","cosmosUserCollections","cosmosUserPosts","creatorEmails","domainAgeChecker","domainAuthorityChecker","emailVerifier","forexfactoryCalendar","githubContributions","githubTrending","githubTrendingDevelopers","googleAdsAd","googleAdsAds","googleAdsAdvertisers","googleAutocomplete","googleFinance","googleFlights","googleGoto","googleHotels","googleMapsBusinessSearch","googleMapsPhotos","googleMapsPlace","googleMapsReviews","googleNewsSearch","googlePatentDetails","googlePatents","googlePlayApp","googlePlayReviews","googlePlaySearch","googleScholarAuthor","googleSearchLight","googleTrendsAutocomplete","googleTrendsExplorer","homeDepotProduct","homeDepotSearch","idealistaSearch","instagramExplore","instagramHighlightViewer","instagramProfileViewer","instagramUsernameChecker","investingEconomicCalendar","kleinanzeigenSearch","kwaiPost","kwaiPosts","kwaiProfile","linkInBioPage","olxOffer","olxSearch","pinterestBoard","pinterestBoards","pinterestPin","pinterestProfile","pinterestSearch","pinterestTopic","pinterestUserPins","rumbleChannel","rumbleVideo","scholarPapersAuthor","scholarPapersAuthorSearch","scholarPapersPaper","scholarPapersSearch","shopifyStore","shopifyStoreReport","similarwebSimilarSites","similarwebWebsite","snapchatProfileViewer","snapchatSpotlight","snapchatSpotlightComments","soundcloudArtist","soundcloudTrack","soundcloudTracks","spotifyAlbum","spotifyArtist","spotifyEpisodes","spotifyPlaylist","spotifyPodcast","spotifySearch","spotifyTrack","telegramChannel","telegramPost","telegramPosts","threadsPost","threadsPosts","threadsProfile","threadsSearch","tiktokAdsAdvertisers","tiktokAdsSearch","tiktokCollections","tiktokCommentReplies","tiktokComments","tiktokEngagementRateCalculator","tiktokHashtag","tiktokLive","tiktokPlaylists","tiktokProfileRegion","tiktokProfileVideos","tiktokProfileViewer","tiktokSearchSuggestions","tiktokSearchUsers","tiktokTranscript","tiktokUsernameChecker","twitchChannel","twitchClip","twitchSchedule","twitchVideos","twitterProfile","twitterTweet","twitterTweets","vintedSearch","vintedSeller","vintedSellerItems","walmartKeywordTool","walmartProduct","walmartProductSearch","walmartReviews","websiteTrafficChecker","weiboComments","weiboPost","weiboProfile","weiboTrending","xVideoTranscript","yahooFinanceChart","yahooFinanceQuote","yahooFinanceSearch","yelpBusiness","yelpReviews","yelpSearch","youtubeBannerDownloader","youtubeChannelIdFinder","youtubeChannelPlaylists","youtubeChannelPosts","youtubeChannelSearch","youtubeChannelVideos","youtubeChannelViewer","youtubeCommentExtractor","youtubeCommentReplies","youtubeFrames","youtubeHashtag","youtubePlaylist","youtubePost","youtubeSearch","youtubeSearchSuggestions","youtubeShortsTrending","youtubeTagExtractor","youtubeTranscript","youtubeTranscriptLanguages","youtubeVideoDislikes","youtubeVideoSponsors"] as const;
+export const METHOD_NAMES = ["accountCredits","airbnbListing","airbnbReviews","airbnbSearch","amazonBestSellersViewer","amazonKeywordTool","amazonOffers","amazonProduct","amazonProductSearch","appleMusicAlbum","appleMusicArtist","appleMusicSearch","appleMusicTrack","appleProduct","appStoreReviewsViewer","appStoreSearch","autoscout24Listing","autoscout24Search","blueskyPost","blueskyPosts","blueskyProfile","cosmosCollection","cosmosCollectionPosts","cosmosPost","cosmosProfile","cosmosSearch","cosmosUserCollections","cosmosUserPosts","creatorEmails","domainAgeChecker","domainAuthorityChecker","emailVerifier","facebookAdLibraryAd","facebookAdLibraryCompanies","facebookAdLibrarySearch","facebookMarketplaceItem","facebookMarketplaceSearch","facebookProfile","facebookTranscript","forexfactoryCalendar","githubContributions","githubTrending","githubTrendingDevelopers","googleAdsAd","googleAdsAds","googleAdsAdvertisers","googleAutocomplete","googleFinance","googleFlights","googleGoto","googleHotels","googleMapsBusinessSearch","googleMapsPhotos","googleMapsPlace","googleMapsReviews","googleNewsSearch","googlePatentDetails","googlePatents","googlePlayApp","googlePlayReviews","googlePlaySearch","googleScholarAuthor","googleSearchLight","googleTrendsAutocomplete","googleTrendsExplorer","homeDepotProduct","homeDepotSearch","idealistaSearch","instagramComments","instagramEngagement","instagramExplore","instagramHashtag","instagramHighlightViewer","instagramLocation","instagramPosts","instagramProfileById","instagramProfileEmbed","instagramProfileViewer","instagramReels","instagramUsernameChecker","investingEconomicCalendar","kleinanzeigenSearch","kwaiPost","kwaiPosts","kwaiProfile","linkedinAdLibrarySearch","linkedinCompany","linkedinJobs","linkedinProfile","linkedinSearchPosts","linkedinUrl","linkInBioPage","olxOffer","olxSearch","pinterestBoard","pinterestBoards","pinterestPin","pinterestProfile","pinterestSearch","pinterestTopic","pinterestUserPins","rumbleChannel","rumbleVideo","scholarPapersAuthor","scholarPapersAuthorSearch","scholarPapersPaper","scholarPapersSearch","shopifyStore","shopifyStoreReport","similarwebSimilarSites","similarwebWebsite","snapchatProfileViewer","snapchatSpotlight","snapchatSpotlightComments","soundcloudArtist","soundcloudTrack","soundcloudTracks","spotifyAlbum","spotifyArtist","spotifyEpisodes","spotifyPlaylist","spotifyPodcast","spotifySearch","spotifyTrack","telegramChannel","telegramPost","telegramPosts","threadsPost","threadsPosts","threadsProfile","threadsSearch","tiktokAdsAdvertisers","tiktokAdsSearch","tiktokCollections","tiktokCommentReplies","tiktokComments","tiktokEngagementRateCalculator","tiktokHashtag","tiktokLive","tiktokPlaylists","tiktokProfileRegion","tiktokProfileVideos","tiktokProfileViewer","tiktokSearchSuggestions","tiktokSearchUsers","tiktokTranscript","tiktokUsernameChecker","twitchChannel","twitchClip","twitchSchedule","twitchVideos","twitterProfile","twitterTweet","twitterTweets","vintedSearch","vintedSeller","vintedSellerItems","walmartKeywordTool","walmartProduct","walmartProductSearch","walmartReviews","websiteTrafficChecker","weiboComments","weiboPost","weiboProfile","weiboTrending","xVideoTranscript","yahooFinanceChart","yahooFinanceQuote","yahooFinanceSearch","yelpBusiness","yelpReviews","yelpSearch","youtubeBannerDownloader","youtubeChannelIdFinder","youtubeChannelPlaylists","youtubeChannelPosts","youtubeChannelSearch","youtubeChannelVideos","youtubeChannelViewer","youtubeCommentExtractor","youtubeCommentReplies","youtubeFrames","youtubeHashtag","youtubePlaylist","youtubePost","youtubeSearch","youtubeSearchSuggestions","youtubeShortsTrending","youtubeTagExtractor","youtubeTranscript","youtubeTranscriptLanguages","youtubeVideoDislikes","youtubeVideoSponsors"] as const;
 
 export interface EndpointParam {
   name: string;
@@ -2216,7 +2520,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "airbnbListing",
     "path": "/airbnb/listing",
     "summary": "Airbnb Listing API",
-    "description": "One Airbnb listing in full: title, type, guests, rooms, description, location, rating with its categories, host (name, superhost, stats, response rate), highlights, amenities, house rules, safety notes and all photos. No price: search with dates for that. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send listing_id or url. A removed or private listing is a 404. Airbnb answers only through proxy exits on our side, which is why this costs the proxied tier.",
+    "description": "One Airbnb listing in full: title, type, guests, rooms, description, location, rating with its categories, host (name, superhost, stats, response rate), highlights, amenities, house rules, safety notes and all photos. No price: search with dates for that. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send listing_id or url. A removed or private listing is a 404. Airbnb answers only through proxy exits on our side.",
     "credits": 10,
     "params": [
       {
@@ -2264,7 +2568,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "airbnbSearch",
     "path": "/airbnb/search",
     "summary": "Airbnb Search API",
-    "description": "Airbnb stays for a place: listing id, title, type, rating, review count, price for the dates, badges, map position, photos and link, with cursors for the next pages. About 18 stays a page. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Airbnb answers only through proxy exits on our side, which is why this costs the proxied tier.",
+    "description": "Airbnb stays for a place: listing id, title, type, rating, review count, price for the dates, badges, map position, photos and link, with cursors for the next pages. About 18 stays a page. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Airbnb answers only through proxy exits on our side.",
     "credits": 10,
     "params": [
       {
@@ -2308,7 +2612,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "amazonBestSellersViewer",
     "path": "/amazon/bestsellers",
     "summary": "Amazon Best Sellers API",
-    "description": "See the top 100 best-selling products in any Amazon category. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Amazon.com (US) Best Sellers lists only, ranks 1 to 100. Other Amazon country sites and other lists such as New Releases are not covered. Rank is Amazon's best sellers rank, updated through the day. Amazon does not publish units sold, so there are no sales numbers. Amazon sometimes sends only part of a list. Some ranks are then missing: this page says so in the heading, and the API sets partial to true. Try again later. A list takes about 10 seconds to load. On this page, results are kept for an hour, so a list read again in that time shows the same ranks.",
+    "description": "See the top 100 best-selling products in any Amazon category. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Amazon.com (US) Best Sellers lists only, ranks 1 to 100. Other Amazon country sites and other lists such as New Releases are not covered. Rank is Amazon's best sellers rank, updated through the day. Amazon does not publish units sold, so there are no sales numbers. Amazon sometimes sends only part of a list. Then partial is true, notice names the missing ranks, and the call is not charged. Try again later. A list takes about 10 seconds to load.",
     "credits": 10,
     "params": [
       {
@@ -2365,7 +2669,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "amazonProduct",
     "path": "/amazon/products",
     "summary": "Amazon Product API",
-    "description": "One Amazon product page as JSON: title, price, availability, seller, images, description, feature bullets, technical details and specifications, plus the star rating, rating breakdown and number of ratings, and the review topics and \"Customers say\" summary when the page shows them. Costs 20 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The page is fetched from the Amazon site in the link, by ASIN. Amazon sometimes answers with a variant's page. The answer carries asin (the page's ASIN) and requested_asin (the one in your link): if they differ, the price and details belong to the variant, so compare them before saving a price. amazon.com hides review texts from signed-out visitors, so reviews.top_reviews is often empty (reviews.top_reviews_need_sign_in is then true); the rating and breakdown are still filled. reviews.review_summary is the \"Customers say\" text and reviews.review_highlights lists topics, each with its sentiment, Amazon's mention counts and short quotes. Both are left out when the page has no highlights.",
+    "description": "One Amazon product page as JSON: title, price, availability, seller, images, description, feature bullets, technical details and specifications, plus the star rating, rating breakdown and number of ratings, and the review topics and \"Customers say\" summary when the page shows them. Costs 20 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The page is fetched from the Amazon site in the link, by ASIN. Amazon shows prices and availability for the place a visitor comes from. amazon.co.uk is asked from the United Kingdom, amazon.de from Germany and every other site from the United States. When Amazon refuses that first try, the .co.uk or .de page is asked from the United States too, and some products then show another price or are not available. Amazon sometimes answers with a variant's page. The answer carries asin (the page's ASIN) and requested_asin (the one in your link): if they differ, the price and details belong to the variant, so compare them before saving a price. amazon.com hides review texts from signed-out visitors, so reviews.top_reviews is often empty (reviews.top_reviews_need_sign_in is then true); the rating and breakdown are still filled. reviews.review_summary is the \"Customers say\" text and reviews.review_highlights lists topics, each with its sentiment, Amazon's mention counts and short quotes. Both are left out when the page has no highlights.",
     "credits": 20,
     "params": [
       {
@@ -2384,7 +2688,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "amazonProductSearch",
     "path": "/amazon/search",
     "summary": "Amazon Product Search API",
-    "description": "Search Amazon and compare products by rating and price. Costs 20 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of results per search, about 16 products, from Amazon.com. The API takes page to read on (1 to 20). Prices and stock change often, and some listings show no price.",
+    "description": "Search Amazon and compare products by rating and price. Costs 20 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of results per search, about 16 to 60 products, from Amazon.com. The API takes page to read on (1 to 20). Prices and stock change often, and some listings show no price.",
     "credits": 20,
     "params": [
       {
@@ -2493,13 +2797,28 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "appStoreReviewsViewer",
     "path": "/apple/reviews",
     "summary": "App Store Reviews API",
-    "description": "Read what users say about any app on the App Store. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Shows one page of the most helpful reviews from the US store. Reviews are as the store shows them. We do not edit them.",
+    "description": "Read what users say about any app on the App Store. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each country's store has its own reviews, so one call reads one country. Reviews are as the store shows them. We do not edit them.",
     "credits": 10,
     "params": [
       {
         "name": "product_id",
         "required": true,
         "description": "App Store link or app id. Paste an App Store link, or the number after 'id' in it."
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code of the App Store to read, for example gb. Defaults to us."
+      },
+      {
+        "name": "sort",
+        "required": false,
+        "description": "Order of the reviews: mosthelpful, mostrecent (newest first) or mostcritical (lowest ratings). Defaults to mosthelpful."
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Page of reviews, 0 to 50, 10 reviews each. Defaults to 0. While has_more is true, send next_page from the last answer, up to 50. Each page is one call, charged separately."
       }
     ]
   },
@@ -2507,13 +2826,23 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "appStoreSearch",
     "path": "/apple/search",
     "summary": "App Store Search API",
-    "description": "Search the App Store and compare apps by rating and price. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results are from the US App Store. The order is the store's own and changes over time.",
+    "description": "Search the App Store and compare apps by rating and price. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One call returns up to 50 apps (num), and there is no next page. The order is the store's own and changes over time.",
     "credits": 10,
     "params": [
       {
         "name": "query",
         "required": true,
         "description": "App name or topic. Type an app name or what the app does."
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code of the App Store to read, for example gb. Defaults to us."
+      },
+      {
+        "name": "num",
+        "required": false,
+        "description": "How many apps to return, 1 to 50. Defaults to 10. The store can have fewer."
       }
     ]
   },
@@ -2788,7 +3117,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "domainAgeChecker",
     "path": "/seo/domain-age",
     "summary": "Domain Age API",
-    "description": "See when a domain was registered and how old it is. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The date is when the domain was first registered, not when the website launched. Some registries do not publish creation dates, so a few domains return no result.",
+    "description": "See when a domain was registered and how old it is. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The date is when the domain was first registered, not when the website launched. If a domain expired and was registered again, the date is the newer one. The registry's record does not show the earlier life of the name. Some registries do not publish creation dates, so a few domains return no result. A subdomain has no registration date of its own, so blog.example.com gives the age of example.com.",
     "credits": 10,
     "params": [
       {
@@ -2816,13 +3145,191 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "emailVerifier",
     "path": "/email/verify",
     "summary": "Email Verification API",
-    "description": "Check the format, mail servers and type of any email address. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). This checks the format and the domain's mail setup. It does not connect to the mailbox, so it cannot prove a specific inbox exists. Catch-all domains accept every address, so a valid result there is not a guarantee.",
+    "description": "Check the format, mail servers and type of any email address. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). This checks the format and the domain's mail setup. It does not connect to the mailbox, so it cannot prove a specific inbox exists. Catch-all domains accept every address, so a valid result there is not a guarantee. isValid and validSyntax are always true or false. In every other yes/no field, and in mxRecords, null means that it was not checked, which is not the same as false.",
     "credits": 10,
     "params": [
       {
         "name": "email",
         "required": true,
         "description": "Email address. Enter one email address."
+      }
+    ]
+  },
+  {
+    "name": "facebookAdLibraryAd",
+    "path": "/facebook/ad-library/ad",
+    "summary": "Facebook Ad Library Ad API",
+    "description": "One ad from Meta's Ad Library by its id: advertiser, dates, platforms, text, call to action, images, videos and cards, plus the ids of the page's other ads. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only ads the Ad Library still shows by id; an ad it no longer shows, or an unknown id, is a 404 (not charged). Fetched through residential proxies on our side.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "id",
+        "required": true,
+        "description": "A Meta Ad Library ad id like 1016451784037642, or its https://www.facebook.com/ads/library/?id=<id> link."
+      }
+    ]
+  },
+  {
+    "name": "facebookAdLibraryCompanies",
+    "path": "/facebook/ad-library/companies",
+    "summary": "Facebook Ad Library Advertiser Search API",
+    "description": "Advertisers in Meta's Ad Library whose name matches a search, up to 15: page id, name, category, likes, verification, page link and picture, the linked Instagram account with its followers, and a link to all of the page's ads, plus related searches. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Pass a page_id to the Facebook Ad Library Search API for the ads that page runs. ads_url always opens the page's ads in every country, whatever country was searched. A country code the Ad Library does not know is a 502 UPSTREAM_ERROR, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 100 characters."
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter code of the country to search advertisers in, or ALL. Defaults to ALL."
+      }
+    ]
+  },
+  {
+    "name": "facebookAdLibrarySearch",
+    "path": "/facebook/ad-library/search",
+    "summary": "Facebook Ad Library Search API",
+    "description": "Ads from Meta's Ad Library for a keyword or a Facebook page: advertiser, dates, platforms, text, call to action, images, videos and cards, 30 a call, plus the total count. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send query or page_id. One call returns the first 30 ads; has_more says whether there are more, but there is no next page. total_count stops at 50,001 (meaning 50,000+). Fetched through residential proxies on our side.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": false,
+        "description": "Search words, up to 100 characters."
+      },
+      {
+        "name": "page_id",
+        "required": false,
+        "description": "Instead of query: a Facebook page's numeric id, for every ad that page runs."
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter code of the country the ads ran in, or ALL. Defaults to ALL."
+      },
+      {
+        "name": "active_status",
+        "required": false,
+        "description": "Active ads, inactive ones, or both. Defaults to active."
+      },
+      {
+        "name": "ad_type",
+        "required": false,
+        "description": "All ads, or only political and issue ads. Defaults to all."
+      },
+      {
+        "name": "media_type",
+        "required": false,
+        "description": "Only ads with this kind of media. Defaults to all."
+      }
+    ]
+  },
+  {
+    "name": "facebookMarketplaceItem",
+    "path": "/facebook/marketplace/item",
+    "summary": "Facebook Marketplace Listing API",
+    "description": "One Facebook Marketplace listing: title, price, description, condition, location with coordinates, listing time, status, photos and seller name. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A removed or unknown listing is a 404. Fetched through residential proxies on our side.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "id",
+        "required": true,
+        "description": "A Marketplace listing id like 1392062299542603, or its https://www.facebook.com/marketplace/item/<id>/ link."
+      }
+    ]
+  },
+  {
+    "name": "facebookMarketplaceSearch",
+    "path": "/facebook/marketplace/search",
+    "summary": "Facebook Marketplace Search API",
+    "description": "Facebook Marketplace listings for a search in a city: title, price, location, photo, listing time and sold or pending status, about 15 a call. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only the first page Facebook shows logged-out visitors (about 15 listings); there is no next page. An unknown city is a 404. Fetched through residential proxies on our side.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 100 characters."
+      },
+      {
+        "name": "location",
+        "required": false,
+        "description": "A Marketplace city slug like nyc, la or chicago, or a numeric city id. Defaults to nyc."
+      },
+      {
+        "name": "min_price",
+        "required": false,
+        "description": "Lowest price, a whole number."
+      },
+      {
+        "name": "max_price",
+        "required": false,
+        "description": "Highest price, a whole number."
+      },
+      {
+        "name": "days_since_listed",
+        "required": false,
+        "description": "Only listings from the last N days, for example 1, 7 or 30."
+      },
+      {
+        "name": "sort",
+        "required": false,
+        "description": "Order of the listings. Defaults to Facebook's own order."
+      }
+    ]
+  },
+  {
+    "name": "facebookProfile",
+    "path": "/facebook/profile",
+    "summary": "Facebook Page Profile API",
+    "description": "A public Facebook page or profile: name, numeric id, bio, followers, people talking about it and profile picture. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Counts are what Facebook shows logged-out visitors. An unknown page is a 404.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "A Facebook page name like NASA (a leading @ is fine), or a facebook.com page or profile link (profile.php?id= links work too)."
+      }
+    ]
+  },
+  {
+    "name": "facebookTranscript",
+    "path": "/facebook/transcript",
+    "summary": "Facebook Video Transcript API",
+    "description": "The captions of a public Facebook video or reel as timed segments and plain text, in the language you ask for when Facebook has it. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or video_id. Uses Facebook's own captions: a video without captions, or without the language asked for, is a 404 (not charged); availableLanguages in a successful answer lists the languages it has. Machine translations are returned only when asked for with language.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "url",
+        "required": false,
+        "description": "A Facebook video or reel link (facebook.com/reel/<id>, /watch/?v=<id>, /<page>/videos/<id>) or the numeric video id. Share links (fb.watch, /share/) are not supported."
+      },
+      {
+        "name": "video_id",
+        "required": false,
+        "description": "Instead of url: the numeric video id."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "A caption language like en, en_US or pt-BR. Defaults to the uploaded captions, else the auto-generated ones."
+      },
+      {
+        "name": "format",
+        "required": false,
+        "description": "segments (timed lines and the text) or text (the text only). Defaults to segments."
+      },
+      {
+        "name": "offset",
+        "required": false,
+        "description": "With format=text: the character to start from, for paging long text. Defaults to 0."
+      },
+      {
+        "name": "max_chars",
+        "required": false,
+        "description": "With format=text: at most this many characters, 1000 to 1000000."
       }
     ]
   },
@@ -3002,7 +3509,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "googleFinance",
     "path": "/google/finance",
     "summary": "Google Finance API",
-    "description": "A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). about is null when Google has no company profile, or when its parts do not belong to the same company. Check about for null before reading its fields. price_history holds about a month of daily closes. price_history is empty when Google lists no closes for the last month.",
+    "description": "A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). about is null when Google has no company profile, or when its parts do not belong to the same company. Check about for null before reading its fields. In other languages, title and about.name are in English. title and about are null when the English names could not be read. price_history holds about a month of daily closes. price_history is empty when Google lists no closes for the last month. If Google gives an average volume but no closes, its answer is incomplete: you get a 502 (UPSTREAM_ERROR), not charged.",
     "credits": 20,
     "params": [
       {
@@ -3178,13 +3685,18 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "googleMapsBusinessSearch",
     "path": "/google/maps",
     "summary": "Google Maps Search API",
-    "description": "Find local businesses with their ratings, phone numbers and websites. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each search returns one page of results, around 20 businesses. Phone numbers and websites appear only where the business published them.",
+    "description": "Find local businesses with their ratings, phone numbers and websites. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Name the place in the search, such as coffee in austin tx, so that every page is about the same area. Phone numbers and websites appear only where the business published them.",
     "credits": 10,
     "params": [
       {
         "name": "query",
         "required": true,
         "description": "What and where. Type a business type and a place, like a search on Google Maps."
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Page of results, 1 to 10, around 20 businesses each. Defaults to 1. Read on while has_more is true: a page past the last one is empty and still charged. Each page is one call, charged separately."
       }
     ]
   },
@@ -3294,7 +3806,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "googleNewsSearch",
     "path": "/google/news",
     "summary": "Google News API",
-    "description": "Search Google News and export the headlines with source, date and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Headlines, sources, dates and links only: Google News search results carry no article text or summary. Up to about 100 stories per search, in the order Google News lists them, which is not strictly newest first. Links open through Google News, which forwards to the publisher's page. On this page, results are kept for 30 minutes, so the same search run again in that time shows the same list.",
+    "description": "Search Google News and export the headlines with source, date and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Headlines, sources, dates and links only: Google News search results carry no article text or summary. Up to about 100 stories per search, in the order Google News lists them, which is not strictly newest first. Links open through Google News, which forwards to the publisher's page.",
     "credits": 10,
     "params": [
       {
@@ -3440,7 +3952,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "googlePlayReviews",
     "path": "/google/play/reviews",
     "summary": "Google Play Reviews API",
-    "description": "Reviews of a Google Play app: rating, text, date, likes, app version and the developer's reply, plus a page_token for more. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+    "description": "Reviews of a Google Play app: rating, text, date, likes, app version and the developer's reply, plus a next_page_token for more. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
     "credits": 10,
     "params": [
       {
@@ -3495,7 +4007,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "num",
         "required": false,
-        "description": "Apps to return, 1 to 50. Defaults to 20."
+        "description": "Apps to return. Google Play gives up to 30 for a search, without a next page. Defaults to 20. Values up to 50 are accepted and bring no more."
       },
       {
         "name": "price",
@@ -3552,7 +4064,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "googleSearchLight",
     "path": "/google/search/light",
     "summary": "Google Search Light API",
-    "description": "Google's organic web results only, from its lighter results page: position, title, link, domain and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Result links are usually Google /goto links (Google no longer puts the real address in the page): domain gives the site, and /google/goto resolves one link per call. Google slows down many in a row, so resolve only the links you need. Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds.",
+    "description": "Google's organic web results only, from its lighter results page: position, title, link, resolved_url (the real address, when Google opens the link), domain (null when Google shows only the site's name), source (that name) and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). resolved_url is the page's real address, or null when Google did not open its link within 2 seconds. Expect it on about a third of the results: Google opens only some links of each page, from almost none to nearly all. link is always Google's own /goto link and opens the page in a browser, so use resolved_url when it is there and link when it is not. /google/goto can resolve a link later, one per call; Google slows down many in a row. The srsltid tracking parameter Google adds to shop links is removed from resolved_url. domain comes from the real address when that is known, else from the results page. It is null when Google shows only a name that several addresses share, like Quora or LinkedIn (source then has the name). Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds.",
     "credits": 25,
     "params": [
       {
@@ -3633,7 +4145,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "homeDepotSearch",
     "path": "/homedepot/search",
     "summary": "Home Depot Search API",
-    "description": "Products on homedepot.com for a search: title, brand, model, price and original price, rating, review count, department, badges, image and link. 24 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Some searches open a Home Depot category page instead of a results page (type is category in the answer). Category pages have 12 products a page (page_size in the answer); a department page that lists its own products has page 1 only, and page 2 or later is a 502 UPSTREAM_ERROR, which is not charged. Home Depot answers only on US residential exits, which is why this costs the proxied tier.",
+    "description": "Products on homedepot.com for a search: title, brand, model, price and original price, rating, review count, department, badges, image and link. 24 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Some searches open a Home Depot category page instead of a results page (type is category in the answer). Category pages have 12 products a page (page_size in the answer); a department page that lists its own products has page 1 only, and page 2 or later is a 502 UPSTREAM_ERROR, which is not charged. Home Depot answers only on US residential exits.",
     "credits": 10,
     "params": [
       {
@@ -3652,7 +4164,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "idealistaSearch",
     "path": "/idealista/search",
     "summary": "Idealista Search API",
-    "description": "Homes for sale or rent in Spain from Idealista: price, price per m², rooms, size, details, description, agency, link and photos. 30 homes a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send location or url, not both. Each page is one call, charged separately. Idealista answers only on Spanish residential exits, which is why this costs the proxied tier.",
+    "description": "Homes for sale or rent in Spain from Idealista: price, price per m², rooms, size, details, description, agency, link and photos. 30 homes a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send location or url, not both. Each page is one call, charged separately. Idealista answers only on Spanish residential exits.",
     "credits": 10,
     "params": [
       {
@@ -3678,6 +4190,44 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ]
   },
   {
+    "name": "instagramComments",
+    "path": "/instagram/comments",
+    "summary": "Instagram Comments API",
+    "description": "The newest comments on a public post or reel (about a dozen) with text, time and author, plus the total comment count. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or shortcode. Only the first page: Instagram gives logged-out visitors no next page. total_comments says how many there are. likes, replies and comments_disabled are null when Instagram does not send them. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "url",
+        "required": false,
+        "description": "An Instagram post or reel link: https://www.instagram.com/p/<code>/ (/reel/ and /tv/ work too)."
+      },
+      {
+        "name": "shortcode",
+        "required": false,
+        "description": "Instead of url: the post's code, the part after /p/ or /reel/."
+      }
+    ]
+  },
+  {
+    "name": "instagramEngagement",
+    "path": "/instagram/engagement",
+    "summary": "Instagram Engagement Rate API",
+    "description": "A public account's engagement rate over its recent reels (pinned ones left out), with average plays, likes and comments, and the reels measured. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The answer states its formula. Reels with hidden likes are left out of the like-based figures. A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "An Instagram username like natgeo (a leading @ is fine), or an instagram.com profile link."
+      },
+      {
+        "name": "reels",
+        "required": false,
+        "description": "How many recent reels to measure, 3 to 24. Defaults to 12."
+      }
+    ]
+  },
+  {
     "name": "instagramExplore",
     "path": "/instagram/explore",
     "summary": "Instagram Explore API",
@@ -3697,16 +4247,96 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ]
   },
   {
+    "name": "instagramHashtag",
+    "path": "/instagram/hashtag",
+    "summary": "Instagram Hashtag API",
+    "description": "The top public posts Instagram shows for a hashtag or keyword (up to 24), with caption, date, plays, media and author, plus related keywords. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Top posts only (Instagram's logged-out popular page): no recent posts and no next page. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "tag",
+        "required": true,
+        "description": "A hashtag or keyword, up to 100 characters (# optional), without / ? # or &."
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "description": "How many posts, 1 to 24. Defaults to 24."
+      }
+    ]
+  },
+  {
     "name": "instagramHighlightViewer",
     "path": "/instagram/highlights",
     "summary": "Instagram Highlights API",
-    "description": "Browse a profile's Instagram highlights and the stories inside them. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Photo and video links come from Instagram's own servers and may stop working after a while, so open them while you need them. A private account may show no highlights.",
+    "description": "Browse the story highlights of a public Instagram profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Cover links come from Instagram's own servers and may stop working after a while. A private account may show no highlights.",
     "credits": 10,
     "params": [
       {
         "name": "username",
         "required": true,
         "description": "Instagram username. Type a username with or without the @, or paste a profile link."
+      }
+    ]
+  },
+  {
+    "name": "instagramLocation",
+    "path": "/instagram/location",
+    "summary": "Instagram Location API",
+    "description": "A place on Instagram by its location id: name, category, post count, coordinates, address and about 15 top posts. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Top posts only; there is no next page. An unknown id is a 404. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "location_id",
+        "required": true,
+        "description": "An Instagram location id like 212988663, or its instagram.com/explore/locations/<id>/ link."
+      }
+    ]
+  },
+  {
+    "name": "instagramPosts",
+    "path": "/instagram/posts",
+    "summary": "Instagram Posts API",
+    "description": "A public account's posts, 12 a page with pinned posts first, with caption, type, thumbnail and alt text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Instagram's logged-out grid has no dates or counts; /instagram/reels and /instagram/profile/embed carry counts. A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged. Each page is one call, charged separately.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "An Instagram username like natgeo (a leading @ is fine), or an instagram.com profile link."
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The next_cursor from the previous page."
+      }
+    ]
+  },
+  {
+    "name": "instagramProfileById",
+    "path": "/instagram/profile/id",
+    "summary": "Instagram Profile by ID API",
+    "description": "A public Instagram account looked up by its numeric user id: username, name, bio and links, profile picture, followers, following, post count, verified and private flags, and highlight count. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The answer matches the Instagram profile endpoint's, so a username can be read from an id. An unknown id is a 404. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "id",
+        "required": true,
+        "description": "A numeric Instagram user id like 13460080 (the id field on other Instagram answers)."
+      }
+    ]
+  },
+  {
+    "name": "instagramProfileEmbed",
+    "path": "/instagram/profile/embed",
+    "summary": "Instagram Profile Embed API",
+    "description": "A public account's embed widget data: name, followers, post count, verified flag, story flag and its 6 newest posts with likes, comments and dates. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown or hidden account is a 404. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "An Instagram username like natgeo (a leading @ is fine), or an instagram.com profile link."
       }
     ]
   },
@@ -3721,6 +4351,25 @@ export const ENDPOINTS: readonly Endpoint[] = [
         "name": "username",
         "required": true,
         "description": "Instagram username. Type a username with or without the @, or paste a profile link."
+      }
+    ]
+  },
+  {
+    "name": "instagramReels",
+    "path": "/instagram/reels",
+    "summary": "Instagram Reels API",
+    "description": "A public account's reels, 12 a page, with plays, likes, comments and pinned flag. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged. Each page is one call, charged separately.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "An Instagram username like natgeo (a leading @ is fine), or an instagram.com profile link."
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The next_cursor from the previous page."
       }
     ]
   },
@@ -3860,6 +4509,180 @@ export const ENDPOINTS: readonly Endpoint[] = [
         "name": "username",
         "required": true,
         "description": "A Kwai handle, 2 to 40 letters, digits, periods, underscores or hyphens (a leading @ is fine)."
+      }
+    ]
+  },
+  {
+    "name": "linkedinAdLibrarySearch",
+    "path": "/linkedin/ad-library/search",
+    "summary": "LinkedIn Ad Library Search API",
+    "description": "Ads from LinkedIn's Ad Library for a keyword or advertiser, 24 a page, with advertiser, format, text, headline and images. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send keyword, company or both. Each page is one call, charged separately.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "keyword",
+        "required": false,
+        "description": "Words in the ad, up to 500 characters."
+      },
+      {
+        "name": "company",
+        "required": false,
+        "description": "The advertiser's name, up to 500 characters."
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Up to 20 comma-separated two-letter country codes where the ads ran, or ALL."
+      },
+      {
+        "name": "date_option",
+        "required": false,
+        "description": "Ads shown in this period. Or send start_date and end_date instead."
+      },
+      {
+        "name": "start_date",
+        "required": false,
+        "description": "With end_date: ads shown from this day, like 2026-11-01."
+      },
+      {
+        "name": "end_date",
+        "required": false,
+        "description": "With start_date: ads shown up to this day, like 2026-11-15."
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The next_cursor from the previous page. It contains #, so URL-encode it."
+      }
+    ]
+  },
+  {
+    "name": "linkedinCompany",
+    "path": "/linkedin/company",
+    "summary": "LinkedIn Company API",
+    "description": "A public LinkedIn company page: industry, description, website, size, employee and follower counts, headquarters, specialties, locations, recent posts and similar pages. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only what LinkedIn shows logged-out visitors. An unknown company is a 404. logoUrl (also on similarPages and affiliatedPages) and the imageUrl of featuredEmployees are null when LinkedIn has only its grey placeholder. Fetched through residential proxies on our side.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "company",
+        "required": true,
+        "description": "A LinkedIn company page name like microsoft, or a linkedin.com/company/<name> or /showcase/<name> link."
+      }
+    ]
+  },
+  {
+    "name": "linkedinJobs",
+    "path": "/linkedin/jobs",
+    "summary": "LinkedIn Jobs Search API",
+    "description": "LinkedIn job listings for a search, 10 a page, with title, company, location, posting date and link. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send at least one of keywords, location, geo_id and company_id. When nothing fits the keywords, LinkedIn sends other jobs instead of an empty list, so check the titles. companyLogoUrl is null when the company has no logo. Fetched through residential proxies on our side. Each page is one call, charged separately.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "keywords",
+        "required": false,
+        "description": "Job title, skill or company words, up to 200 characters."
+      },
+      {
+        "name": "location",
+        "required": false,
+        "description": "A place like United States or Berlin, up to 100 characters."
+      },
+      {
+        "name": "geo_id",
+        "required": false,
+        "description": "LinkedIn's numeric location id."
+      },
+      {
+        "name": "company_id",
+        "required": false,
+        "description": "Up to 10 comma-separated LinkedIn company ids (the id on /linkedin/company)."
+      },
+      {
+        "name": "time_posted",
+        "required": false,
+        "description": "Only jobs posted in the last day, week or month."
+      },
+      {
+        "name": "job_type",
+        "required": false,
+        "description": "Comma-separated: full_time, part_time, contract, temporary, internship, volunteer, other."
+      },
+      {
+        "name": "experience",
+        "required": false,
+        "description": "Comma-separated: internship, entry, associate, mid_senior, director, executive."
+      },
+      {
+        "name": "workplace",
+        "required": false,
+        "description": "Comma-separated: onsite, remote, hybrid."
+      },
+      {
+        "name": "sort",
+        "required": false,
+        "description": "Most relevant or most recent first. Defaults to LinkedIn's order."
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 100. Defaults to 1."
+      }
+    ]
+  },
+  {
+    "name": "linkedinProfile",
+    "path": "/linkedin/profile",
+    "summary": "LinkedIn Profile API",
+    "description": "A public LinkedIn profile: name, headline, about, location, followers, current and past roles, education, awards, languages, recent posts and articles. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only what LinkedIn shows logged-out visitors. An unknown profile is a 404. On many profiles LinkedIn hides job titles, employers and schools from logged-out visitors. Hidden job titles, awards and languages are left out. A hidden employer, school or membership has name: null when its years or link are shown, and is left out otherwise. headline, location and about are null when LinkedIn hides them, and missing when the profile has none. about is plain text. imageUrl is null when the profile or article has only LinkedIn's grey placeholder. Fetched through residential proxies on our side.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A LinkedIn profile link like https://www.linkedin.com/in/williamhgates, or just its slug (williamhgates)."
+      }
+    ]
+  },
+  {
+    "name": "linkedinSearchPosts",
+    "path": "/linkedin/search/posts",
+    "summary": "LinkedIn Post Search API",
+    "description": "Public LinkedIn posts for a keyword, up to 10 a page: link, author with profile link and photo, text, shared title, publish date, likes, comment count and images. Costs 40 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). LinkedIn's own search needs a login, so the posts are found through a search engine: usually 0 to 20 per keyword over the two pages. A keyword with no posts is a normal answer with an empty list and is charged. A post that cannot be read in time is left out of the page. author.image is null when the author has no photo. With a date filter, posts published outside the window (or with no date) are dropped, so a page can hold fewer than limit. Each post page is fetched through residential proxies on our side, which is why this costs more than the other LinkedIn endpoints. Each page is one call, charged separately.",
+    "credits": 40,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 100 characters."
+      },
+      {
+        "name": "date",
+        "required": false,
+        "description": "Only posts published in this window: past-day, past-week, past-month or past-year."
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Page 1 or 2 (there is no page 3). Defaults to 1."
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "description": "Posts per page, 1 to 10. Defaults to 10."
+      }
+    ]
+  },
+  {
+    "name": "linkedinUrl",
+    "path": "/linkedin/url",
+    "summary": "LinkedIn URL API",
+    "description": "Any public LinkedIn profile, company or job link: works out which it is and returns that page's data. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Answers { type, data }: type is profile, company or job; for a profile or company, data matches /linkedin/profile or /linkedin/company, including what is null or left out there. For a job, companyLogoUrl is null when the company has no logo. Post and article links (/posts/, /feed/update/ and /pulse/) are refused with a 400 for now. Fetched through residential proxies on our side.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A LinkedIn profile (/in/), company or showcase page (/company/, /showcase/), or job (/jobs/view/) link. Post and article links (/posts/, /feed/update/, /pulse/) are not supported yet."
       }
     ]
   },
@@ -4237,13 +5060,18 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "snapchatProfileViewer",
     "path": "/snapchat/profile",
     "summary": "Snapchat Profile API",
-    "description": "See a public Snapchat account's bio, subscribers and Spotlight videos. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles have details. For an account without one, Snapchat shows the name and nothing else. Stories and saved highlights are not included, and neither are private snaps, friends lists or Snap scores. The Spotlight list is the first batch on the profile page (up to about 30 videos). Snapchat leaves out the view count on some of them. A free lookup is kept for 6 hours, so its counts can be that old.",
+    "description": "See a public Snapchat account's bio, story, highlights and Spotlight videos. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public profiles have details. For an account without one, Snapchat shows the name and nothing else. Private snaps, friends lists and Snap scores are not included. In the API, story and highlights are an empty list when Snapchat shows none, and null when they could not be read, so check for null first. If include names only story, highlights or both, and none of them could be read, you get a 502 that is not charged. In the API, only the newest snap of a story has postedAt, and a story can hold fewer snaps than Snapchat counts. A highlight's snapCount is null when Snapchat lists it without any snaps, or when not all of them could be read. The Spotlight list is the first batch on the profile page (up to about 30 videos). Snapchat leaves out the view count on some of them. In the API, hasMoreHighlights and hasMoreSpotlight say whether the account has any that the answer does not hold. true: it has some and the answer holds none of them. false: Snapchat says it has none. null: Snapchat does not say, which is usual when the answer holds some. We have not seen Snapchat send more than 32 highlights.",
     "credits": 10,
     "params": [
       {
         "name": "username",
         "required": true,
         "description": "Snapchat username or profile link. Enter a username, with or without the @, or paste a snapchat.com/@name or snapchat.com/add/name link."
+      },
+      {
+        "name": "include",
+        "required": false,
+        "description": "The sections to return, as a comma list without spaces: story, highlights, spotlight. Left out, you get all three, with a title, cover and snapCount for each highlight. Name highlights to also get the snaps inside them (a big account can have over 1,000, about 300 KB). A section you do not name is an empty list."
       }
     ]
   },
@@ -4340,7 +5168,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "spotifyArtist",
     "path": "/spotify/artist",
     "summary": "Spotify Artist API",
-    "description": "A Spotify artist: name, verification, followers, monthly listeners, world rank, biography, images, top cities, links, top tracks and latest release. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
+    "description": "A Spotify artist: name, verification, followers, monthly listeners, world rank, biography, images, top cities, links, top tracks and latest release. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). biography is plain text: a link in it keeps its words, not its address. Escape it like any other text when you put it into a web page.",
     "credits": 10,
     "params": [
       {
@@ -4373,7 +5201,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "spotifyPlaylist",
     "path": "/spotify/playlist",
     "summary": "Spotify Playlist API",
-    "description": "A Spotify playlist: name, description, owner, followers, cover and its tracks, 100 per page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+    "description": "A Spotify playlist: name, description, owner, followers, cover and its tracks, 100 per page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A playlist's description is plain text: a link in it keeps its words, not its address. Escape it like any other text when you put it into a web page. Each page is one call, charged separately.",
     "credits": 10,
     "params": [
       {
@@ -4406,7 +5234,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "spotifySearch",
     "path": "/spotify/search",
     "summary": "Spotify Search API",
-    "description": "Search Spotify for tracks, artists, albums, playlists, podcasts and episodes. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
+    "description": "Search Spotify for tracks, artists, albums, playlists, podcasts and episodes. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A playlist's description is plain text: a link in it keeps its words, not its address. Escape it like any other text when you put it into a web page. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
     "credits": 10,
     "params": [
       {
@@ -4505,7 +5333,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "threadsPosts",
     "path": "/threads/posts",
     "summary": "Threads Posts API",
-    "description": "A public Threads profile and its latest posts (about 15) with text, time, likes, replies, reposts, quotes, images, videos and links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Threads shows logged-out visitors only the latest ~15 posts, so there is no next page. A private account returns the profile with no posts.",
+    "description": "A public Threads profile and its latest posts (about 15 to 25) with text, time, likes, replies, reposts, quotes, images, videos and links. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Threads shows logged-out visitors only the latest 15 to 25 posts or so, so there is no next page. A private account returns the profile with no posts.",
     "credits": 10,
     "params": [
       {
@@ -5244,7 +6072,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "yahooFinanceQuote",
     "path": "/yahoo-finance/quote",
     "summary": "Yahoo Finance Quote API",
-    "description": "Live quotes for up to 50 tickers (stocks, ETFs, indexes, currencies, crypto): price, change, day range, volume, pre- and after-market price, market cap, 52-week range, averages, P/E, EPS, dividend, analyst rating and earnings date. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Unknown tickers are listed in not_found. A call where every ticker is unknown still answers with an empty quotes list and is charged 10 credits.",
+    "description": "Live quotes for up to 50 tickers (stocks, ETFs, indexes, currencies, crypto): price, change, day range, volume, pre- and after-market price, market cap, 52-week range, averages, P/E, EPS, dividend, analyst rating and earnings date. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Unknown tickers are listed in not_found. A call where every ticker is unknown is a 404 and is not charged.",
     "credits": 10,
     "params": [
       {
@@ -5339,7 +6167,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "youtubeBannerDownloader",
     "path": "/youtube/channel/banner",
     "summary": "YouTube Channel Banner API",
-    "description": "Get a channel's full-size banner and profile picture. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Channels without a banner show only the profile picture. Images belong to the channel owner. Use them only as the owner allows.",
+    "description": "Get a channel's full-size banner and profile picture. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Channels without a banner show only the profile picture. Some channels use a video as their banner. We link the video, because YouTube has no banner image then. Images belong to the channel owner. Use them only as the owner allows.",
     "credits": 10,
     "params": [
       {
@@ -5472,7 +6300,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "youtubeCommentExtractor",
     "path": "/youtube/comments",
     "summary": "YouTube Comments API",
-    "description": "Read the top comments of any YouTube video with likes and replies. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). This page shows the first page of top comments, not every comment on the video. Videos with comments turned off return nothing.",
+    "description": "Read the top comments of any YouTube video with likes and replies. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A video with comments turned off gives an error that says so. The API does not charge for it.",
     "credits": 10,
     "params": [
       {
@@ -5581,7 +6409,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "youtubeSearch",
     "path": "/youtube/search",
     "summary": "YouTube Search API",
-    "description": "YouTube videos or channels matching a search: title, link, video id, channel, date, views, length, description and thumbnail, plus a continuation_token for more. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send query or continuation. With continuation, limit still applies; the token carries the rest. Each page is one call, charged separately.",
+    "description": "YouTube videos or channels matching a search: title, link, video id, channel, date, views, length, description and thumbnail, plus a continuation_token for more. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send query or continuation. With continuation, limit still applies. The token goes on with YouTube's next page, so results that a smaller limit left out are skipped. Each page is one call, charged separately.",
     "credits": 10,
     "params": [
       {
@@ -5602,7 +6430,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "limit",
         "required": false,
-        "description": "Results to return, 1 to 50. Defaults to 20."
+        "description": "Results to return. A call reads one page of YouTube: usually no more than 20, often fewer. Defaults to 20. Values up to 50 are accepted."
       },
       {
         "name": "sp",
@@ -5655,7 +6483,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "limit",
         "required": false,
-        "description": "Shorts to return, 1 to 24. Defaults to 24."
+        "description": "Shorts to return at most, 1 to 24. Defaults to 24."
       },
       {
         "name": "continuation",
@@ -5682,13 +6510,18 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "youtubeTranscript",
     "path": "/youtube/transcript",
     "summary": "YouTube Transcript API",
-    "description": "Convert any YouTube video to a transcript with timestamps. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when the video has captions, written by the creator or generated by YouTube. Private videos and videos with captions turned off return no transcript. Auto-generated captions can contain mistakes, especially with names and technical terms.",
+    "description": "Convert any YouTube video to a transcript with timestamps. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when the video has captions, written by the creator or generated by YouTube. Private videos and videos with captions turned off return no transcript. Auto-generated captions can contain mistakes, especially with names and technical terms. language in the answer says which captions you got. A code without a region also finds a regional one: en can give en-GB. A code with a region is exact: pt-BR never gives pt-PT. For Chinese, send the full code, such as zh-CN or zh-TW. The answer and the 404 use YouTube's own codes: he works for Hebrew, but YouTube calls it iw. Captions with exactly the code you send come first, then regional ones. Among those, captions the creator added come before automatic ones (isAutoGenerated), then YouTube's order counts. Captions are not translated: you get the languages the video has.",
     "credits": 10,
     "params": [
       {
         "name": "url",
         "required": true,
         "description": "YouTube video link. Works with watch, youtu.be, Shorts and embed links, or a bare video ID."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Caption language code, such as de or pt-BR. /youtube/transcript/languages lists the codes a video has. A language the video does not have is a 404 that names the ones it has. Without this parameter you get the captions with the code en or, when there are none, other captions the video has."
       }
     ]
   },
@@ -5696,7 +6529,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "youtubeTranscriptLanguages",
     "path": "/youtube/transcript/languages",
     "summary": "YouTube Transcript Languages API",
-    "description": "The caption languages a YouTube video has, including auto-generated ones, to pick a language for the transcript endpoint. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
+    "description": "The caption languages a YouTube video has, including auto-generated ones. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send a code from this list as language to /youtube/transcript, without \"(auto-generated)\": for \"en (auto-generated)\" send en. When a language has both, the transcript is the one the creator added.",
     "credits": 10,
     "params": [
       {
