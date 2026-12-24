@@ -1654,7 +1654,7 @@ export abstract class Methods {
     return this.request<T>("/cosmos/user-posts", params, options);
   }
 
-  /** Public contact emails for a creator, found from a handle: the profile's own text and links, the link-in-bio pages it points to and the homepages of the websites linked there, each email with the place it came from. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The search has a 25 second budget. When it runs out after the profile loaded, you get the emails found so far with a warning and partial: true; a profile that does not load in time is a 502 UPSTREAM_ERROR, which is not charged. An empty emails list is a normal answer (many creators publish none) and is still charged 10 credits. pages_checked counts the link-in-bio pages and websites that were read. Twitter reads need a scraper account on our side, so the answer can be a 502 UPSTREAM_ERROR when none is available; that answer is never charged. */
+  /** Public contact emails for a creator, found from a handle: the profile's own text and links, the link-in-bio pages it points to and the homepages of the websites linked there, each email with the place it came from. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The search has a 25 second budget. When it runs out after the profile loaded, you get the emails found so far with a warning and partial: true; a profile that does not load in time is a 502 UPSTREAM_ERROR, which is not charged. An empty emails list is a normal answer (many creators publish none) and is still charged 10 credits. pages_checked counts the link-in-bio pages and websites that were read or no longer exist, pages_failed those that could not be read. When no address was found and none of the creator's websites could be read, the call fails and is not charged. Twitter reads need a scraper account on our side, so the answer can be a 502 UPSTREAM_ERROR when none is available; that answer is never charged. */
   creatorEmails<T = any>(params: CreatorEmailsParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/social-profiles/emails", params, options);
   }
@@ -1949,7 +1949,7 @@ export abstract class Methods {
     return this.request<T>("/linkedin/company", params, options);
   }
 
-  /** LinkedIn job listings for a search, 10 a page, with title, company, location, posting date and link. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send at least one of keywords, location, geo_id and company_id. LinkedIn currently ignores workplace, job_type, experience and sort for searches without a login (checked 2026-12-23). Keywords, location, company and posting date work. When nothing fits the keywords, LinkedIn sends other jobs instead of an empty list, so check the titles. companyLogoUrl is null when the company has no logo. Fetched through residential proxies on our side. Each page is one call, charged separately. */
+  /** LinkedIn job listings for a search, 10 a page, with title, company, location, posting date and link. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send at least one of keywords, location, geo_id and company_id. LinkedIn currently ignores workplace, job_type, experience and sort for searches without a login (checked 2026-12-23). The answer lists the ones you set in ignored_filters. Keywords, location, company and posting date work. When nothing fits the keywords, LinkedIn sends other jobs instead of an empty list, so check the titles. companyLogoUrl is null when the company has no logo. Fetched through residential proxies on our side. Each page is one call, charged separately. */
   linkedinJobs<T = any>(params: LinkedinJobsParams = {}, options?: RequestOptions): Promise<T> {
     return this.request<T>("/linkedin/jobs", params, options);
   }
@@ -2314,7 +2314,7 @@ export abstract class Methods {
     return this.request<T>("/walmart/search", params, options);
   }
 
-  /** Reviews of a Walmart product: overall rating, review count, rating breakdown, the top positive and negative review, and a page of reviews. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). */
+  /** Reviews of a Walmart product: overall rating, review count, rating breakdown, the top positive and negative review, and a page of reviews. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). total_count is everybody who gave stars. reviews_with_text counts the written reviews, the ones reviews can show. */
   walmartReviews<T = any>(params: WalmartReviewsParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/walmart/reviews", params, options);
   }
@@ -3098,7 +3098,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "creatorEmails",
     "path": "/social-profiles/emails",
     "summary": "Creator Emails API",
-    "description": "Public contact emails for a creator, found from a handle: the profile's own text and links, the link-in-bio pages it points to and the homepages of the websites linked there, each email with the place it came from. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The search has a 25 second budget. When it runs out after the profile loaded, you get the emails found so far with a warning and partial: true; a profile that does not load in time is a 502 UPSTREAM_ERROR, which is not charged. An empty emails list is a normal answer (many creators publish none) and is still charged 10 credits. pages_checked counts the link-in-bio pages and websites that were read. Twitter reads need a scraper account on our side, so the answer can be a 502 UPSTREAM_ERROR when none is available; that answer is never charged.",
+    "description": "Public contact emails for a creator, found from a handle: the profile's own text and links, the link-in-bio pages it points to and the homepages of the websites linked there, each email with the place it came from. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The search has a 25 second budget. When it runs out after the profile loaded, you get the emails found so far with a warning and partial: true; a profile that does not load in time is a 502 UPSTREAM_ERROR, which is not charged. An empty emails list is a normal answer (many creators publish none) and is still charged 10 credits. pages_checked counts the link-in-bio pages and websites that were read or no longer exist, pages_failed those that could not be read. When no address was found and none of the creator's websites could be read, the call fails and is not charged. Twitter reads need a scraper account on our side, so the answer can be a 502 UPSTREAM_ERROR when none is available; that answer is never charged.",
     "credits": 10,
     "params": [
       {
@@ -4574,7 +4574,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "linkedinJobs",
     "path": "/linkedin/jobs",
     "summary": "LinkedIn Jobs Search API",
-    "description": "LinkedIn job listings for a search, 10 a page, with title, company, location, posting date and link. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send at least one of keywords, location, geo_id and company_id. LinkedIn currently ignores workplace, job_type, experience and sort for searches without a login (checked 2026-12-23). Keywords, location, company and posting date work. When nothing fits the keywords, LinkedIn sends other jobs instead of an empty list, so check the titles. companyLogoUrl is null when the company has no logo. Fetched through residential proxies on our side. Each page is one call, charged separately.",
+    "description": "LinkedIn job listings for a search, 10 a page, with title, company, location, posting date and link. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send at least one of keywords, location, geo_id and company_id. LinkedIn currently ignores workplace, job_type, experience and sort for searches without a login (checked 2026-12-23). The answer lists the ones you set in ignored_filters. Keywords, location, company and posting date work. When nothing fits the keywords, LinkedIn sends other jobs instead of an empty list, so check the titles. companyLogoUrl is null when the company has no logo. Fetched through residential proxies on our side. Each page is one call, charged separately.",
     "credits": 10,
     "params": [
       {
@@ -5946,7 +5946,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "walmartReviews",
     "path": "/walmart/reviews",
     "summary": "Walmart Reviews API",
-    "description": "Reviews of a Walmart product: overall rating, review count, rating breakdown, the top positive and negative review, and a page of reviews. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
+    "description": "Reviews of a Walmart product: overall rating, review count, rating breakdown, the top positive and negative review, and a page of reviews. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). total_count is everybody who gave stars. reviews_with_text counts the written reviews, the ones reviews can show.",
     "credits": 10,
     "params": [
       {
