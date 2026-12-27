@@ -163,6 +163,13 @@ export interface Autoscout24SearchParams {
   max_mileage?: string;
 }
 
+export interface BaiduSearchParams {
+  /** Search words, up to 300 characters. */
+  query: string;
+  /** Results to return, 1 to 10. Defaults to 10. */
+  num?: string;
+}
+
 export interface BlueskyPostParams {
   /** A Bluesky post link like https://bsky.app/profile/<handle>/post/<id>. */
   url: string;
@@ -238,6 +245,28 @@ export interface DomainAgeCheckerParams {
 export interface DomainAuthorityCheckerParams {
   /** Domain name. Enter a domain such as example.com. Links are cleaned up for you. */
   domain: string;
+}
+
+export interface DuckduckgoNewsParams {
+  /** Search words, up to 300 characters. */
+  query: string;
+  /** DuckDuckGo region code, like us-en, uk-en or de-de (wt-wt for no region). Defaults to us-en. */
+  region?: string;
+  /** Only results from the last day, week or month. Defaults to any. */
+  time?: string;
+  /** Results page, 1 to 10. Defaults to 1. */
+  page?: string;
+}
+
+export interface DuckduckgoVideosParams {
+  /** Search words, up to 300 characters. */
+  query: string;
+  /** DuckDuckGo region code, like us-en, uk-en or de-de (wt-wt for no region). Defaults to us-en. */
+  region?: string;
+  /** Only results from the last day, week or month. Defaults to any. */
+  time?: string;
+  /** Results page, 1 to 10. Defaults to 1. */
+  page?: string;
 }
 
 export interface EmailVerifierParams {
@@ -371,9 +400,29 @@ export interface GoogleAdsAdvertisersParams {
   query: string;
 }
 
+export interface GoogleAiOverviewParams {
+  /** Search words, up to 200 characters. */
+  query: string;
+  /** Two-letter country code, for example us. Defaults to us. */
+  country?: string;
+  /** Language code like en or en-US. Defaults to en. */
+  language?: string;
+}
+
 export interface GoogleAutocompleteParams {
   /** Start of a search. Type a word or phrase. Add a trailing space to see what usually comes next. */
   query: string;
+}
+
+export interface GoogleBooksParams {
+  /** Search words, up to 200 characters. */
+  query: string;
+  /** Results page, 1 to 10. Defaults to 1. */
+  page?: string;
+  /** Two-letter country code, for example us. Defaults to us. */
+  country?: string;
+  /** Language code like en or en-US. Defaults to en. */
+  language?: string;
 }
 
 export interface GoogleFinanceParams {
@@ -412,6 +461,11 @@ export interface GoogleFlightsParams {
   language?: string;
 }
 
+export interface GoogleGeminiParams {
+  /** What to ask Gemini, up to 4000 characters. Line breaks are fine. */
+  prompt: string;
+}
+
 export interface GoogleGotoParams {
   /** A Google /goto or /url link, like https://www.google.com/url?q=https://example.com or just /url?q=... (https on google.com only). */
   url: string;
@@ -444,11 +498,33 @@ export interface GoogleHotelsParams {
   language?: string;
 }
 
+export interface GoogleImagesParams {
+  /** Search words, up to 200 characters. */
+  query: string;
+  /** Two-letter country code, for example us. Defaults to us. */
+  country?: string;
+  /** Language code like en or en-US. Defaults to en. */
+  language?: string;
+}
+
 export interface GoogleMapsBusinessSearchParams {
   /** What and where. Type a business type and a place, like a search on Google Maps. */
   query: string;
   /** Page of results, 1 to 10, around 20 businesses each. Defaults to 1. Read on while has_more is true: a page past the last one is empty and still charged. Each page is one call, charged separately. */
   page?: string;
+}
+
+export interface GoogleMapsLeadsParams {
+  /** Search words, up to 200 characters. */
+  query: string;
+  /** Businesses to return, 1 to 20. Defaults to 10. */
+  num?: string;
+  /** Extra pages read on each website after its homepage (contact or about pages), 0 to 2. Defaults to 1. */
+  contact_pages?: string;
+  /** Two-letter country code, for example us. Defaults to us. */
+  country?: string;
+  /** Language code like en or en-US. Defaults to en. */
+  language?: string;
 }
 
 export interface GoogleMapsPhotosParams {
@@ -546,6 +622,19 @@ export interface GooglePlayAppParams {
   language?: string;
 }
 
+export interface GooglePlayChartsParams {
+  /** Which chart. Defaults to top-free. */
+  chart?: string;
+  /** Google Play category, any case. Defaults to APPLICATION. One of: APPLICATION, ANDROID_WEAR, ART_AND_DESIGN, AUTO_AND_VEHICLES, BEAUTY, BOOKS_AND_REFERENCE, BUSINESS, COMICS, COMMUNICATION, DATING, EDUCATION, ENTERTAINMENT, EVENTS, FINANCE, FOOD_AND_DRINK, HEALTH_AND_FITNESS, HOUSE_AND_HOME, LIBRARIES_AND_DEMO, LIFESTYLE, MAPS_AND_NAVIGATION, MEDICAL, MUSIC_AND_AUDIO, NEWS_AND_MAGAZINES, PARENTING, PERSONALIZATION, PHOTOGRAPHY, PRODUCTIVITY, SHOPPING, SOCIAL, SPORTS, TOOLS, TRAVEL_AND_LOCAL, VIDEO_PLAYERS, WATCH_FACE, WEATHER, GAME, GAME_ACTION, GAME_ADVENTURE, GAME_ARCADE, GAME_BOARD, GAME_CARD, GAME_CASINO, GAME_CASUAL, GAME_EDUCATIONAL, GAME_MUSIC, GAME_PUZZLE, GAME_RACING, GAME_ROLE_PLAYING, GAME_SIMULATION, GAME_SPORTS, GAME_STRATEGY, GAME_TRIVIA, GAME_WORD, FAMILY. */
+  category?: string;
+  /** Two-letter country code, for example us. Defaults to us. */
+  country?: string;
+  /** Language code like en or en-US. Defaults to en. */
+  language?: string;
+  /** Apps to return, 1 to 200. Defaults to 50. */
+  limit?: string;
+}
+
 export interface GooglePlayReviewsParams {
   /** The app's package name, like com.whatsapp, or its Google Play link. */
   app_id: string;
@@ -589,11 +678,31 @@ export interface GoogleScholarAuthorParams {
   language?: string;
 }
 
+export interface GoogleSearchParams {
+  /** Search words, up to 200 characters. */
+  query: string;
+  /** Results page, 1 to 3 (10 results per page; Google shows no more to visitors who are not signed in). Defaults to 1. */
+  page?: string;
+  /** Two-letter country code, for example us. Defaults to us. */
+  country?: string;
+  /** Language code like en or en-US. Defaults to en. */
+  language?: string;
+}
+
 export interface GoogleSearchLightParams {
   /** Search words, up to 200 characters. */
   query: string;
   /** Results page, 1 to 3 (10 results per page; Google shows no more to visitors who are not signed in). Defaults to 1. */
   page?: string;
+  /** Two-letter country code, for example us. Defaults to us. */
+  country?: string;
+  /** Language code like en or en-US. Defaults to en. */
+  language?: string;
+}
+
+export interface GoogleShortsParams {
+  /** Search words, up to 200 characters. */
+  query: string;
   /** Two-letter country code, for example us. Defaults to us. */
   country?: string;
   /** Language code like en or en-US. Defaults to en. */
@@ -827,6 +936,13 @@ export interface LinkInBioPageParams {
   url: string;
 }
 
+export interface NaverSearchParams {
+  /** Search words, up to 300 characters. */
+  query: string;
+  /** Results page, 1 to 20. Defaults to 1. */
+  page?: string;
+}
+
 export interface OlxOfferParams {
   /** The numeric OLX offer id, from the search endpoint. */
   id: string;
@@ -938,6 +1054,39 @@ export interface ScholarPapersSearchParams {
   fields?: string;
 }
 
+export interface ScrapeCrawlParams {
+  /** A public http or https link, up to 2048 characters. */
+  url: string;
+  /** Pages to fetch, 1 to 5. Defaults to 5. */
+  maxPages?: string;
+  /** Link depth from the start page (0 is the start page only), 0 to 3. Defaults to 2. */
+  depth?: string;
+  /** Only follow paths matching this glob, like /blog/*. Up to 200 characters. */
+  includePattern?: string;
+  /** Skip paths matching this glob, like /tag/*. Up to 200 characters. */
+  excludePattern?: string;
+  /** text, markdown or html. Defaults to markdown. */
+  format?: string;
+  /** A JSON object of field name to CSS selector, like {"title":"h1","links":{"selector":"a","attr":"href","multiple":true}}. A rule can also set xpath and nested fields. Up to 2000 characters. */
+  schema?: string;
+  /** false to return only titles, descriptions and extracted fields. Defaults to true. */
+  includeContent?: string;
+}
+
+export interface ScrapeExtractParams {
+  /** A public http or https link, up to 2048 characters. */
+  url: string;
+  /** A JSON object of field name to CSS selector, like {"title":"h1","links":{"selector":"a","attr":"href","multiple":true}}. A rule can also set xpath and nested fields. Up to 2000 characters. */
+  schema: string;
+}
+
+export interface ScrapeUrlParams {
+  /** A public http or https link, up to 2048 characters. */
+  url: string;
+  /** text, markdown or html. Defaults to text. */
+  format?: string;
+}
+
 export interface ShopifyStoreParams {
   /** A Shopify store's domain like allbirds.com (a link to it works too). IP addresses and ports are refused. */
   store: string;
@@ -973,6 +1122,13 @@ export interface SnapchatSpotlightParams {
 export interface SnapchatSpotlightCommentsParams {
   /** A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>. */
   url: string;
+}
+
+export interface SocialProfilesAgeGenderParams {
+  /** A profile link on Instagram, TikTok, YouTube, X, LinkedIn, Twitch or Facebook, like https://x.com/levelsio. */
+  url?: string;
+  /** Instead of url: an https link to the image, up to 2048 characters. */
+  image_url?: string;
 }
 
 export interface SoundcloudArtistParams {
@@ -1288,6 +1444,26 @@ export interface WalmartReviewsParams {
   url: string;
 }
 
+export interface WaybackCapturesParams {
+  /** A URL or a bare domain like example.com, up to 500 characters, no spaces. */
+  url: string;
+  /** Only captures from this date on. A date like 2020, 2020-05, 2020-05-17 or 20200517123000. */
+  from?: string;
+  /** Only captures up to this date. A date like 2020, 2020-05, 2020-05-17 or 20200517123000. */
+  to?: string;
+  /** Captures to return, 1 to 1000. Defaults to 100. */
+  limit?: string;
+  /** Keep one capture per day, month or year. Defaults to none. */
+  collapse?: string;
+}
+
+export interface WaybackSnapshotParams {
+  /** A URL or a bare domain like example.com, up to 500 characters, no spaces. */
+  url: string;
+  /** The capture closest to this date. Leave out for the latest. A date like 2020, 2020-05, 2020-05-17 or 20200517123000. */
+  timestamp?: string;
+}
+
 export interface WebsiteTrafficCheckerParams {
   /** Domain name. Enter a domain such as example.com. Links are cleaned up for you. */
   domain: string;
@@ -1312,6 +1488,26 @@ export interface WeiboProfileParams {
   screen_name?: string;
 }
 
+export interface WikipediaArticleParams {
+  /** The article title, like Coffee, up to 255 characters. */
+  title?: string;
+  /** Instead of title: an article link like https://en.wikipedia.org/wiki/Coffee. Its language wins over lang. */
+  url?: string;
+  /** Wikipedia language code like en, de or pt-br. Defaults to en. */
+  lang?: string;
+  /** true to add the article's full plain text (up to 200,000 characters). Defaults to false. */
+  full_text?: string;
+}
+
+export interface WikipediaSearchParams {
+  /** Search words, up to 300 characters. */
+  query: string;
+  /** Wikipedia language code like en, de or pt-br. Defaults to en. */
+  lang?: string;
+  /** Articles to return, 1 to 50. Defaults to 10. */
+  limit?: string;
+}
+
 export interface XVideoTranscriptParams {
   /** X post link. Paste the link of a post that has a video. x.com and twitter.com links both work. */
   url: string;
@@ -1334,6 +1530,13 @@ export interface YahooFinanceQuoteParams {
 export interface YahooFinanceSearchParams {
   /** Search words, up to 100 characters. */
   query: string;
+}
+
+export interface YahooSearchParams {
+  /** Search words, up to 300 characters. */
+  query: string;
+  /** Results to return, 1 to 100. Defaults to 10. */
+  num?: string;
 }
 
 export interface YelpBusinessParams {
@@ -1510,7 +1713,7 @@ export interface YoutubeVideoSponsorsParams {
   url: string;
 }
 
-/** One method per API endpoint (194). Each returns the answer's `data`. */
+/** One method per API endpoint (215). Each returns the answer's `data`. */
 export abstract class Methods {
   protected abstract request<T>(path: string, query: object, options?: RequestOptions): Promise<T>;
 
@@ -1604,6 +1807,11 @@ export abstract class Methods {
     return this.request<T>("/autoscout24/search", params, options);
   }
 
+  /** Baidu web results for a query with title, link, snippet and source, plus related searches. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of up to 10 results; there is no next page. Baidu ads appear among the results. */
+  baiduSearch<T = any>(params: BaiduSearchParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/search/baidu", params, options);
+  }
+
   /** One Bluesky post with its parent post and the top-level replies. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). */
   blueskyPost<T = any>(params: BlueskyPostParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/bluesky/post", params, options);
@@ -1667,6 +1875,16 @@ export abstract class Methods {
   /** See a website's Moz Domain Authority, Page Authority and spam score. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Domain Authority is a Moz score. It is a rough guide to link strength, not a Google ranking factor. Scores move as Moz updates its index, so compare sites on the same day. A new site with few links usually scores low even if its content is good. */
   domainAuthorityChecker<T = any>(params: DomainAuthorityCheckerParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/seo/domain-authority", params, options);
+  }
+
+  /** DuckDuckGo News results for a query, about 30 a page: title, link, source, snippet, date, relative time and image. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). next_page is null on the last page; there are at most 10 pages. Each page is one call, charged separately. */
+  duckduckgoNews<T = any>(params: DuckduckgoNewsParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/search/duckduckgo/news", params, options);
+  }
+
+  /** DuckDuckGo video results for a query, about 60 a page: title, link, description, duration, publish date, publisher, uploader, views, thumbnail and embed link. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). next_page is null on the last page; there are at most 10 pages. Each page is one call, charged separately. */
+  duckduckgoVideos<T = any>(params: DuckduckgoVideosParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/search/duckduckgo/videos", params, options);
   }
 
   /** Check the format, mail servers and type of any email address. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). This checks the format and the domain's mail setup. It does not connect to the mailbox, so it cannot prove a specific inbox exists. Catch-all domains accept every address, so a valid result there is not a guarantee. isValid and validSyntax are always true or false. In every other yes/no field, and in mxRecords, null means that it was not checked, which is not the same as false. */
@@ -1744,9 +1962,19 @@ export abstract class Methods {
     return this.request<T>("/google/ads-transparency/advertisers", params, options);
   }
 
+  /** The AI Overview Google shows for a query, as text blocks and lists with its source links. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). When Google shows no AI Overview for the query, ai_overview is null. That is still a successful call, and it is charged. Read through a paid unblocker, so a call can take about 20 seconds. */
+  googleAiOverview<T = any>(params: GoogleAiOverviewParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/ai-overview", params, options);
+  }
+
   /** See the searches Google suggests as people type. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Suggestions are not search volumes. They show what is popular, not how many searches happen. Results can differ by country, language and time. */
   googleAutocomplete<T = any>(params: GoogleAutocompleteParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/google/autocomplete", params, options);
+  }
+
+  /** Google Books results, 10 a page, with title, authors, year, preview status, description, cover and Google Books link. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Read through a paid unblocker, so a call can take about 20 seconds. Each page is one call, charged separately. */
+  googleBooks<T = any>(params: GoogleBooksParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/books", params, options);
   }
 
   /** A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). about is null when Google has no company profile, or when its parts do not belong to the same company. Check about for null before reading its fields. In other languages, title and about.name are in English. title and about are null when the English names could not be read. price_history holds about a month of daily closes. price_history is empty when Google lists no closes for the last month. If Google gives an average volume but no closes, its answer is incomplete: you get a 502 (UPSTREAM_ERROR), not charged. */
@@ -1759,6 +1987,11 @@ export abstract class Methods {
     return this.request<T>("/google/flights", params, options);
   }
 
+  /** Gemini's answer to a prompt, as a logged-out visitor to gemini.google.com gets it: the answer in markdown and the web sources it cites, with title, link and domain. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each call is a new conversation with no account and no history. sources lists the web pages Gemini read, not all of them quoted in the answer; it is empty when Gemini used none. Answers take about 2 to 12 seconds. */
+  googleGemini<T = any>(params: GoogleGeminiParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/gemini", params, options);
+  }
+
   /** The address a Google result link points to. Send a google.com /goto or /url link and get the destination, the last HTTP status and the number of hops. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The destination page itself is never requested, only Google's redirect. A /url?q= link is decoded without a request. The whole chain has a 25 second limit. After a link or two, Google may ask callers to wait before it opens the next one. We wait when it fits the limit; otherwise the call fails and is not charged. */
   googleGoto<T = any>(params: GoogleGotoParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/google/goto", params, options);
@@ -1769,9 +2002,19 @@ export abstract class Methods {
     return this.request<T>("/google/hotels", params, options);
   }
 
+  /** Google Images results for a query with the full-size image link and size, thumbnail, title and source page. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Read through a paid unblocker, so a call can take about 20 seconds. */
+  googleImages<T = any>(params: GoogleImagesParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/images", params, options);
+  }
+
   /** Find local businesses with their ratings, phone numbers and websites. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Name the place in the search, such as coffee in austin tx, so that every page is about the same area. Phone numbers and websites appear only where the business published them. */
   googleMapsBusinessSearch<T = any>(params: GoogleMapsBusinessSearchParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/google/maps", params, options);
+  }
+
+  /** Businesses from a Google Maps search with phone, website, rating and opening hours, plus the emails and social profiles found on each business's website. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A website that fails, blocks us or is missing is reported per business in contacts_status. No new website is started after 26 seconds, so with a large num some businesses can come back as skipped. */
+  googleMapsLeads<T = any>(params: GoogleMapsLeadsParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/maps/leads", params, options);
   }
 
   /** Photos of a Google Maps place, 10 per page, with the full-size image link, plus a next_page_token for more. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send data_id or url. Each page is one call, charged separately. */
@@ -1809,6 +2052,11 @@ export abstract class Methods {
     return this.request<T>("/google/play/app", params, options);
   }
 
+  /** Google Play top free, top paid or top grossing apps for a category and country, with rank, developer, rating, price and icon. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). */
+  googlePlayCharts<T = any>(params: GooglePlayChartsParams = {}, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/play/charts", params, options);
+  }
+
   /** Reviews of a Google Play app: rating, text, date, likes, app version and the developer's reply, plus a next_page_token for more. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. */
   googlePlayReviews<T = any>(params: GooglePlayReviewsParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/google/play/reviews", params, options);
@@ -1824,9 +2072,19 @@ export abstract class Methods {
     return this.request<T>("/google/scholar/author", params, options);
   }
 
+  /** Organic Google results for a query, 10 a page, with title, link, real address (when Google opens the link), domain, displayed link, source, snippet and date, plus People Also Ask questions. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). resolved_url is the page's real address, or null when Google did not open its link within 2 seconds. Expect it on about a third of the results: Google opens only some links of each page, from almost none to nearly all. link is always Google's own /goto link and opens the page in a browser, so use resolved_url when it is there and link when it is not. /google/goto can resolve a link later, one per call; Google slows down many in a row. The srsltid tracking parameter Google adds to shop links is removed from resolved_url. domain comes from the real address when that is known, else from the results page. It is null when Google shows only a name that several addresses share, like Quora or LinkedIn (source then has the name). Read through a paid unblocker, so a call can take about 20 seconds. Each page is one call, charged separately. */
+  googleSearch<T = any>(params: GoogleSearchParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/search", params, options);
+  }
+
   /** Google's organic web results only, from its lighter results page: position, title, link, resolved_url (the real address, when Google opens the link), domain (null when Google shows only the site's name), source (that name) and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). resolved_url is the page's real address, or null when Google did not open its link within 2 seconds. Expect it on about a third of the results: Google opens only some links of each page, from almost none to nearly all. link is always Google's own /goto link and opens the page in a browser, so use resolved_url when it is there and link when it is not. /google/goto can resolve a link later, one per call; Google slows down many in a row. The srsltid tracking parameter Google adds to shop links is removed from resolved_url. domain comes from the real address when that is known, else from the results page. It is null when Google shows only a name that several addresses share, like Quora or LinkedIn (source then has the name). Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds. */
   googleSearchLight<T = any>(params: GoogleSearchLightParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/google/search/light", params, options);
+  }
+
+  /** Short videos Google shows for a query (YouTube, Instagram, TikTok, Facebook) with title, link, source and thumbnail. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Result links are usually Google /goto links (Google no longer puts the real address in the page): domain gives the site, or null when Google shows only a name that several addresses share, like Quora or LinkedIn (source then has the name). /google/goto resolves one link per call. Google slows down many in a row, so resolve only the links you need. Read through a paid unblocker, so a call can take about 20 seconds. */
+  googleShorts<T = any>(params: GoogleShortsParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/google/shorts", params, options);
   }
 
   /** The topics Google Trends suggests for a search: each with its topic id, title and type. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). */
@@ -1974,6 +2232,11 @@ export abstract class Methods {
     return this.request<T>("/linkinbio", params, options);
   }
 
+  /** Naver web results for a query, 20 a page, with title, link, snippet and source (web, blog or cafe). Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. */
+  naverSearch<T = any>(params: NaverSearchParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/search/naver", params, options);
+  }
+
   /** One OLX ad in full: title, price, description, parameters (condition, brand, model and so on), location, seller and all photos. A removed ad is a 404. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send the country the ad is on; an id from another OLX site is a 404. */
   olxOffer<T = any>(params: OlxOfferParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/olx/offer", params, options);
@@ -2049,6 +2312,21 @@ export abstract class Methods {
     return this.request<T>("/scholar/papers/search", params, options);
   }
 
+  /** Crawl one website from a start URL, breadth first, and get up to 5 pages with their content, title and description, and optional fields extracted by CSS selectors. Costs 15 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only pages on the start site are followed. A crawl that runs out of time returns the pages fetched so far with a warning. A start page over 2 MB ends the crawl: the answer is a 502 UPSTREAM_ERROR, which is not charged. A later page over that limit is listed with success false and an error, and the crawl is charged as usual. Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch. */
+  scrapeCrawl<T = any>(params: ScrapeCrawlParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/scrape/crawl", params, options);
+  }
+
+  /** Named fields pulled from one web page with CSS selectors you send as a JSON schema, plus the page title and description. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch. A page or file over 2 MB is refused, not cut: the answer is a 502 UPSTREAM_ERROR, which is not charged. Trying again gives the same answer. */
+  scrapeExtract<T = any>(params: ScrapeExtractParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/scrape/extract", params, options);
+  }
+
+  /** The content of a public web page as text, markdown or HTML, with its title and description. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch. A page or file over 2 MB is refused, not cut: the answer is a 502 UPSTREAM_ERROR, which is not charged. Trying again gives the same answer. A page that blocks us may be read through a fallback reader. */
+  scrapeUrl<T = any>(params: ScrapeUrlParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/scrape/url", params, options);
+  }
+
   /** A Shopify store's details: name, description, domains, shop id, location, currency, product and collection counts, countries it ships to, theme, detected apps, logo and contact details (emails, phones, address, social profiles). Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Parts the store would not give us this time are named in unavailable instead of failing the call. A site that is not a Shopify store is a 404, and a store that blocks us is a 502; neither is charged. */
   shopifyStore<T = any>(params: ShopifyStoreParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/shopify/store", params, options);
@@ -2082,6 +2360,11 @@ export abstract class Methods {
   /** The comments Snapchat shows a logged-out visitor under a Spotlight video: the total, and the first page (about 20 to 25) with text, author, likes, replies and time. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only the first page is public: later pages are not available without the app, so has_more can be true while there is no way to read on. Author names are Snapchat display names. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. */
   snapchatSpotlightComments<T = any>(params: SnapchatSpotlightCommentsParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/snapchat/spotlight/comments", params, options);
+  }
+
+  /** Apparent age range and gender from a profile photo, estimated by an AI vision model, with a confidence for each: from a social profile link (its profile photo) or any image link. Costs 15 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or image_url. An estimate of how old the person looks, not their real age: ageRange is low to high years, confidence is 0 to 100 (null when the model gives none). A photo with no face or more than one person (a logo, a group), or a profile with no photo, is a 502 UPSTREAM_ERROR, which is not charged. An unknown profile is a 404, which is not charged. Up to 500 estimates an hour per account; past that the answer is a 502 UPSTREAM_ERROR, which is not charged. */
+  socialProfilesAgeGender<T = any>(params: SocialProfilesAgeGenderParams = {}, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/social-profiles/age-gender", params, options);
   }
 
   /** A SoundCloud profile: name, bio, city, avatar, follower, following, track, playlist and like counts, and verification. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). */
@@ -2319,6 +2602,16 @@ export abstract class Methods {
     return this.request<T>("/walmart/reviews", params, options);
   }
 
+  /** Wayback Machine captures of a URL or domain, oldest first, with time, status, type, size and archive link, filtered by date range. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Returns capture details and archive.org links, not the archived pages. */
+  waybackCaptures<T = any>(params: WaybackCapturesParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/wayback/captures", params, options);
+  }
+
+  /** The Wayback Machine capture of a URL closest to a date, or the latest one, with its archive link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Returns capture details and archive.org links, not the archived pages. */
+  waybackSnapshot<T = any>(params: WaybackSnapshotParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/wayback/snapshot", params, options);
+  }
+
   /** Estimate a site's organic search traffic and ranking keywords. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). These are estimates built from the keywords a site ranks for. They are not the site's own analytics. The estimate is for searches in the United States. A site whose visitors are mostly elsewhere can look smaller than it is. "No data" means the data has no ranking keywords for the domain, not that the site has no visitors. New sites, small sites and domains that do not exist all get the same answer. */
   websiteTrafficChecker<T = any>(params: WebsiteTrafficCheckerParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/seo/website-traffic", params, options);
@@ -2344,6 +2637,16 @@ export abstract class Methods {
     return this.request<T>("/weibo/trending", {}, options);
   }
 
+  /** A Wikipedia article's summary, description, image, coordinates, Wikidata id and last edit time, with the full plain text on request. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send title or url. An unknown article is a 404. Wikipedia text is CC BY-SA 4.0: credit Wikipedia and link the article when you republish it. */
+  wikipediaArticle<T = any>(params: WikipediaArticleParams = {}, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/wikipedia/article", params, options);
+  }
+
+  /** Wikipedia articles matching a query, with title, description, excerpt, thumbnail and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Wikipedia text is CC BY-SA 4.0: credit Wikipedia and link the article when you republish it. */
+  wikipediaSearch<T = any>(params: WikipediaSearchParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/wikipedia/search", params, options);
+  }
+
   /** Get the spoken words of any X video as text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when X has captions for the video. Many videos have none. For a repost, the transcript is of the original post's video, and reposted names that post (tweetId, url, author, description). For any other post reposted is null. Auto-generated captions can contain mistakes. Posts without a video, and private accounts, have no transcript. */
   xVideoTranscript<T = any>(params: XVideoTranscriptParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/twitter/transcript", params, options);
@@ -2362,6 +2665,11 @@ export abstract class Methods {
   /** Tickers and news matching a company name or ticker: symbol, name, type, exchange, sector and industry, plus recent news with publisher, link, time and related tickers. Up to 10 of each. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). */
   yahooFinanceSearch<T = any>(params: YahooFinanceSearchParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/yahoo-finance/search", params, options);
+  }
+
+  /** Yahoo web results for a query with title, link and snippet. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Yahoo's page holds 7 to 10 results, so a larger num may return fewer. */
+  yahooSearch<T = any>(params: YahooSearchParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/search/yahoo", params, options);
   }
 
   /** A Yelp business's details: rating, review count, price range, categories, address, phone, website, open now and opening hours. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown business is a 404. */
@@ -2486,7 +2794,7 @@ export abstract class Methods {
 }
 
 /** Every endpoint's method name, for tests and tooling. */
-export const METHOD_NAMES = ["accountCredits","airbnbListing","airbnbReviews","airbnbSearch","amazonBestSellersViewer","amazonKeywordTool","amazonOffers","amazonProduct","amazonProductSearch","appleMusicAlbum","appleMusicArtist","appleMusicSearch","appleMusicTrack","appleProduct","appStoreReviewsViewer","appStoreSearch","autoscout24Listing","autoscout24Search","blueskyPost","blueskyPosts","blueskyProfile","cosmosCollection","cosmosCollectionPosts","cosmosPost","cosmosProfile","cosmosSearch","cosmosUserCollections","cosmosUserPosts","creatorEmails","domainAgeChecker","domainAuthorityChecker","emailVerifier","facebookAdLibraryAd","facebookAdLibraryCompanies","facebookAdLibrarySearch","facebookMarketplaceItem","facebookMarketplaceSearch","facebookProfile","facebookTranscript","forexfactoryCalendar","githubContributions","githubTrending","githubTrendingDevelopers","googleAdsAd","googleAdsAds","googleAdsAdvertisers","googleAutocomplete","googleFinance","googleFlights","googleGoto","googleHotels","googleMapsBusinessSearch","googleMapsPhotos","googleMapsPlace","googleMapsReviews","googleNewsSearch","googlePatentDetails","googlePatents","googlePlayApp","googlePlayReviews","googlePlaySearch","googleScholarAuthor","googleSearchLight","googleTrendsAutocomplete","googleTrendsExplorer","homeDepotProduct","homeDepotSearch","idealistaSearch","instagramComments","instagramEngagement","instagramExplore","instagramHashtag","instagramHighlightViewer","instagramLocation","instagramPosts","instagramProfileById","instagramProfileEmbed","instagramProfileViewer","instagramReels","instagramUsernameChecker","investingEconomicCalendar","kleinanzeigenSearch","kwaiPost","kwaiPosts","kwaiProfile","linkedinAdLibrarySearch","linkedinCompany","linkedinJobs","linkedinProfile","linkedinSearchPosts","linkedinUrl","linkInBioPage","olxOffer","olxSearch","pinterestBoard","pinterestBoards","pinterestPin","pinterestProfile","pinterestSearch","pinterestTopic","pinterestUserPins","rumbleChannel","rumbleVideo","scholarPapersAuthor","scholarPapersAuthorSearch","scholarPapersPaper","scholarPapersSearch","shopifyStore","shopifyStoreReport","similarwebSimilarSites","similarwebWebsite","snapchatProfileViewer","snapchatSpotlight","snapchatSpotlightComments","soundcloudArtist","soundcloudTrack","soundcloudTracks","spotifyAlbum","spotifyArtist","spotifyEpisodes","spotifyPlaylist","spotifyPodcast","spotifySearch","spotifyTrack","telegramChannel","telegramPost","telegramPosts","threadsPost","threadsPosts","threadsProfile","threadsSearch","tiktokAdsAdvertisers","tiktokAdsSearch","tiktokCollections","tiktokCommentReplies","tiktokComments","tiktokEngagementRateCalculator","tiktokHashtag","tiktokLive","tiktokPlaylists","tiktokProfileRegion","tiktokProfileVideos","tiktokProfileViewer","tiktokSearchSuggestions","tiktokSearchUsers","tiktokTranscript","tiktokUsernameChecker","twitchChannel","twitchClip","twitchSchedule","twitchVideos","twitterProfile","twitterTweet","twitterTweets","vintedSearch","vintedSeller","vintedSellerItems","walmartKeywordTool","walmartProduct","walmartProductSearch","walmartReviews","websiteTrafficChecker","weiboComments","weiboPost","weiboProfile","weiboTrending","xVideoTranscript","yahooFinanceChart","yahooFinanceQuote","yahooFinanceSearch","yelpBusiness","yelpReviews","yelpSearch","youtubeBannerDownloader","youtubeChannelIdFinder","youtubeChannelPlaylists","youtubeChannelPosts","youtubeChannelSearch","youtubeChannelVideos","youtubeChannelViewer","youtubeCommentExtractor","youtubeCommentReplies","youtubeFrames","youtubeHashtag","youtubePlaylist","youtubePost","youtubeSearch","youtubeSearchSuggestions","youtubeShortsTrending","youtubeTagExtractor","youtubeTranscript","youtubeTranscriptLanguages","youtubeVideoDislikes","youtubeVideoSponsors"] as const;
+export const METHOD_NAMES = ["accountCredits","airbnbListing","airbnbReviews","airbnbSearch","amazonBestSellersViewer","amazonKeywordTool","amazonOffers","amazonProduct","amazonProductSearch","appleMusicAlbum","appleMusicArtist","appleMusicSearch","appleMusicTrack","appleProduct","appStoreReviewsViewer","appStoreSearch","autoscout24Listing","autoscout24Search","baiduSearch","blueskyPost","blueskyPosts","blueskyProfile","cosmosCollection","cosmosCollectionPosts","cosmosPost","cosmosProfile","cosmosSearch","cosmosUserCollections","cosmosUserPosts","creatorEmails","domainAgeChecker","domainAuthorityChecker","duckduckgoNews","duckduckgoVideos","emailVerifier","facebookAdLibraryAd","facebookAdLibraryCompanies","facebookAdLibrarySearch","facebookMarketplaceItem","facebookMarketplaceSearch","facebookProfile","facebookTranscript","forexfactoryCalendar","githubContributions","githubTrending","githubTrendingDevelopers","googleAdsAd","googleAdsAds","googleAdsAdvertisers","googleAiOverview","googleAutocomplete","googleBooks","googleFinance","googleFlights","googleGemini","googleGoto","googleHotels","googleImages","googleMapsBusinessSearch","googleMapsLeads","googleMapsPhotos","googleMapsPlace","googleMapsReviews","googleNewsSearch","googlePatentDetails","googlePatents","googlePlayApp","googlePlayCharts","googlePlayReviews","googlePlaySearch","googleScholarAuthor","googleSearch","googleSearchLight","googleShorts","googleTrendsAutocomplete","googleTrendsExplorer","homeDepotProduct","homeDepotSearch","idealistaSearch","instagramComments","instagramEngagement","instagramExplore","instagramHashtag","instagramHighlightViewer","instagramLocation","instagramPosts","instagramProfileById","instagramProfileEmbed","instagramProfileViewer","instagramReels","instagramUsernameChecker","investingEconomicCalendar","kleinanzeigenSearch","kwaiPost","kwaiPosts","kwaiProfile","linkedinAdLibrarySearch","linkedinCompany","linkedinJobs","linkedinProfile","linkedinSearchPosts","linkedinUrl","linkInBioPage","naverSearch","olxOffer","olxSearch","pinterestBoard","pinterestBoards","pinterestPin","pinterestProfile","pinterestSearch","pinterestTopic","pinterestUserPins","rumbleChannel","rumbleVideo","scholarPapersAuthor","scholarPapersAuthorSearch","scholarPapersPaper","scholarPapersSearch","scrapeCrawl","scrapeExtract","scrapeUrl","shopifyStore","shopifyStoreReport","similarwebSimilarSites","similarwebWebsite","snapchatProfileViewer","snapchatSpotlight","snapchatSpotlightComments","socialProfilesAgeGender","soundcloudArtist","soundcloudTrack","soundcloudTracks","spotifyAlbum","spotifyArtist","spotifyEpisodes","spotifyPlaylist","spotifyPodcast","spotifySearch","spotifyTrack","telegramChannel","telegramPost","telegramPosts","threadsPost","threadsPosts","threadsProfile","threadsSearch","tiktokAdsAdvertisers","tiktokAdsSearch","tiktokCollections","tiktokCommentReplies","tiktokComments","tiktokEngagementRateCalculator","tiktokHashtag","tiktokLive","tiktokPlaylists","tiktokProfileRegion","tiktokProfileVideos","tiktokProfileViewer","tiktokSearchSuggestions","tiktokSearchUsers","tiktokTranscript","tiktokUsernameChecker","twitchChannel","twitchClip","twitchSchedule","twitchVideos","twitterProfile","twitterTweet","twitterTweets","vintedSearch","vintedSeller","vintedSellerItems","walmartKeywordTool","walmartProduct","walmartProductSearch","walmartReviews","waybackCaptures","waybackSnapshot","websiteTrafficChecker","weiboComments","weiboPost","weiboProfile","weiboTrending","wikipediaArticle","wikipediaSearch","xVideoTranscript","yahooFinanceChart","yahooFinanceQuote","yahooFinanceSearch","yahooSearch","yelpBusiness","yelpReviews","yelpSearch","youtubeBannerDownloader","youtubeChannelIdFinder","youtubeChannelPlaylists","youtubeChannelPosts","youtubeChannelSearch","youtubeChannelVideos","youtubeChannelViewer","youtubeCommentExtractor","youtubeCommentReplies","youtubeFrames","youtubeHashtag","youtubePlaylist","youtubePost","youtubeSearch","youtubeSearchSuggestions","youtubeShortsTrending","youtubeTagExtractor","youtubeTranscript","youtubeTranscriptLanguages","youtubeVideoDislikes","youtubeVideoSponsors"] as const;
 
 export interface EndpointParam {
   name: string;
@@ -2930,6 +3238,25 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ]
   },
   {
+    "name": "baiduSearch",
+    "path": "/search/baidu",
+    "summary": "Baidu Search API",
+    "description": "Baidu web results for a query with title, link, snippet and source, plus related searches. Costs 20 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of up to 10 results; there is no next page. Baidu ads appear among the results.",
+    "credits": 20,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 300 characters."
+      },
+      {
+        "name": "num",
+        "required": false,
+        "description": "Results to return, 1 to 10. Defaults to 10."
+      }
+    ]
+  },
+  {
     "name": "blueskyPost",
     "path": "/bluesky/post",
     "summary": "Bluesky Post API",
@@ -3138,6 +3465,64 @@ export const ENDPOINTS: readonly Endpoint[] = [
         "name": "domain",
         "required": true,
         "description": "Domain name. Enter a domain such as example.com. Links are cleaned up for you."
+      }
+    ]
+  },
+  {
+    "name": "duckduckgoNews",
+    "path": "/search/duckduckgo/news",
+    "summary": "DuckDuckGo News API",
+    "description": "DuckDuckGo News results for a query, about 30 a page: title, link, source, snippet, date, relative time and image. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). next_page is null on the last page; there are at most 10 pages. Each page is one call, charged separately.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 300 characters."
+      },
+      {
+        "name": "region",
+        "required": false,
+        "description": "DuckDuckGo region code, like us-en, uk-en or de-de (wt-wt for no region). Defaults to us-en."
+      },
+      {
+        "name": "time",
+        "required": false,
+        "description": "Only results from the last day, week or month. Defaults to any."
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 10. Defaults to 1."
+      }
+    ]
+  },
+  {
+    "name": "duckduckgoVideos",
+    "path": "/search/duckduckgo/videos",
+    "summary": "DuckDuckGo Videos API",
+    "description": "DuckDuckGo video results for a query, about 60 a page: title, link, description, duration, publish date, publisher, uploader, views, thumbnail and embed link. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). next_page is null on the last page; there are at most 10 pages. Each page is one call, charged separately.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 300 characters."
+      },
+      {
+        "name": "region",
+        "required": false,
+        "description": "DuckDuckGo region code, like us-en, uk-en or de-de (wt-wt for no region). Defaults to us-en."
+      },
+      {
+        "name": "time",
+        "required": false,
+        "description": "Only results from the last day, week or month. Defaults to any."
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 10. Defaults to 1."
       }
     ]
   },
@@ -3492,6 +3877,30 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ]
   },
   {
+    "name": "googleAiOverview",
+    "path": "/google/ai-overview",
+    "summary": "Google AI Overview API",
+    "description": "The AI Overview Google shows for a query, as text blocks and lists with its source links. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). When Google shows no AI Overview for the query, ai_overview is null. That is still a successful call, and it is charged. Read through a paid unblocker, so a call can take about 20 seconds.",
+    "credits": 25,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters."
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en."
+      }
+    ]
+  },
+  {
     "name": "googleAutocomplete",
     "path": "/google/autocomplete",
     "summary": "Google Autocomplete API",
@@ -3502,6 +3911,35 @@ export const ENDPOINTS: readonly Endpoint[] = [
         "name": "query",
         "required": true,
         "description": "Start of a search. Type a word or phrase. Add a trailing space to see what usually comes next."
+      }
+    ]
+  },
+  {
+    "name": "googleBooks",
+    "path": "/google/books",
+    "summary": "Google Books Search API",
+    "description": "Google Books results, 10 a page, with title, authors, year, preview status, description, cover and Google Books link. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Read through a paid unblocker, so a call can take about 20 seconds. Each page is one call, charged separately.",
+    "credits": 25,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters."
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 10. Defaults to 1."
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en."
       }
     ]
   },
@@ -3599,6 +4037,20 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ]
   },
   {
+    "name": "googleGemini",
+    "path": "/google/gemini",
+    "summary": "Google Gemini API",
+    "description": "Gemini's answer to a prompt, as a logged-out visitor to gemini.google.com gets it: the answer in markdown and the web sources it cites, with title, link and domain. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each call is a new conversation with no account and no history. sources lists the web pages Gemini read, not all of them quoted in the answer; it is empty when Gemini used none. Answers take about 2 to 12 seconds.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "prompt",
+        "required": true,
+        "description": "What to ask Gemini, up to 4000 characters. Line breaks are fine."
+      }
+    ]
+  },
+  {
     "name": "googleGoto",
     "path": "/google/goto",
     "summary": "Google Link Resolver API",
@@ -3682,6 +4134,30 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ]
   },
   {
+    "name": "googleImages",
+    "path": "/google/images",
+    "summary": "Google Images API",
+    "description": "Google Images results for a query with the full-size image link and size, thumbnail, title and source page. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Read through a paid unblocker, so a call can take about 20 seconds.",
+    "credits": 25,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters."
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en."
+      }
+    ]
+  },
+  {
     "name": "googleMapsBusinessSearch",
     "path": "/google/maps",
     "summary": "Google Maps Search API",
@@ -3697,6 +4173,40 @@ export const ENDPOINTS: readonly Endpoint[] = [
         "name": "page",
         "required": false,
         "description": "Page of results, 1 to 10, around 20 businesses each. Defaults to 1. Read on while has_more is true: a page past the last one is empty and still charged. Each page is one call, charged separately."
+      }
+    ]
+  },
+  {
+    "name": "googleMapsLeads",
+    "path": "/google/maps/leads",
+    "summary": "Google Maps Leads API",
+    "description": "Businesses from a Google Maps search with phone, website, rating and opening hours, plus the emails and social profiles found on each business's website. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A website that fails, blocks us or is missing is reported per business in contacts_status. No new website is started after 26 seconds, so with a large num some businesses can come back as skipped.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters."
+      },
+      {
+        "name": "num",
+        "required": false,
+        "description": "Businesses to return, 1 to 20. Defaults to 10."
+      },
+      {
+        "name": "contact_pages",
+        "required": false,
+        "description": "Extra pages read on each website after its homepage (contact or about pages), 0 to 2. Defaults to 1."
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en."
       }
     ]
   },
@@ -3949,6 +4459,40 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ]
   },
   {
+    "name": "googlePlayCharts",
+    "path": "/google/play/charts",
+    "summary": "Google Play Top Charts API",
+    "description": "Google Play top free, top paid or top grossing apps for a category and country, with rank, developer, rating, price and icon. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged).",
+    "credits": 10,
+    "params": [
+      {
+        "name": "chart",
+        "required": false,
+        "description": "Which chart. Defaults to top-free."
+      },
+      {
+        "name": "category",
+        "required": false,
+        "description": "Google Play category, any case. Defaults to APPLICATION. One of: APPLICATION, ANDROID_WEAR, ART_AND_DESIGN, AUTO_AND_VEHICLES, BEAUTY, BOOKS_AND_REFERENCE, BUSINESS, COMICS, COMMUNICATION, DATING, EDUCATION, ENTERTAINMENT, EVENTS, FINANCE, FOOD_AND_DRINK, HEALTH_AND_FITNESS, HOUSE_AND_HOME, LIBRARIES_AND_DEMO, LIFESTYLE, MAPS_AND_NAVIGATION, MEDICAL, MUSIC_AND_AUDIO, NEWS_AND_MAGAZINES, PARENTING, PERSONALIZATION, PHOTOGRAPHY, PRODUCTIVITY, SHOPPING, SOCIAL, SPORTS, TOOLS, TRAVEL_AND_LOCAL, VIDEO_PLAYERS, WATCH_FACE, WEATHER, GAME, GAME_ACTION, GAME_ADVENTURE, GAME_ARCADE, GAME_BOARD, GAME_CARD, GAME_CASINO, GAME_CASUAL, GAME_EDUCATIONAL, GAME_MUSIC, GAME_PUZZLE, GAME_RACING, GAME_ROLE_PLAYING, GAME_SIMULATION, GAME_SPORTS, GAME_STRATEGY, GAME_TRIVIA, GAME_WORD, FAMILY."
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en."
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "description": "Apps to return, 1 to 200. Defaults to 50."
+      }
+    ]
+  },
+  {
     "name": "googlePlayReviews",
     "path": "/google/play/reviews",
     "summary": "Google Play Reviews API",
@@ -4061,6 +4605,35 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ]
   },
   {
+    "name": "googleSearch",
+    "path": "/google/search",
+    "summary": "Google Search API",
+    "description": "Organic Google results for a query, 10 a page, with title, link, real address (when Google opens the link), domain, displayed link, source, snippet and date, plus People Also Ask questions. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). resolved_url is the page's real address, or null when Google did not open its link within 2 seconds. Expect it on about a third of the results: Google opens only some links of each page, from almost none to nearly all. link is always Google's own /goto link and opens the page in a browser, so use resolved_url when it is there and link when it is not. /google/goto can resolve a link later, one per call; Google slows down many in a row. The srsltid tracking parameter Google adds to shop links is removed from resolved_url. domain comes from the real address when that is known, else from the results page. It is null when Google shows only a name that several addresses share, like Quora or LinkedIn (source then has the name). Read through a paid unblocker, so a call can take about 20 seconds. Each page is one call, charged separately.",
+    "credits": 25,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters."
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 3 (10 results per page; Google shows no more to visitors who are not signed in). Defaults to 1."
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en."
+      }
+    ]
+  },
+  {
     "name": "googleSearchLight",
     "path": "/google/search/light",
     "summary": "Google Search Light API",
@@ -4076,6 +4649,30 @@ export const ENDPOINTS: readonly Endpoint[] = [
         "name": "page",
         "required": false,
         "description": "Results page, 1 to 3 (10 results per page; Google shows no more to visitors who are not signed in). Defaults to 1."
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter country code, for example us. Defaults to us."
+      },
+      {
+        "name": "language",
+        "required": false,
+        "description": "Language code like en or en-US. Defaults to en."
+      }
+    ]
+  },
+  {
+    "name": "googleShorts",
+    "path": "/google/shorts",
+    "summary": "Google Short Videos API",
+    "description": "Short videos Google shows for a query (YouTube, Instagram, TikTok, Facebook) with title, link, source and thumbnail. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Result links are usually Google /goto links (Google no longer puts the real address in the page): domain gives the site, or null when Google shows only a name that several addresses share, like Quora or LinkedIn (source then has the name). /google/goto resolves one link per call. Google slows down many in a row, so resolve only the links you need. Read through a paid unblocker, so a call can take about 20 seconds.",
+    "credits": 25,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters."
       },
       {
         "name": "country",
@@ -4701,6 +5298,25 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ]
   },
   {
+    "name": "naverSearch",
+    "path": "/search/naver",
+    "summary": "Naver Search API",
+    "description": "Naver web results for a query, 20 a page, with title, link, snippet and source (web, blog or cafe). Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 300 characters."
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 20. Defaults to 1."
+      }
+    ]
+  },
+  {
     "name": "olxOffer",
     "path": "/olx/offer",
     "summary": "OLX Offer API",
@@ -5001,6 +5617,93 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ]
   },
   {
+    "name": "scrapeCrawl",
+    "path": "/scrape/crawl",
+    "summary": "Website Crawler API",
+    "description": "Crawl one website from a start URL, breadth first, and get up to 5 pages with their content, title and description, and optional fields extracted by CSS selectors. Costs 15 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only pages on the start site are followed. A crawl that runs out of time returns the pages fetched so far with a warning. A start page over 2 MB ends the crawl: the answer is a 502 UPSTREAM_ERROR, which is not charged. A later page over that limit is listed with success false and an error, and the crawl is charged as usual. Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch.",
+    "credits": 15,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A public http or https link, up to 2048 characters."
+      },
+      {
+        "name": "maxPages",
+        "required": false,
+        "description": "Pages to fetch, 1 to 5. Defaults to 5."
+      },
+      {
+        "name": "depth",
+        "required": false,
+        "description": "Link depth from the start page (0 is the start page only), 0 to 3. Defaults to 2."
+      },
+      {
+        "name": "includePattern",
+        "required": false,
+        "description": "Only follow paths matching this glob, like /blog/*. Up to 200 characters."
+      },
+      {
+        "name": "excludePattern",
+        "required": false,
+        "description": "Skip paths matching this glob, like /tag/*. Up to 200 characters."
+      },
+      {
+        "name": "format",
+        "required": false,
+        "description": "text, markdown or html. Defaults to markdown."
+      },
+      {
+        "name": "schema",
+        "required": false,
+        "description": "A JSON object of field name to CSS selector, like {\"title\":\"h1\",\"links\":{\"selector\":\"a\",\"attr\":\"href\",\"multiple\":true}}. A rule can also set xpath and nested fields. Up to 2000 characters."
+      },
+      {
+        "name": "includeContent",
+        "required": false,
+        "description": "false to return only titles, descriptions and extracted fields. Defaults to true."
+      }
+    ]
+  },
+  {
+    "name": "scrapeExtract",
+    "path": "/scrape/extract",
+    "summary": "Web Data Extraction API",
+    "description": "Named fields pulled from one web page with CSS selectors you send as a JSON schema, plus the page title and description. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch. A page or file over 2 MB is refused, not cut: the answer is a 502 UPSTREAM_ERROR, which is not charged. Trying again gives the same answer.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A public http or https link, up to 2048 characters."
+      },
+      {
+        "name": "schema",
+        "required": true,
+        "description": "A JSON object of field name to CSS selector, like {\"title\":\"h1\",\"links\":{\"selector\":\"a\",\"attr\":\"href\",\"multiple\":true}}. A rule can also set xpath and nested fields. Up to 2000 characters."
+      }
+    ]
+  },
+  {
+    "name": "scrapeUrl",
+    "path": "/scrape/url",
+    "summary": "Web Scraping API",
+    "description": "The content of a public web page as text, markdown or HTML, with its title and description. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch. A page or file over 2 MB is refused, not cut: the answer is a 502 UPSTREAM_ERROR, which is not charged. Trying again gives the same answer. A page that blocks us may be read through a fallback reader.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A public http or https link, up to 2048 characters."
+      },
+      {
+        "name": "format",
+        "required": false,
+        "description": "text, markdown or html. Defaults to text."
+      }
+    ]
+  },
+  {
     "name": "shopifyStore",
     "path": "/shopify/store",
     "summary": "Shopify Store Details API",
@@ -5100,6 +5803,25 @@ export const ENDPOINTS: readonly Endpoint[] = [
         "name": "url",
         "required": true,
         "description": "A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>."
+      }
+    ]
+  },
+  {
+    "name": "socialProfilesAgeGender",
+    "path": "/social-profiles/age-gender",
+    "summary": "Age and Gender Detection API",
+    "description": "Apparent age range and gender from a profile photo, estimated by an AI vision model, with a confidence for each: from a social profile link (its profile photo) or any image link. Costs 15 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or image_url. An estimate of how old the person looks, not their real age: ageRange is low to high years, confidence is 0 to 100 (null when the model gives none). A photo with no face or more than one person (a logo, a group), or a profile with no photo, is a 502 UPSTREAM_ERROR, which is not charged. An unknown profile is a 404, which is not charged. Up to 500 estimates an hour per account; past that the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+    "credits": 15,
+    "params": [
+      {
+        "name": "url",
+        "required": false,
+        "description": "A profile link on Instagram, TikTok, YouTube, X, LinkedIn, Twitch or Facebook, like https://x.com/levelsio."
+      },
+      {
+        "name": "image_url",
+        "required": false,
+        "description": "Instead of url: an https link to the image, up to 2048 characters."
       }
     ]
   },
@@ -5957,6 +6679,59 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ]
   },
   {
+    "name": "waybackCaptures",
+    "path": "/wayback/captures",
+    "summary": "Wayback Machine Captures API",
+    "description": "Wayback Machine captures of a URL or domain, oldest first, with time, status, type, size and archive link, filtered by date range. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Returns capture details and archive.org links, not the archived pages.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A URL or a bare domain like example.com, up to 500 characters, no spaces."
+      },
+      {
+        "name": "from",
+        "required": false,
+        "description": "Only captures from this date on. A date like 2020, 2020-05, 2020-05-17 or 20200517123000."
+      },
+      {
+        "name": "to",
+        "required": false,
+        "description": "Only captures up to this date. A date like 2020, 2020-05, 2020-05-17 or 20200517123000."
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "description": "Captures to return, 1 to 1000. Defaults to 100."
+      },
+      {
+        "name": "collapse",
+        "required": false,
+        "description": "Keep one capture per day, month or year. Defaults to none."
+      }
+    ]
+  },
+  {
+    "name": "waybackSnapshot",
+    "path": "/wayback/snapshot",
+    "summary": "Wayback Machine Snapshot API",
+    "description": "The Wayback Machine capture of a URL closest to a date, or the latest one, with its archive link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Returns capture details and archive.org links, not the archived pages.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A URL or a bare domain like example.com, up to 500 characters, no spaces."
+      },
+      {
+        "name": "timestamp",
+        "required": false,
+        "description": "The capture closest to this date. Leave out for the latest. A date like 2020, 2020-05, 2020-05-17 or 20200517123000."
+      }
+    ]
+  },
+  {
     "name": "websiteTrafficChecker",
     "path": "/seo/website-traffic",
     "summary": "Website Traffic API",
@@ -6031,6 +6806,59 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "params": []
   },
   {
+    "name": "wikipediaArticle",
+    "path": "/wikipedia/article",
+    "summary": "Wikipedia Article API",
+    "description": "A Wikipedia article's summary, description, image, coordinates, Wikidata id and last edit time, with the full plain text on request. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send title or url. An unknown article is a 404. Wikipedia text is CC BY-SA 4.0: credit Wikipedia and link the article when you republish it.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "title",
+        "required": false,
+        "description": "The article title, like Coffee, up to 255 characters."
+      },
+      {
+        "name": "url",
+        "required": false,
+        "description": "Instead of title: an article link like https://en.wikipedia.org/wiki/Coffee. Its language wins over lang."
+      },
+      {
+        "name": "lang",
+        "required": false,
+        "description": "Wikipedia language code like en, de or pt-br. Defaults to en."
+      },
+      {
+        "name": "full_text",
+        "required": false,
+        "description": "true to add the article's full plain text (up to 200,000 characters). Defaults to false."
+      }
+    ]
+  },
+  {
+    "name": "wikipediaSearch",
+    "path": "/wikipedia/search",
+    "summary": "Wikipedia Search API",
+    "description": "Wikipedia articles matching a query, with title, description, excerpt, thumbnail and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Wikipedia text is CC BY-SA 4.0: credit Wikipedia and link the article when you republish it.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 300 characters."
+      },
+      {
+        "name": "lang",
+        "required": false,
+        "description": "Wikipedia language code like en, de or pt-br. Defaults to en."
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "description": "Articles to return, 1 to 50. Defaults to 10."
+      }
+    ]
+  },
+  {
     "name": "xVideoTranscript",
     "path": "/twitter/transcript",
     "summary": "X Video Transcript API",
@@ -6093,6 +6921,25 @@ export const ENDPOINTS: readonly Endpoint[] = [
         "name": "query",
         "required": true,
         "description": "Search words, up to 100 characters."
+      }
+    ]
+  },
+  {
+    "name": "yahooSearch",
+    "path": "/search/yahoo",
+    "summary": "Yahoo Search API",
+    "description": "Yahoo web results for a query with title, link and snippet. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Yahoo's page holds 7 to 10 results, so a larger num may return fewer.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 300 characters."
+      },
+      {
+        "name": "num",
+        "required": false,
+        "description": "Results to return, 1 to 100. Defaults to 10."
       }
     ]
   },
