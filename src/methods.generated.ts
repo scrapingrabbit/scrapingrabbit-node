@@ -1247,7 +1247,7 @@ export interface TiktokAdsSearchParams {
 }
 
 export interface TiktokCollectionsParams {
-  /** A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. */
+  /** A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. Short links from the app work too. */
   username: string;
   /** The next_cursor from the previous page. Defaults to 0 (the first page). */
   cursor?: string;
@@ -1265,7 +1265,7 @@ export interface TiktokCommentRepliesParams {
 }
 
 export interface TiktokCommentsParams {
-  /** A TikTok video link (tiktok.com/@user/video/<id>) or a short link (vm.tiktok.com/<code>). */
+  /** A link to a TikTok video or photo post (tiktok.com/@user/video/<id>). Short links from the app (vm.tiktok.com/<code>) work too. */
   url?: string;
   /** Instead of url: the numeric video id. */
   video_id?: string;
@@ -1276,7 +1276,7 @@ export interface TiktokCommentsParams {
 }
 
 export interface TiktokEngagementRateCalculatorParams {
-  /** TikTok username. Type a username with or without the @, or paste a profile link. */
+  /** TikTok username. Type a username with or without the @, or paste a profile or video link. Short links from the app work too. */
   username: string;
 }
 
@@ -1286,31 +1286,31 @@ export interface TiktokHashtagParams {
 }
 
 export interface TiktokLiveParams {
-  /** A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. */
+  /** A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. Short links from the app work too. */
   username: string;
 }
 
 export interface TiktokPlaylistsParams {
-  /** A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. */
+  /** A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. Short links from the app work too. */
   username: string;
   /** The next_cursor from the previous page. Defaults to 0 (the first page). */
   cursor?: string;
 }
 
 export interface TiktokProfileRegionParams {
-  /** A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. */
+  /** A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. Short links from the app work too. */
   username: string;
 }
 
 export interface TiktokProfileVideosParams {
-  /** A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. */
+  /** A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. Short links from the app work too. */
   username: string;
   /** The next_cursor from the previous page. */
   cursor?: string;
 }
 
 export interface TiktokProfileViewerParams {
-  /** TikTok username. Type a username with or without the @, or paste a profile link. */
+  /** TikTok username. Type a username with or without the @, or paste a profile or video link. Short links from the app work too. */
   username: string;
 }
 
@@ -1325,12 +1325,12 @@ export interface TiktokSearchUsersParams {
 }
 
 export interface TiktokTranscriptParams {
-  /** TikTok video link. Paste the full video link. Short vm.tiktok.com links are not supported, open them first and copy the long link. */
+  /** TikTok video link. Send the link of a video, like https://www.tiktok.com/@username/video/<number>. Short links from the app work too. */
   url: string;
 }
 
 export interface TiktokUsernameCheckerParams {
-  /** TikTok username. Type a username with or without the @, or paste a profile link. */
+  /** TikTok username. Type a username with or without the @, or paste a profile or video link. Short links from the app work too. */
   username: string;
 }
 
@@ -1689,6 +1689,8 @@ export interface YoutubeShortsTrendingParams {
 export interface YoutubeTagExtractorParams {
   /** YouTube video link. Works with watch, youtu.be, Shorts and embed links, or a bare video ID. */
   url: string;
+  /** related adds the videos YouTube suggests next to this one, as related. */
+  include?: string;
 }
 
 export interface YoutubeTranscriptParams {
@@ -1696,6 +1698,12 @@ export interface YoutubeTranscriptParams {
   url: string;
   /** Caption language code, such as de or pt-BR. /youtube/transcript/languages lists the codes a video has. A language the video does not have is a 404 that names the ones it has. Without this parameter you get the captions with the code en or, when there are none, other captions the video has. */
   language?: string;
+  /** segments (timed lines) or text (the text only). Defaults to segments. */
+  format?: string;
+  /** With format=text: the character to start from, for paging long text. Defaults to 0. */
+  offset?: string;
+  /** With format=text: at most this many characters, 1000 to 1000000. */
+  max_chars?: string;
 }
 
 export interface YoutubeTranscriptLanguagesParams {
@@ -2012,7 +2020,7 @@ export abstract class Methods {
     return this.request<T>("/google/maps", params, options);
   }
 
-  /** Businesses from a Google Maps search with phone, website, rating and opening hours, plus the emails and social profiles found on each business's website. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A website that fails, blocks us or is missing is reported per business in contacts_status. No new website is started after 26 seconds, so with a large num some businesses can come back as skipped. */
+  /** Businesses from a Google Maps search with phone, website, rating and opening hours, plus the emails and social profiles found on each business's website. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A website that fails, blocks us or is missing is reported per business in contacts_status. No new website is started after 26 seconds, so with a large num some businesses can come back as skipped. A website on a social platform is reported as social_only, and one on a booking, form or link service as service_page. No emails are read from either, because they would belong to the platform. redirected_to names the new domain when a website forwards to another one. */
   googleMapsLeads<T = any>(params: GoogleMapsLeadsParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/google/maps/leads", params, options);
   }
@@ -2312,17 +2320,17 @@ export abstract class Methods {
     return this.request<T>("/scholar/papers/search", params, options);
   }
 
-  /** Crawl one website from a start URL, breadth first, and get up to 5 pages with their content, title and description, and optional fields extracted by CSS selectors. Costs 15 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only pages on the start site are followed. A crawl that runs out of time returns the pages fetched so far with a warning. A start page over 2 MB ends the crawl: the answer is a 502 UPSTREAM_ERROR, which is not charged. A later page over that limit is listed with success false and an error, and the crawl is charged as usual. Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch. */
+  /** Crawl one website from a start URL, breadth first, and get up to 5 pages with their content, title and description, and optional fields extracted by CSS selectors. Costs 15 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only pages on the start site are followed. A crawl that runs out of time returns the pages fetched so far with a warning. A start page over 2 MB ends the crawl: the answer is a 502 UPSTREAM_ERROR, which is not charged. A later page over that limit is listed with success false and an error, and the crawl is charged as usual. A link to a PDF, Word (.docx), JSON or other text file returns its text. Other files, such as images, videos and zip files, are refused with a 502 UPSTREAM_ERROR, which is not charged. With a schema, a start link to any file is refused with a 502 UPSTREAM_ERROR, which is not charged. A file found later is listed with its text, or with success false and an error. Links that end in .pdf, .json, .zip or an image or video ending are not followed. Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch. */
   scrapeCrawl<T = any>(params: ScrapeCrawlParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/scrape/crawl", params, options);
   }
 
-  /** Named fields pulled from one web page with CSS selectors you send as a JSON schema, plus the page title and description. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch. A page or file over 2 MB is refused, not cut: the answer is a 502 UPSTREAM_ERROR, which is not charged. Trying again gives the same answer. */
+  /** Named fields pulled from one web page with CSS selectors you send as a JSON schema, plus the page title and description. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch. A page or file over 2 MB is refused, not cut: the answer is a 502 UPSTREAM_ERROR, which is not charged. Trying again gives the same answer. Selectors work only on web pages: a link to any file, also a PDF, is refused with a 502 UPSTREAM_ERROR, which is not charged. */
   scrapeExtract<T = any>(params: ScrapeExtractParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/scrape/extract", params, options);
   }
 
-  /** The content of a public web page as text, markdown or HTML, with its title and description. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch. A page or file over 2 MB is refused, not cut: the answer is a 502 UPSTREAM_ERROR, which is not charged. Trying again gives the same answer. A page that blocks us may be read through a fallback reader. */
+  /** The content of a public web page as text, markdown or HTML, with its title and description. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch. A page or file over 2 MB is refused, not cut: the answer is a 502 UPSTREAM_ERROR, which is not charged. Trying again gives the same answer. A link to a PDF, Word (.docx), JSON or other text file returns its text. Other files, such as images, videos and zip files, are refused with a 502 UPSTREAM_ERROR, which is not charged. A page that blocks us may be read through a fallback reader. */
   scrapeUrl<T = any>(params: ScrapeUrlParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/scrape/url", params, options);
   }
@@ -2472,7 +2480,7 @@ export abstract class Methods {
     return this.request<T>("/tiktok/comments/replies", params, options);
   }
 
-  /** Comments on a TikTok video with text, time, likes, reply count, language and author, up to 50 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or video_id. For a photo post send video_id: its /photo/ link is refused. An unknown video, or one with comments turned off, answers an empty list. Each page is one call, charged separately. */
+  /** Comments on a TikTok video with text, time, likes, reply count, language and author, up to 50 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or video_id. Both work for photo posts too. An unknown video, or one with comments turned off, answers an empty list. Each page is one call, charged separately. */
   tiktokComments<T = any>(params: TiktokCommentsParams = {}, options?: RequestOptions): Promise<T> {
     return this.request<T>("/tiktok/comments", params, options);
   }
@@ -2607,7 +2615,7 @@ export abstract class Methods {
     return this.request<T>("/wayback/captures", params, options);
   }
 
-  /** The Wayback Machine capture of a URL closest to a date, or the latest one, with its archive link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Returns capture details and archive.org links, not the archived pages. */
+  /** The Wayback Machine capture of a URL closest to a date, or the latest one, with its archive link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Returns capture details and archive.org links, not the archived pages. If the archive only has redirects or error pages for an address, the answer can be a 404. */
   waybackSnapshot<T = any>(params: WaybackSnapshotParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/wayback/snapshot", params, options);
   }
@@ -2767,12 +2775,12 @@ export abstract class Methods {
     return this.request<T>("/youtube/shorts/trending", params, options);
   }
 
-  /** See the tags and keywords any YouTube video uses. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Tags are only shown when the creator added them. Many videos have none. Tags are a small signal for YouTube search. Title, description and viewer behavior matter far more. */
+  /** See the tags and keywords any YouTube video uses. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Tags are only shown when the creator added them. Many videos have none. include=related adds up to about 20 videos at the same price: position, id, title, link, channel name, views, age, length and thumbnail. YouTube chooses them for a visitor without an account, and they change over time. If the answer has none, the call fails and is not charged. */
   youtubeTagExtractor<T = any>(params: YoutubeTagExtractorParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/youtube/video", params, options);
   }
 
-  /** Convert any YouTube video to a transcript with timestamps. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when the video has captions, written by the creator or generated by YouTube. Private videos and videos with captions turned off return no transcript. Auto-generated captions can contain mistakes, especially with names and technical terms. language in the answer says which captions you got. A code without a region also finds a regional one: en can give en-GB. A code with a region is exact: pt-BR never gives pt-PT. For Chinese, send the full code, such as zh-CN or zh-TW. The answer and the 404 use YouTube's own codes: he works for Hebrew, but YouTube calls it iw. Captions with exactly the code you send come first, then regional ones. Among those, captions the creator added come before automatic ones (isAutoGenerated), then YouTube's order counts. Captions are not translated: you get the languages the video has. */
+  /** Convert any YouTube video to a transcript with timestamps. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when the video has captions, written by the creator or generated by YouTube. Private videos and videos with captions turned off return no transcript. Auto-generated captions can contain mistakes, especially with names and technical terms. language in the answer says which captions you got. A code without a region also finds a regional one: en can give en-GB. A code with a region is exact: pt-BR never gives pt-PT. For Chinese, send the full code, such as zh-CN or zh-TW. The answer and the 404 use YouTube's own codes: he works for Hebrew, but YouTube calls it iw. Captions with exactly the code you send come first, then regional ones. Among those, captions the creator added come before automatic ones (isAutoGenerated), then YouTube's order counts. Captions are not translated: you get the languages the video has. format=text returns text, its textLength and no timed lines. With max_chars the text comes in pages: send nextOffset from the answer as offset to get the next one. The last page has no nextOffset. Each page is one call. */
   youtubeTranscript<T = any>(params: YoutubeTranscriptParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/youtube/transcript", params, options);
   }
@@ -4180,8 +4188,8 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "googleMapsLeads",
     "path": "/google/maps/leads",
     "summary": "Google Maps Leads API",
-    "description": "Businesses from a Google Maps search with phone, website, rating and opening hours, plus the emails and social profiles found on each business's website. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A website that fails, blocks us or is missing is reported per business in contacts_status. No new website is started after 26 seconds, so with a large num some businesses can come back as skipped.",
-    "credits": 10,
+    "description": "Businesses from a Google Maps search with phone, website, rating and opening hours, plus the emails and social profiles found on each business's website. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A website that fails, blocks us or is missing is reported per business in contacts_status. No new website is started after 26 seconds, so with a large num some businesses can come back as skipped. A website on a social platform is reported as social_only, and one on a booking, form or link service as service_page. No emails are read from either, because they would belong to the platform. redirected_to names the new domain when a website forwards to another one.",
+    "credits": 25,
     "params": [
       {
         "name": "query",
@@ -5620,7 +5628,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "scrapeCrawl",
     "path": "/scrape/crawl",
     "summary": "Website Crawler API",
-    "description": "Crawl one website from a start URL, breadth first, and get up to 5 pages with their content, title and description, and optional fields extracted by CSS selectors. Costs 15 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only pages on the start site are followed. A crawl that runs out of time returns the pages fetched so far with a warning. A start page over 2 MB ends the crawl: the answer is a 502 UPSTREAM_ERROR, which is not charged. A later page over that limit is listed with success false and an error, and the crawl is charged as usual. Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch.",
+    "description": "Crawl one website from a start URL, breadth first, and get up to 5 pages with their content, title and description, and optional fields extracted by CSS selectors. Costs 15 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only pages on the start site are followed. A crawl that runs out of time returns the pages fetched so far with a warning. A start page over 2 MB ends the crawl: the answer is a 502 UPSTREAM_ERROR, which is not charged. A later page over that limit is listed with success false and an error, and the crawl is charged as usual. A link to a PDF, Word (.docx), JSON or other text file returns its text. Other files, such as images, videos and zip files, are refused with a 502 UPSTREAM_ERROR, which is not charged. With a schema, a start link to any file is refused with a 502 UPSTREAM_ERROR, which is not charged. A file found later is listed with its text, or with success false and an error. Links that end in .pdf, .json, .zip or an image or video ending are not followed. Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch.",
     "credits": 15,
     "params": [
       {
@@ -5669,7 +5677,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "scrapeExtract",
     "path": "/scrape/extract",
     "summary": "Web Data Extraction API",
-    "description": "Named fields pulled from one web page with CSS selectors you send as a JSON schema, plus the page title and description. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch. A page or file over 2 MB is refused, not cut: the answer is a 502 UPSTREAM_ERROR, which is not charged. Trying again gives the same answer.",
+    "description": "Named fields pulled from one web page with CSS selectors you send as a JSON schema, plus the page title and description. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch. A page or file over 2 MB is refused, not cut: the answer is a 502 UPSTREAM_ERROR, which is not charged. Trying again gives the same answer. Selectors work only on web pages: a link to any file, also a PDF, is refused with a 502 UPSTREAM_ERROR, which is not charged.",
     "credits": 10,
     "params": [
       {
@@ -5688,7 +5696,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "scrapeUrl",
     "path": "/scrape/url",
     "summary": "Web Scraping API",
-    "description": "The content of a public web page as text, markdown or HTML, with its title and description. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch. A page or file over 2 MB is refused, not cut: the answer is a 502 UPSTREAM_ERROR, which is not charged. Trying again gives the same answer. A page that blocks us may be read through a fallback reader.",
+    "description": "The content of a public web page as text, markdown or HTML, with its title and description. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch. A page or file over 2 MB is refused, not cut: the answer is a 502 UPSTREAM_ERROR, which is not charged. Trying again gives the same answer. A link to a PDF, Word (.docx), JSON or other text file returns its text. Other files, such as images, videos and zip files, are refused with a 502 UPSTREAM_ERROR, which is not charged. A page that blocks us may be read through a fallback reader.",
     "credits": 10,
     "params": [
       {
@@ -6151,7 +6159,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "username",
         "required": true,
-        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link."
+        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. Short links from the app work too."
       },
       {
         "name": "cursor",
@@ -6193,13 +6201,13 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "tiktokComments",
     "path": "/tiktok/comments",
     "summary": "TikTok Comments API",
-    "description": "Comments on a TikTok video with text, time, likes, reply count, language and author, up to 50 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or video_id. For a photo post send video_id: its /photo/ link is refused. An unknown video, or one with comments turned off, answers an empty list. Each page is one call, charged separately.",
+    "description": "Comments on a TikTok video with text, time, likes, reply count, language and author, up to 50 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or video_id. Both work for photo posts too. An unknown video, or one with comments turned off, answers an empty list. Each page is one call, charged separately.",
     "credits": 10,
     "params": [
       {
         "name": "url",
         "required": false,
-        "description": "A TikTok video link (tiktok.com/@user/video/<id>) or a short link (vm.tiktok.com/<code>)."
+        "description": "A link to a TikTok video or photo post (tiktok.com/@user/video/<id>). Short links from the app (vm.tiktok.com/<code>) work too."
       },
       {
         "name": "video_id",
@@ -6228,7 +6236,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "username",
         "required": true,
-        "description": "TikTok username. Type a username with or without the @, or paste a profile link."
+        "description": "TikTok username. Type a username with or without the @, or paste a profile or video link. Short links from the app work too."
       }
     ]
   },
@@ -6256,7 +6264,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "username",
         "required": true,
-        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link."
+        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. Short links from the app work too."
       }
     ]
   },
@@ -6270,7 +6278,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "username",
         "required": true,
-        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link."
+        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. Short links from the app work too."
       },
       {
         "name": "cursor",
@@ -6289,7 +6297,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "username",
         "required": true,
-        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link."
+        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. Short links from the app work too."
       }
     ]
   },
@@ -6303,7 +6311,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "username",
         "required": true,
-        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link."
+        "description": "A TikTok username like khaby.lame (a leading @ is fine), or a tiktok.com/@username link. Short links from the app work too."
       },
       {
         "name": "cursor",
@@ -6322,7 +6330,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "username",
         "required": true,
-        "description": "TikTok username. Type a username with or without the @, or paste a profile link."
+        "description": "TikTok username. Type a username with or without the @, or paste a profile or video link. Short links from the app work too."
       }
     ]
   },
@@ -6364,7 +6372,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "TikTok video link. Paste the full video link. Short vm.tiktok.com links are not supported, open them first and copy the long link."
+        "description": "TikTok video link. Send the link of a video, like https://www.tiktok.com/@username/video/<number>. Short links from the app work too."
       }
     ]
   },
@@ -6378,7 +6386,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "username",
         "required": true,
-        "description": "TikTok username. Type a username with or without the @, or paste a profile link."
+        "description": "TikTok username. Type a username with or without the @, or paste a profile or video link. Short links from the app work too."
       }
     ]
   },
@@ -6716,7 +6724,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "waybackSnapshot",
     "path": "/wayback/snapshot",
     "summary": "Wayback Machine Snapshot API",
-    "description": "The Wayback Machine capture of a URL closest to a date, or the latest one, with its archive link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Returns capture details and archive.org links, not the archived pages.",
+    "description": "The Wayback Machine capture of a URL closest to a date, or the latest one, with its archive link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Returns capture details and archive.org links, not the archived pages. If the archive only has redirects or error pages for an address, the answer can be a 404.",
     "credits": 10,
     "params": [
       {
@@ -7343,13 +7351,18 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "youtubeTagExtractor",
     "path": "/youtube/video",
     "summary": "YouTube Tags API",
-    "description": "See the tags and keywords any YouTube video uses. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Tags are only shown when the creator added them. Many videos have none. Tags are a small signal for YouTube search. Title, description and viewer behavior matter far more.",
+    "description": "See the tags and keywords any YouTube video uses. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Tags are only shown when the creator added them. Many videos have none. include=related adds up to about 20 videos at the same price: position, id, title, link, channel name, views, age, length and thumbnail. YouTube chooses them for a visitor without an account, and they change over time. If the answer has none, the call fails and is not charged.",
     "credits": 10,
     "params": [
       {
         "name": "url",
         "required": true,
         "description": "YouTube video link. Works with watch, youtu.be, Shorts and embed links, or a bare video ID."
+      },
+      {
+        "name": "include",
+        "required": false,
+        "description": "related adds the videos YouTube suggests next to this one, as related."
       }
     ]
   },
@@ -7357,7 +7370,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "youtubeTranscript",
     "path": "/youtube/transcript",
     "summary": "YouTube Transcript API",
-    "description": "Convert any YouTube video to a transcript with timestamps. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when the video has captions, written by the creator or generated by YouTube. Private videos and videos with captions turned off return no transcript. Auto-generated captions can contain mistakes, especially with names and technical terms. language in the answer says which captions you got. A code without a region also finds a regional one: en can give en-GB. A code with a region is exact: pt-BR never gives pt-PT. For Chinese, send the full code, such as zh-CN or zh-TW. The answer and the 404 use YouTube's own codes: he works for Hebrew, but YouTube calls it iw. Captions with exactly the code you send come first, then regional ones. Among those, captions the creator added come before automatic ones (isAutoGenerated), then YouTube's order counts. Captions are not translated: you get the languages the video has.",
+    "description": "Convert any YouTube video to a transcript with timestamps. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when the video has captions, written by the creator or generated by YouTube. Private videos and videos with captions turned off return no transcript. Auto-generated captions can contain mistakes, especially with names and technical terms. language in the answer says which captions you got. A code without a region also finds a regional one: en can give en-GB. A code with a region is exact: pt-BR never gives pt-PT. For Chinese, send the full code, such as zh-CN or zh-TW. The answer and the 404 use YouTube's own codes: he works for Hebrew, but YouTube calls it iw. Captions with exactly the code you send come first, then regional ones. Among those, captions the creator added come before automatic ones (isAutoGenerated), then YouTube's order counts. Captions are not translated: you get the languages the video has. format=text returns text, its textLength and no timed lines. With max_chars the text comes in pages: send nextOffset from the answer as offset to get the next one. The last page has no nextOffset. Each page is one call.",
     "credits": 10,
     "params": [
       {
@@ -7369,6 +7382,21 @@ export const ENDPOINTS: readonly Endpoint[] = [
         "name": "language",
         "required": false,
         "description": "Caption language code, such as de or pt-BR. /youtube/transcript/languages lists the codes a video has. A language the video does not have is a 404 that names the ones it has. Without this parameter you get the captions with the code en or, when there are none, other captions the video has."
+      },
+      {
+        "name": "format",
+        "required": false,
+        "description": "segments (timed lines) or text (the text only). Defaults to segments."
+      },
+      {
+        "name": "offset",
+        "required": false,
+        "description": "With format=text: the character to start from, for paging long text. Defaults to 0."
+      },
+      {
+        "name": "max_chars",
+        "required": false,
+        "description": "With format=text: at most this many characters, 1000 to 1000000."
       }
     ]
   },
