@@ -170,20 +170,37 @@ export interface BaiduSearchParams {
   num?: string;
 }
 
+export interface BilibiliPopularParams {
+  /** Page of the popular list, 1 to 20. Defaults to 1. */
+  page?: string;
+}
+
+export interface BilibiliSearchParams {
+  /** Search words, up to 100 characters. */
+  query: string;
+  /** Results page, 1 to 50. Defaults to 1. */
+  page?: string;
+}
+
+export interface BilibiliVideoParams {
+  /** A BV id like BV17x411w7KC, an av id like av170001, or a bilibili.com/video/ link. */
+  video: string;
+}
+
 export interface BlueskyPostParams {
   /** A Bluesky post link like https://bsky.app/profile/<handle>/post/<id>. */
   url: string;
 }
 
 export interface BlueskyPostsParams {
-  /** A Bluesky handle like bsky.app (a leading @ is fine) or a did:plc identifier. */
+  /** A Bluesky handle like bsky.app (a leading @ is fine), a profile link like https://bsky.app/profile/bsky.app or a did:plc identifier. */
   handle: string;
   /** The cursor from the previous page's response. */
   cursor?: string;
 }
 
 export interface BlueskyProfileParams {
-  /** A Bluesky handle like bsky.app (a leading @ is fine) or a did:plc identifier. */
+  /** A Bluesky handle like bsky.app (a leading @ is fine), a profile link like https://bsky.app/profile/bsky.app or a did:plc identifier. */
   handle: string;
 }
 
@@ -235,6 +252,53 @@ export interface CreatorEmailsParams {
   platform: string;
   /** The creator's handle (a leading @ is fine), or a link to their profile. For YouTube, a channel id, @handle or channel link. */
   handle: string;
+}
+
+export interface DailymotionSearchParams {
+  /** Search words, up to 200 characters. */
+  query: string;
+  /** Most relevant, newest, most viewed or trending first. Defaults to relevance. */
+  sort?: string;
+  /** Results page, 1 to 50. Defaults to 1. */
+  page?: string;
+  /** Videos per page, 1 to 100. Defaults to 20. */
+  limit?: string;
+}
+
+export interface DailymotionUserParams {
+  /** A Dailymotion channel name like france24, or a https://www.dailymotion.com/<name> link. */
+  username: string;
+}
+
+export interface DailymotionVideoParams {
+  /** A video id like xa3xhrg, or a dailymotion.com/video/ or dai.ly link. */
+  id: string;
+}
+
+export interface DeezerAlbumParams {
+  /** An album id like 302127, or a deezer.com/album/<id> link. */
+  id: string;
+}
+
+export interface DeezerArtistParams {
+  /** An artist id like 27, or a deezer.com/artist/<id> link. */
+  id: string;
+}
+
+export interface DeezerSearchParams {
+  /** Search words, up to 200 characters. */
+  query: string;
+  /** What to search: track, artist, album or playlist. Defaults to track. */
+  type?: string;
+  /** Results per call, 1 to 100. Defaults to 25. */
+  limit?: string;
+  /** How many results to skip, 0 to 2,000. Defaults to 0. */
+  index?: string;
+}
+
+export interface DeezerTrackParams {
+  /** A track id like 3135556, or a deezer.com/track/<id> link. */
+  id: string;
 }
 
 export interface DomainAgeCheckerParams {
@@ -327,7 +391,7 @@ export interface FacebookProfileParams {
 }
 
 export interface FacebookTranscriptParams {
-  /** A Facebook video or reel link (facebook.com/reel/<id>, /watch/?v=<id>, /<page>/videos/<id>) or the numeric video id. Share links (fb.watch, /share/) are not supported. */
+  /** A Facebook video or reel link (facebook.com/reel/<id>, /watch/?v=<id>, /<page>/videos/<id>), a link from the Share button (facebook.com/share/r/, /share/v/ or fb.watch) or the numeric video id. */
   url?: string;
   /** Instead of url: the numeric video id. */
   video_id?: string;
@@ -437,9 +501,9 @@ export interface GoogleFlightsParams {
   departure_id: string;
   /** Three-letter airport code to fly to, for example LAX. */
   arrival_id: string;
-  /** Departure date, YYYY-MM-DD, from today to a year ahead. */
+  /** Departure date, YYYY-MM-DD, from today to 330 days ahead. */
   outbound_date: string;
-  /** Return date for a round trip, YYYY-MM-DD, on or after outbound_date. Leave out for one way. */
+  /** Return date for a round trip, YYYY-MM-DD, on or after outbound_date and at most 330 days ahead. Leave out for one way. */
   return_date?: string;
   /** Adults, 1 to 9. Defaults to 1. */
   adults?: string;
@@ -792,7 +856,7 @@ export interface InstagramPostsParams {
 }
 
 export interface InstagramProfileByIdParams {
-  /** A numeric Instagram user id like 13460080 (the id field on other Instagram answers). */
+  /** A numeric Instagram user id like 528817151 (the id field on other Instagram answers). */
   id: string;
 }
 
@@ -810,6 +874,13 @@ export interface InstagramReelsParams {
   /** An Instagram username like natgeo (a leading @ is fine), or an instagram.com profile link. */
   username: string;
   /** The next_cursor from the previous page. */
+  cursor?: string;
+}
+
+export interface InstagramReelsTrendingParams {
+  /** Two-letter code of the country whose feed to read: us, ca, mx, br, ar, cl, co, pe, gb, ie, fr, de, nl, be, lu, ch, at, it, es, pt, se, no, dk, fi, pl, cz, sk, hu, ro, bg, gr, hr, si, rs, ua, lt, lv, ee, tr, il, ae, sa, eg, ma, za, ng, ke, in, pk, bd, lk, jp, kr, tw, hk, sg, my, th, vn, ph, id, au, nz. Defaults to us. */
+  country?: string;
+  /** The next_cursor from the previous page (send the same country with it). */
   cursor?: string;
 }
 
@@ -831,6 +902,32 @@ export interface InvestingEconomicCalendarParams {
   limit?: string;
   /** The next_cursor of the previous page, for the next page. */
   cursor?: string;
+}
+
+export interface KickChannelParams {
+  /** A Kick channel name like xqc, or a kick.com/<name> link. */
+  channel: string;
+}
+
+export interface KickClipParams {
+  /** A Kick clip id like clip_01HENP2EGF195T4FFNH472YEEK, or a kick.com/<channel>/clips/<id> link. */
+  clip: string;
+}
+
+export interface KickClipsParams {
+  /** A Kick channel name like xqc, or a kick.com/<name> link. */
+  channel: string;
+  /** Most viewed or newest first. Defaults to view. */
+  sort?: string;
+  /** Clips from the last day, week, month, or all time. Defaults to all. */
+  time?: string;
+  /** The next_cursor from the previous page with the same sort, sent back unchanged (URL-encode it). */
+  cursor?: string;
+}
+
+export interface KickVideosParams {
+  /** A Kick channel name like xqc, or a kick.com/<name> link. */
+  channel: string;
 }
 
 export interface KleinanzeigenSearchParams {
@@ -982,7 +1079,7 @@ export interface PinterestBoardsParams {
 }
 
 export interface PinterestPinParams {
-  /** A Pinterest pin link like https://www.pinterest.com/pin/<id>/. */
+  /** A Pinterest pin link like https://www.pinterest.com/pin/<id>/, a pin.it link from the app, or the pin's number. */
   url: string;
 }
 
@@ -1014,6 +1111,20 @@ export interface RumbleChannelParams {
   /** A Rumble channel link like https://rumble.com/c/<name> or https://rumble.com/user/<name>. */
   url: string;
   /** Which page of videos, from 1. Defaults to 1. */
+  page?: string;
+}
+
+export interface RumbleCommentsParams {
+  /** A Rumble video link like https://rumble.com/v<id>-<title>.html. */
+  url: string;
+}
+
+export interface RumbleSearchParams {
+  /** Search words, up to 100 characters. */
+  query: string;
+  /** Most relevant, newest or most viewed first. Defaults to relevance. */
+  sort?: string;
+  /** Results page, 1 to 40. Defaults to 1. */
   page?: string;
 }
 
@@ -1087,6 +1198,31 @@ export interface ScrapeUrlParams {
   format?: string;
 }
 
+export interface ShopifyCollectionsParams {
+  /** A Shopify store's domain like allbirds.com (a link to it works too). IP addresses and ports are refused. */
+  store: string;
+  /** Results page, 1 to 20. Defaults to 1. */
+  page?: string;
+}
+
+export interface ShopifyProductParams {
+  /** A Shopify store's domain like allbirds.com (a link to it works too). IP addresses and ports are refused. */
+  store?: string;
+  /** The product handle, the part after /products/ in its link. */
+  handle?: string;
+  /** Instead of store and handle: the product link, https://<store>/products/<handle>. */
+  url?: string;
+}
+
+export interface ShopifyProductsParams {
+  /** A Shopify store's domain like allbirds.com (a link to it works too). IP addresses and ports are refused. */
+  store: string;
+  /** Results page, 1 to 100. Defaults to 1. */
+  page?: string;
+  /** Products per page, 1 to 250. Defaults to 50. */
+  limit?: string;
+}
+
 export interface ShopifyStoreParams {
   /** A Shopify store's domain like allbirds.com (a link to it works too). IP addresses and ports are refused. */
   store: string;
@@ -1149,31 +1285,31 @@ export interface SoundcloudTracksParams {
 }
 
 export interface SpotifyAlbumParams {
-  /** A Spotify album link like https://open.spotify.com/album/<id>. */
+  /** A Spotify album link like https://open.spotify.com/album/<id>. The id alone or spotify:album:<id> works too. */
   url: string;
 }
 
 export interface SpotifyArtistParams {
-  /** A Spotify artist link like https://open.spotify.com/artist/<id>. */
+  /** A Spotify artist link like https://open.spotify.com/artist/<id>. The id alone or spotify:artist:<id> works too. */
   url: string;
 }
 
 export interface SpotifyEpisodesParams {
-  /** A Spotify show link like https://open.spotify.com/show/<id>. */
+  /** A Spotify show link like https://open.spotify.com/show/<id>. The id alone or spotify:show:<id> works too. */
   url: string;
   /** How many items to skip, for the next page. Defaults to 0. */
   offset?: string;
 }
 
 export interface SpotifyPlaylistParams {
-  /** A Spotify playlist link like https://open.spotify.com/playlist/<id>. */
+  /** A Spotify playlist link like https://open.spotify.com/playlist/<id>. The id alone or spotify:playlist:<id> works too. */
   url: string;
   /** How many items to skip, for the next page. Defaults to 0. */
   offset?: string;
 }
 
 export interface SpotifyPodcastParams {
-  /** A Spotify show link like https://open.spotify.com/show/<id>. */
+  /** A Spotify show link like https://open.spotify.com/show/<id>. The id alone or spotify:show:<id> works too. */
   url: string;
 }
 
@@ -1187,7 +1323,7 @@ export interface SpotifySearchParams {
 }
 
 export interface SpotifyTrackParams {
-  /** A Spotify track link like https://open.spotify.com/track/<id>. */
+  /** A Spotify track link like https://open.spotify.com/track/<id>. The id alone or spotify:track:<id> works too. */
   url: string;
 }
 
@@ -1324,6 +1460,17 @@ export interface TiktokSearchUsersParams {
   query: string;
 }
 
+export interface TiktokSearchVideosParams {
+  /** Search words, up to 100 characters. */
+  query: string;
+  /** Two-letter code of the country to search in. Defaults to US. */
+  country?: string;
+  /** Videos per page, 1 to 100. Defaults to 30. */
+  limit?: string;
+  /** The next_cursor from the previous page. */
+  cursor?: string;
+}
+
 export interface TiktokTranscriptParams {
   /** TikTok video link. Send the link of a video, like https://www.tiktok.com/@username/video/<number>. Short links from the app work too. */
   url: string;
@@ -1331,6 +1478,25 @@ export interface TiktokTranscriptParams {
 
 export interface TiktokUsernameCheckerParams {
   /** TikTok username. Type a username with or without the @, or paste a profile or video link. Short links from the app work too. */
+  username: string;
+}
+
+export interface TruthSocialPostParams {
+  /** A Truth Social post link like https://truthsocial.com/@<user>/<id>, or the post id. */
+  url: string;
+}
+
+export interface TruthSocialPostsParams {
+  /** A Truth Social username like realDonaldTrump (a leading @ is fine), or a truthsocial.com profile link. */
+  username: string;
+  /** The next_max_id from the previous page. */
+  max_id?: string;
+  /** true to include the account's replies to others. Defaults to false. */
+  include_replies?: string;
+}
+
+export interface TruthSocialProfileParams {
+  /** A Truth Social username like realDonaldTrump (a leading @ is fine), or a truthsocial.com profile link. */
   username: string;
 }
 
@@ -1721,7 +1887,7 @@ export interface YoutubeVideoSponsorsParams {
   url: string;
 }
 
-/** One method per API endpoint (215). Each returns the answer's `data`. */
+/** One method per API endpoint (239). Each returns the answer's `data`. */
 export abstract class Methods {
   protected abstract request<T>(path: string, query: object, options?: RequestOptions): Promise<T>;
 
@@ -1820,6 +1986,21 @@ export abstract class Methods {
     return this.request<T>("/search/baidu", params, options);
   }
 
+  /** Bilibili's popular list, 20 videos a page, with title, uploader, category, length, publish date, thumbnail, views, likes, coins, favorites, shares, comments, danmaku and why it is popular. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. next_page is null on the last page. */
+  bilibiliPopular<T = any>(params: BilibiliPopularParams = {}, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/bilibili/popular", params, options);
+  }
+
+  /** Bilibili videos for a search, 20 a page, with title, uploader, length, publish date, tags, views, danmaku, favorites and comments, plus the total count. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Titles come back without Bilibili's search highlighting. Bilibili caps the total count at 1,000. */
+  bilibiliSearch<T = any>(params: BilibiliSearchParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/bilibili/search", params, options);
+  }
+
+  /** One Bilibili video: title, description, length, publish date, thumbnail, number of parts, uploader, and views, likes, coins, favorites, shares, comments and danmaku. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown id is a 404, which is not charged. */
+  bilibiliVideo<T = any>(params: BilibiliVideoParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/bilibili/video", params, options);
+  }
+
   /** One Bluesky post with its parent post and the top-level replies. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). */
   blueskyPost<T = any>(params: BlueskyPostParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/bluesky/post", params, options);
@@ -1855,7 +2036,7 @@ export abstract class Methods {
     return this.request<T>("/cosmos/profile", params, options);
   }
 
-  /** Search Cosmos posts by keyword, 40 per page, with owner, caption, source link and author, and images or video. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Posts carry the owner's username and, when Cosmos knows it, the original source link and author. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. */
+  /** Search Cosmos posts by keyword, 40 per page, with owner, caption, source link and author, and images or video. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Cosmos caps the total count at 500: total_capped is then true, and the real number is not known. Posts carry the owner's username and, when Cosmos knows it, the original source link and author. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. */
   cosmosSearch<T = any>(params: CosmosSearchParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/cosmos/search", params, options);
   }
@@ -1873,6 +2054,41 @@ export abstract class Methods {
   /** Public contact emails for a creator, found from a handle: the profile's own text and links, the link-in-bio pages it points to and the homepages of the websites linked there, each email with the place it came from. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The search has a 25 second budget. When it runs out after the profile loaded, you get the emails found so far with a warning and partial: true; a profile that does not load in time is a 502 UPSTREAM_ERROR, which is not charged. An empty emails list is a normal answer (many creators publish none) and is still charged 10 credits. pages_checked counts the link-in-bio pages and websites that were read or no longer exist, pages_failed those that could not be read. When no address was found and none of the creator's websites could be read, the call fails and is not charged. Twitter reads need a scraper account on our side, so the answer can be a 502 UPSTREAM_ERROR when none is available; that answer is never charged. */
   creatorEmails<T = any>(params: CreatorEmailsParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/social-profiles/emails", params, options);
+  }
+
+  /** Dailymotion videos for a search with title, description, channel, views, likes, length, publish date, category, tags, language and thumbnail, plus the total count. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Dailymotion caps the total count at 1,000: total_capped is then true, and the real number is not known. has_more says whether another page exists. Dailymotion serves at most the first 1,000 results (page times limit up to 1,000). */
+  dailymotionSearch<T = any>(params: DailymotionSearchParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/dailymotion/search", params, options);
+  }
+
+  /** A Dailymotion channel: name, description, followers, video count, total views, country, creation date, avatar and its 10 latest videos. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown channel is a 404, which is not charged. */
+  dailymotionUser<T = any>(params: DailymotionUserParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/dailymotion/user", params, options);
+  }
+
+  /** One Dailymotion video: title, description, channel, views, likes, length, publish date, category, tags, language and thumbnail. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown video is a 404, which is not charged. */
+  dailymotionVideo<T = any>(params: DailymotionVideoParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/dailymotion/video", params, options);
+  }
+
+  /** One Deezer album: title, UPC, artist, label, release date, type, genres, length, fans, explicit flag, cover and its tracks. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown album is a 404, which is not charged. preview_url is Deezer's 30-second preview, a signed link that expires after a while. */
+  deezerAlbum<T = any>(params: DeezerAlbumParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/deezer/album", params, options);
+  }
+
+  /** One Deezer artist: name, fans, album count, picture and their 10 top tracks. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown artist is a 404, which is not charged. preview_url is Deezer's 30-second preview, a signed link that expires after a while. */
+  deezerArtist<T = any>(params: DeezerArtistParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/deezer/artist", params, options);
+  }
+
+  /** Deezer tracks, artists, albums or playlists for a search, with the total count. Tracks come with length, rank, explicit flag, preview, artist and album; artists with fans and album count; albums with artist and track count. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). next_index is the index for the next call, null on the last one. Deezer stops counting at about 300. total_capped is true from 250 on, because the real number may be higher. It is false when the answer holds every result Deezer returns for the search, and null when nothing in it tells. A search with no match answers an empty list. preview_url is Deezer's 30-second preview, a signed link that expires after a while. */
+  deezerSearch<T = any>(params: DeezerSearchParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/deezer/search", params, options);
+  }
+
+  /** One Deezer track: title, length, ISRC, BPM, release date, explicit flag, rank, preview, artist, album with cover, and contributors with their roles. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown track is a 404, which is not charged. preview_url is Deezer's 30-second preview, a signed link that expires after a while. */
+  deezerTrack<T = any>(params: DeezerTrackParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/deezer/track", params, options);
   }
 
   /** See when a domain was registered and how old it is. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The date is when the domain was first registered, not when the website launched. If a domain expired and was registered again, the date is the newer one. The registry's record does not show the earlier life of the name. Some registries do not publish creation dates, so a few domains return no result. A subdomain has no registration date of its own, so blog.example.com gives the age of example.com. */
@@ -2155,17 +2371,17 @@ export abstract class Methods {
     return this.request<T>("/instagram/posts", params, options);
   }
 
-  /** A public Instagram account looked up by its numeric user id: username, name, bio and links, profile picture, followers, following, post count, verified and private flags, and highlight count. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The answer matches the Instagram profile endpoint's, so a username can be read from an id. An unknown id is a 404. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged. */
+  /** A public Instagram account looked up by its numeric user id: username, name, bio and links, profile picture, followers, following, post count, verified and private flags, highlight count, and up to 6 newest posts. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The answer matches the Instagram profile endpoint's, so a username can be read from an id. recentPosts is an empty list when the account has no posts, and null when they could not be read or the account is private. An unknown id is a 404. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged. */
   instagramProfileById<T = any>(params: InstagramProfileByIdParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/instagram/profile/id", params, options);
   }
 
-  /** A public account's embed widget data: name, followers, post count, verified flag, story flag and its 6 newest posts with likes, comments and dates. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown or hidden account is a 404. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged. */
+  /** A public account's embed widget data: name, followers, post count, verified flag, story flag and up to 6 newest posts with likes, comments and dates. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). recent_posts is null when Instagram sends no list or the posts belong to a private account. An unknown or hidden account is a 404. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged. */
   instagramProfileEmbed<T = any>(params: InstagramProfileEmbedParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/instagram/profile/embed", params, options);
   }
 
-  /** View the public stats, bio and links of an Instagram profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Private accounts show their public header only. Counts are a snapshot and can differ slightly from the app. */
+  /** See a public Instagram profile and its newest posts without an account. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). recentPosts holds up to 6 of the newest posts, each with type, caption, likes, comments, date (taken_at), link and thumbnail. It is an empty list when the account has no posts, and null when the posts could not be read or the account is private. Picture addresses come from Instagram's own servers and expire after a few days. Save the picture if you need to keep it. Only public information is returned. Private accounts show their public header only. Counts are a snapshot and can differ slightly from the app. */
   instagramProfileViewer<T = any>(params: InstagramProfileViewerParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/instagram/profile", params, options);
   }
@@ -2173,6 +2389,11 @@ export abstract class Methods {
   /** A public account's reels, 12 a page, with plays, likes, comments and pinned flag. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A private account is a 502 UPSTREAM_ERROR and an unknown one a 404; neither is charged. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged. Each page is one call, charged separately. */
   instagramReels<T = any>(params: InstagramReelsParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/instagram/reels", params, options);
+  }
+
+  /** The trending reels Instagram shows logged-out visitors in a country, 12 a page: id, shortcode, link, caption, time, creator, video and thumbnail links, size, likes, comments and audio type. Costs 100 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). About 50 reels in all over 5 pages; next_cursor is null on the last page. The feed has no play counts. Fetched through residential proxies in the chosen country on our side, which is why this costs more than the other Instagram endpoints. Each page is one call, charged separately. */
+  instagramReelsTrending<T = any>(params: InstagramReelsTrendingParams = {}, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/instagram/reels/trending", params, options);
   }
 
   /** See if a visible Instagram account uses a name and who it is. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public Instagram data at the time of the search. taken is true when a visible account was found. If none is visible, available is null, never true. The name may be free, reserved, deactivated, or used by an account that Instagram hides from logged-out visitors, such as an age-restricted one. */
@@ -2183,6 +2404,26 @@ export abstract class Methods {
   /** Economic events from Investing.com's calendar: time, country and currency, event and category, importance, reference period, actual, forecast and previous values (with revisions), how the actual compared with the forecast, source and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). from and to are days, both included; the default is today and the next 6 days, and a range can span at most 31 days. Events come in time order; next_cursor is null on the last page. Each page is one call, charged separately. A range with no matching events answers an empty list. */
   investingEconomicCalendar<T = any>(params: InvestingEconomicCalendarParams = {}, options?: RequestOptions): Promise<T> {
     return this.request<T>("/investing/economic-calendar", params, options);
+  }
+
+  /** A Kick channel: name, bio, followers, verified and banned flags, avatar, social links, whether it is live (with title, viewers, start time, language and categories) and recent categories. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown channel is a 404, which is not charged. */
+  kickChannel<T = any>(params: KickChannelParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/kick/channel", params, options);
+  }
+
+  /** One Kick clip: title, channel, creator, category, views, length, date, mature flag, thumbnail and video link (HLS). Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown clip is a 404, which is not charged. */
+  kickClip<T = any>(params: KickClipParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/kick/clip", params, options);
+  }
+
+  /** A Kick channel's clips, 20 a page, by views or date over a day, week, month or all time, with title, creator, category, views, length, date, thumbnail and video link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. next_cursor is null on the last page. An unknown channel is a 404, which is not charged. */
+  kickClips<T = any>(params: KickClipsParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/kick/clips", params, options);
+  }
+
+  /** A Kick channel's past broadcasts with title, start time, length, views, peak viewers, language and categories. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Kick returns every saved broadcast in one answer; there is no paging. An unknown channel is a 404, which is not charged. */
+  kickVideos<T = any>(params: KickVideosParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/kick/videos", params, options);
   }
 
   /** Classified ads on Kleinanzeigen (Germany, formerly eBay Kleinanzeigen) by keywords: title, price, location, date, description snippet, photo and link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. */
@@ -2295,6 +2536,16 @@ export abstract class Methods {
     return this.request<T>("/rumble/channel", params, options);
   }
 
+  /** The comments and replies Rumble shows on a video, with author, time, text, likes, reply count and the comment each reply answers. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One call returns every comment Rumble sends for the video (not always all of them); there is no paging. Some channels show comments only to signed-in visitors, so their videos cannot be read: the call fails with a 502 UPSTREAM_ERROR and is not charged. An unknown video is a 404, which is not charged. */
+  rumbleComments<T = any>(params: RumbleCommentsParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/rumble/comments", params, options);
+  }
+
+  /** Rumble videos for a search, 50 a page, with title, channel, followers, length, views, likes, dislikes, comments, upload date, thumbnail and short and live flags. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. next_page is null on the last page. */
+  rumbleSearch<T = any>(params: RumbleSearchParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/rumble/search", params, options);
+  }
+
   /** One Rumble video: title, channel, length, resolution, thumbnail and embed link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). */
   rumbleVideo<T = any>(params: RumbleVideoParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/rumble/video", params, options);
@@ -2333,6 +2584,21 @@ export abstract class Methods {
   /** The content of a public web page as text, markdown or HTML, with its title and description. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public http and https addresses are fetched: private and internal addresses are refused. You are responsible for the sites you fetch. A page or file over 2 MB is refused, not cut: the answer is a 502 UPSTREAM_ERROR, which is not charged. Trying again gives the same answer. A link to a PDF, Word (.docx), JSON or other text file returns its text. Other files, such as images, videos and zip files, are refused with a 502 UPSTREAM_ERROR, which is not charged. A page that blocks us may be read through a fallback reader. */
   scrapeUrl<T = any>(params: ScrapeUrlParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/scrape/url", params, options);
+  }
+
+  /** The collections of a Shopify store: title, handle, product count, last update and link, up to 250 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A site without a public product feed (not a Shopify store, or a store that switched the feed off) is a 404 or a 502 UPSTREAM_ERROR, depending on what the site answers; a store that blocks us is a 502. None of them is charged. Fetched through US residential exits on our side; the store's own domain is the only site read. */
+  shopifyCollections<T = any>(params: ShopifyCollectionsParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/shopify/collections", params, options);
+  }
+
+  /** One product of a Shopify store by its handle or link: price range, availability, images, options, variants and the description HTML. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send store and handle, or url. An unknown handle is a 404, which is not charged. A price is null when the store sends none. A site without a public product feed (not a Shopify store, or a store that switched the feed off) is a 404 or a 502 UPSTREAM_ERROR, depending on what the site answers; a store that blocks us is a 502. None of them is charged. Fetched through US residential exits on our side; the store's own domain is the only site read. */
+  shopifyProduct<T = any>(params: ShopifyProductParams = {}, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/shopify/product", params, options);
+  }
+
+  /** Products of a Shopify store from its public product feed: title, vendor, type, tags, price range, availability, dates, images, options and variants with SKU, price and compare-at price. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A price is null when the store sends none. A site without a public product feed (not a Shopify store, or a store that switched the feed off) is a 404 or a 502 UPSTREAM_ERROR, depending on what the site answers; a store that blocks us is a 502. None of them is charged. Fetched through US residential exits on our side; the store's own domain is the only site read. */
+  shopifyProducts<T = any>(params: ShopifyProductsParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/shopify/products", params, options);
   }
 
   /** A Shopify store's details: name, description, domains, shop id, location, currency, product and collection counts, countries it ships to, theme, detected apps, logo and contact details (emails, phones, address, social profiles). Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Parts the store would not give us this time are named in unavailable instead of failing the call. A site that is not a Shopify store is a 404, and a store that blocks us is a 502; neither is charged. */
@@ -2435,7 +2701,7 @@ export abstract class Methods {
     return this.request<T>("/telegram/post", params, options);
   }
 
-  /** A public channel's newest posts, 20 per page, with text, date, views, media and link preview. Views are the rounded figure Telegram shows (like "2.49M"), and views_text holds that text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. */
+  /** A public channel's newest posts, 20 per page, with text, date, views, media and link preview. Views are the rounded figure Telegram shows (like "2.49M"), and views_text holds that text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A video has a thumbnail; its url is null when Telegram shows no file for it. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits. */
   telegramPosts<T = any>(params: TelegramPostsParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/telegram/posts", params, options);
   }
@@ -2530,6 +2796,11 @@ export abstract class Methods {
     return this.request<T>("/tiktok/search/users", params, options);
   }
 
+  /** TikTok videos for a keyword, as TikTok's discover page shows them: id, link, description, time, hashtags, ad and AI-generated flags, views, likes, comments, shares and saves, author with followers, cover, length and music. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each keyword has about 80 to 90 videos in all; next_cursor is null on the last page. Only keywords with a TikTok discover page have videos. For a query without one, the closest of TikTok's search suggestions is used and named in matched_keyword; when none matches, videos is empty. Each page is one call, charged separately. */
+  tiktokSearchVideos<T = any>(params: TiktokSearchVideosParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/tiktok/search/videos", params, options);
+  }
+
   /** Get the spoken words of any TikTok video as text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when TikTok has captions for the video. Videos with no speech or no captions return nothing. Auto-generated captions can contain mistakes. Photo posts and private videos have no transcript. */
   tiktokTranscript<T = any>(params: TiktokTranscriptParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/tiktok/transcript", params, options);
@@ -2538,6 +2809,21 @@ export abstract class Methods {
   /** See if a visible TikTok account uses a name and who it is. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results come from public TikTok data at the time of the search. taken is true when a visible account was found. If none is visible, available is null, never true. The name may be free, reserved, banned, or used by an account that TikTok does not show to logged-out visitors. When TikTok shows no account and does not say why, the answer is a 404 with the code UPSTREAM_NOT_FOUND, not charged. It does not mean that the name is free. */
   tiktokUsernameChecker<T = any>(params: TiktokUsernameCheckerParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/tiktok/username/check", params, options);
+  }
+
+  /** One Truth Social post: text, time, author, replies, reposts, likes, media, link card and the post it reposts or quotes. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A deleted or unknown post is a 404, which is not charged. Fetched through US residential exits on our side. When Truth Social blocks every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged. */
+  truthSocialPost<T = any>(params: TruthSocialPostParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/truthsocial/post", params, options);
+  }
+
+  /** A Truth Social account's posts, 20 a page, newest first, with text, time, replies, reposts, likes, media, link card, and the post it reposts or quotes, plus the profile. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A repost's text starts with RT; the original post is under reblog_of or quote_of. An unknown account is a 404, which is not charged. Fetched through US residential exits on our side. When Truth Social blocks every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged. */
+  truthSocialPosts<T = any>(params: TruthSocialPostsParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/truthsocial/posts", params, options);
+  }
+
+  /** A public Truth Social profile: name, bio, website, avatar, header, verified flag, followers, following, post count, join date and last post date. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown account is a 404, which is not charged. Fetched through US residential exits on our side. When Truth Social blocks every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged. */
+  truthSocialProfile<T = any>(params: TruthSocialProfileParams, options?: RequestOptions): Promise<T> {
+    return this.request<T>("/truthsocial/profile", params, options);
   }
 
   /** A Twitch channel: name, bio, avatar, banner, followers, partner and affiliate status, social links and, when live, the stream title, game and viewers. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). socials can be null: Twitch's integrity check fails from a datacenter IP, and the rest of the profile still comes back. */
@@ -2560,7 +2846,7 @@ export abstract class Methods {
     return this.request<T>("/twitch/videos", params, options);
   }
 
-  /** A public X account: name, bio, location, website, avatar, banner, follower, following, post, like and media counts, verified and private flags, join date and pinned post ids. No X account needed. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. An unknown or suspended account is a 404. */
+  /** A public X account: name, bio, location, website, avatar, banner, follower, following, post, like and media counts, verified and private flags, join date and pinned post ids. No X account needed. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. An unknown, suspended or age-restricted account is a 404. */
   twitterProfile<T = any>(params: TwitterProfileParams = {}, options?: RequestOptions): Promise<T> {
     return this.request<T>("/twitter/profile", params, options);
   }
@@ -2802,7 +3088,7 @@ export abstract class Methods {
 }
 
 /** Every endpoint's method name, for tests and tooling. */
-export const METHOD_NAMES = ["accountCredits","airbnbListing","airbnbReviews","airbnbSearch","amazonBestSellersViewer","amazonKeywordTool","amazonOffers","amazonProduct","amazonProductSearch","appleMusicAlbum","appleMusicArtist","appleMusicSearch","appleMusicTrack","appleProduct","appStoreReviewsViewer","appStoreSearch","autoscout24Listing","autoscout24Search","baiduSearch","blueskyPost","blueskyPosts","blueskyProfile","cosmosCollection","cosmosCollectionPosts","cosmosPost","cosmosProfile","cosmosSearch","cosmosUserCollections","cosmosUserPosts","creatorEmails","domainAgeChecker","domainAuthorityChecker","duckduckgoNews","duckduckgoVideos","emailVerifier","facebookAdLibraryAd","facebookAdLibraryCompanies","facebookAdLibrarySearch","facebookMarketplaceItem","facebookMarketplaceSearch","facebookProfile","facebookTranscript","forexfactoryCalendar","githubContributions","githubTrending","githubTrendingDevelopers","googleAdsAd","googleAdsAds","googleAdsAdvertisers","googleAiOverview","googleAutocomplete","googleBooks","googleFinance","googleFlights","googleGemini","googleGoto","googleHotels","googleImages","googleMapsBusinessSearch","googleMapsLeads","googleMapsPhotos","googleMapsPlace","googleMapsReviews","googleNewsSearch","googlePatentDetails","googlePatents","googlePlayApp","googlePlayCharts","googlePlayReviews","googlePlaySearch","googleScholarAuthor","googleSearch","googleSearchLight","googleShorts","googleTrendsAutocomplete","googleTrendsExplorer","homeDepotProduct","homeDepotSearch","idealistaSearch","instagramComments","instagramEngagement","instagramExplore","instagramHashtag","instagramHighlightViewer","instagramLocation","instagramPosts","instagramProfileById","instagramProfileEmbed","instagramProfileViewer","instagramReels","instagramUsernameChecker","investingEconomicCalendar","kleinanzeigenSearch","kwaiPost","kwaiPosts","kwaiProfile","linkedinAdLibrarySearch","linkedinCompany","linkedinJobs","linkedinProfile","linkedinSearchPosts","linkedinUrl","linkInBioPage","naverSearch","olxOffer","olxSearch","pinterestBoard","pinterestBoards","pinterestPin","pinterestProfile","pinterestSearch","pinterestTopic","pinterestUserPins","rumbleChannel","rumbleVideo","scholarPapersAuthor","scholarPapersAuthorSearch","scholarPapersPaper","scholarPapersSearch","scrapeCrawl","scrapeExtract","scrapeUrl","shopifyStore","shopifyStoreReport","similarwebSimilarSites","similarwebWebsite","snapchatProfileViewer","snapchatSpotlight","snapchatSpotlightComments","socialProfilesAgeGender","soundcloudArtist","soundcloudTrack","soundcloudTracks","spotifyAlbum","spotifyArtist","spotifyEpisodes","spotifyPlaylist","spotifyPodcast","spotifySearch","spotifyTrack","telegramChannel","telegramPost","telegramPosts","threadsPost","threadsPosts","threadsProfile","threadsSearch","tiktokAdsAdvertisers","tiktokAdsSearch","tiktokCollections","tiktokCommentReplies","tiktokComments","tiktokEngagementRateCalculator","tiktokHashtag","tiktokLive","tiktokPlaylists","tiktokProfileRegion","tiktokProfileVideos","tiktokProfileViewer","tiktokSearchSuggestions","tiktokSearchUsers","tiktokTranscript","tiktokUsernameChecker","twitchChannel","twitchClip","twitchSchedule","twitchVideos","twitterProfile","twitterTweet","twitterTweets","vintedSearch","vintedSeller","vintedSellerItems","walmartKeywordTool","walmartProduct","walmartProductSearch","walmartReviews","waybackCaptures","waybackSnapshot","websiteTrafficChecker","weiboComments","weiboPost","weiboProfile","weiboTrending","wikipediaArticle","wikipediaSearch","xVideoTranscript","yahooFinanceChart","yahooFinanceQuote","yahooFinanceSearch","yahooSearch","yelpBusiness","yelpReviews","yelpSearch","youtubeBannerDownloader","youtubeChannelIdFinder","youtubeChannelPlaylists","youtubeChannelPosts","youtubeChannelSearch","youtubeChannelVideos","youtubeChannelViewer","youtubeCommentExtractor","youtubeCommentReplies","youtubeFrames","youtubeHashtag","youtubePlaylist","youtubePost","youtubeSearch","youtubeSearchSuggestions","youtubeShortsTrending","youtubeTagExtractor","youtubeTranscript","youtubeTranscriptLanguages","youtubeVideoDislikes","youtubeVideoSponsors"] as const;
+export const METHOD_NAMES = ["accountCredits","airbnbListing","airbnbReviews","airbnbSearch","amazonBestSellersViewer","amazonKeywordTool","amazonOffers","amazonProduct","amazonProductSearch","appleMusicAlbum","appleMusicArtist","appleMusicSearch","appleMusicTrack","appleProduct","appStoreReviewsViewer","appStoreSearch","autoscout24Listing","autoscout24Search","baiduSearch","bilibiliPopular","bilibiliSearch","bilibiliVideo","blueskyPost","blueskyPosts","blueskyProfile","cosmosCollection","cosmosCollectionPosts","cosmosPost","cosmosProfile","cosmosSearch","cosmosUserCollections","cosmosUserPosts","creatorEmails","dailymotionSearch","dailymotionUser","dailymotionVideo","deezerAlbum","deezerArtist","deezerSearch","deezerTrack","domainAgeChecker","domainAuthorityChecker","duckduckgoNews","duckduckgoVideos","emailVerifier","facebookAdLibraryAd","facebookAdLibraryCompanies","facebookAdLibrarySearch","facebookMarketplaceItem","facebookMarketplaceSearch","facebookProfile","facebookTranscript","forexfactoryCalendar","githubContributions","githubTrending","githubTrendingDevelopers","googleAdsAd","googleAdsAds","googleAdsAdvertisers","googleAiOverview","googleAutocomplete","googleBooks","googleFinance","googleFlights","googleGemini","googleGoto","googleHotels","googleImages","googleMapsBusinessSearch","googleMapsLeads","googleMapsPhotos","googleMapsPlace","googleMapsReviews","googleNewsSearch","googlePatentDetails","googlePatents","googlePlayApp","googlePlayCharts","googlePlayReviews","googlePlaySearch","googleScholarAuthor","googleSearch","googleSearchLight","googleShorts","googleTrendsAutocomplete","googleTrendsExplorer","homeDepotProduct","homeDepotSearch","idealistaSearch","instagramComments","instagramEngagement","instagramExplore","instagramHashtag","instagramHighlightViewer","instagramLocation","instagramPosts","instagramProfileById","instagramProfileEmbed","instagramProfileViewer","instagramReels","instagramReelsTrending","instagramUsernameChecker","investingEconomicCalendar","kickChannel","kickClip","kickClips","kickVideos","kleinanzeigenSearch","kwaiPost","kwaiPosts","kwaiProfile","linkedinAdLibrarySearch","linkedinCompany","linkedinJobs","linkedinProfile","linkedinSearchPosts","linkedinUrl","linkInBioPage","naverSearch","olxOffer","olxSearch","pinterestBoard","pinterestBoards","pinterestPin","pinterestProfile","pinterestSearch","pinterestTopic","pinterestUserPins","rumbleChannel","rumbleComments","rumbleSearch","rumbleVideo","scholarPapersAuthor","scholarPapersAuthorSearch","scholarPapersPaper","scholarPapersSearch","scrapeCrawl","scrapeExtract","scrapeUrl","shopifyCollections","shopifyProduct","shopifyProducts","shopifyStore","shopifyStoreReport","similarwebSimilarSites","similarwebWebsite","snapchatProfileViewer","snapchatSpotlight","snapchatSpotlightComments","socialProfilesAgeGender","soundcloudArtist","soundcloudTrack","soundcloudTracks","spotifyAlbum","spotifyArtist","spotifyEpisodes","spotifyPlaylist","spotifyPodcast","spotifySearch","spotifyTrack","telegramChannel","telegramPost","telegramPosts","threadsPost","threadsPosts","threadsProfile","threadsSearch","tiktokAdsAdvertisers","tiktokAdsSearch","tiktokCollections","tiktokCommentReplies","tiktokComments","tiktokEngagementRateCalculator","tiktokHashtag","tiktokLive","tiktokPlaylists","tiktokProfileRegion","tiktokProfileVideos","tiktokProfileViewer","tiktokSearchSuggestions","tiktokSearchUsers","tiktokSearchVideos","tiktokTranscript","tiktokUsernameChecker","truthSocialPost","truthSocialPosts","truthSocialProfile","twitchChannel","twitchClip","twitchSchedule","twitchVideos","twitterProfile","twitterTweet","twitterTweets","vintedSearch","vintedSeller","vintedSellerItems","walmartKeywordTool","walmartProduct","walmartProductSearch","walmartReviews","waybackCaptures","waybackSnapshot","websiteTrafficChecker","weiboComments","weiboPost","weiboProfile","weiboTrending","wikipediaArticle","wikipediaSearch","xVideoTranscript","yahooFinanceChart","yahooFinanceQuote","yahooFinanceSearch","yahooSearch","yelpBusiness","yelpReviews","yelpSearch","youtubeBannerDownloader","youtubeChannelIdFinder","youtubeChannelPlaylists","youtubeChannelPosts","youtubeChannelSearch","youtubeChannelVideos","youtubeChannelViewer","youtubeCommentExtractor","youtubeCommentReplies","youtubeFrames","youtubeHashtag","youtubePlaylist","youtubePost","youtubeSearch","youtubeSearchSuggestions","youtubeShortsTrending","youtubeTagExtractor","youtubeTranscript","youtubeTranscriptLanguages","youtubeVideoDislikes","youtubeVideoSponsors"] as const;
 
 export interface EndpointParam {
   name: string;
@@ -3265,6 +3551,53 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ]
   },
   {
+    "name": "bilibiliPopular",
+    "path": "/bilibili/popular",
+    "summary": "Bilibili Popular Videos API",
+    "description": "Bilibili's popular list, 20 videos a page, with title, uploader, category, length, publish date, thumbnail, views, likes, coins, favorites, shares, comments, danmaku and why it is popular. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. next_page is null on the last page.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "page",
+        "required": false,
+        "description": "Page of the popular list, 1 to 20. Defaults to 1."
+      }
+    ]
+  },
+  {
+    "name": "bilibiliSearch",
+    "path": "/bilibili/search",
+    "summary": "Bilibili Video Search API",
+    "description": "Bilibili videos for a search, 20 a page, with title, uploader, length, publish date, tags, views, danmaku, favorites and comments, plus the total count. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Titles come back without Bilibili's search highlighting. Bilibili caps the total count at 1,000.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 100 characters."
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 50. Defaults to 1."
+      }
+    ]
+  },
+  {
+    "name": "bilibiliVideo",
+    "path": "/bilibili/video",
+    "summary": "Bilibili Video API",
+    "description": "One Bilibili video: title, description, length, publish date, thumbnail, number of parts, uploader, and views, likes, coins, favorites, shares, comments and danmaku. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown id is a 404, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "video",
+        "required": true,
+        "description": "A BV id like BV17x411w7KC, an av id like av170001, or a bilibili.com/video/ link."
+      }
+    ]
+  },
+  {
     "name": "blueskyPost",
     "path": "/bluesky/post",
     "summary": "Bluesky Post API",
@@ -3288,7 +3621,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "handle",
         "required": true,
-        "description": "A Bluesky handle like bsky.app (a leading @ is fine) or a did:plc identifier."
+        "description": "A Bluesky handle like bsky.app (a leading @ is fine), a profile link like https://bsky.app/profile/bsky.app or a did:plc identifier."
       },
       {
         "name": "cursor",
@@ -3307,7 +3640,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "handle",
         "required": true,
-        "description": "A Bluesky handle like bsky.app (a leading @ is fine) or a did:plc identifier."
+        "description": "A Bluesky handle like bsky.app (a leading @ is fine), a profile link like https://bsky.app/profile/bsky.app or a did:plc identifier."
       }
     ]
   },
@@ -3376,7 +3709,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "cosmosSearch",
     "path": "/cosmos/search",
     "summary": "Cosmos Search API",
-    "description": "Search Cosmos posts by keyword, 40 per page, with owner, caption, source link and author, and images or video. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Posts carry the owner's username and, when Cosmos knows it, the original source link and author. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
+    "description": "Search Cosmos posts by keyword, 40 per page, with owner, caption, source link and author, and images or video. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Cosmos caps the total count at 500: total_capped is then true, and the real number is not known. Posts carry the owner's username and, when Cosmos knows it, the original source link and author. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
     "credits": 10,
     "params": [
       {
@@ -3445,6 +3778,134 @@ export const ENDPOINTS: readonly Endpoint[] = [
         "name": "handle",
         "required": true,
         "description": "The creator's handle (a leading @ is fine), or a link to their profile. For YouTube, a channel id, @handle or channel link."
+      }
+    ]
+  },
+  {
+    "name": "dailymotionSearch",
+    "path": "/dailymotion/search",
+    "summary": "Dailymotion Video Search API",
+    "description": "Dailymotion videos for a search with title, description, channel, views, likes, length, publish date, category, tags, language and thumbnail, plus the total count. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. Dailymotion caps the total count at 1,000: total_capped is then true, and the real number is not known. has_more says whether another page exists. Dailymotion serves at most the first 1,000 results (page times limit up to 1,000).",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters."
+      },
+      {
+        "name": "sort",
+        "required": false,
+        "description": "Most relevant, newest, most viewed or trending first. Defaults to relevance."
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 50. Defaults to 1."
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "description": "Videos per page, 1 to 100. Defaults to 20."
+      }
+    ]
+  },
+  {
+    "name": "dailymotionUser",
+    "path": "/dailymotion/user",
+    "summary": "Dailymotion Channel API",
+    "description": "A Dailymotion channel: name, description, followers, video count, total views, country, creation date, avatar and its 10 latest videos. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown channel is a 404, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "A Dailymotion channel name like france24, or a https://www.dailymotion.com/<name> link."
+      }
+    ]
+  },
+  {
+    "name": "dailymotionVideo",
+    "path": "/dailymotion/video",
+    "summary": "Dailymotion Video API",
+    "description": "One Dailymotion video: title, description, channel, views, likes, length, publish date, category, tags, language and thumbnail. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown video is a 404, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "id",
+        "required": true,
+        "description": "A video id like xa3xhrg, or a dailymotion.com/video/ or dai.ly link."
+      }
+    ]
+  },
+  {
+    "name": "deezerAlbum",
+    "path": "/deezer/album",
+    "summary": "Deezer Album API",
+    "description": "One Deezer album: title, UPC, artist, label, release date, type, genres, length, fans, explicit flag, cover and its tracks. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown album is a 404, which is not charged. preview_url is Deezer's 30-second preview, a signed link that expires after a while.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "id",
+        "required": true,
+        "description": "An album id like 302127, or a deezer.com/album/<id> link."
+      }
+    ]
+  },
+  {
+    "name": "deezerArtist",
+    "path": "/deezer/artist",
+    "summary": "Deezer Artist API",
+    "description": "One Deezer artist: name, fans, album count, picture and their 10 top tracks. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown artist is a 404, which is not charged. preview_url is Deezer's 30-second preview, a signed link that expires after a while.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "id",
+        "required": true,
+        "description": "An artist id like 27, or a deezer.com/artist/<id> link."
+      }
+    ]
+  },
+  {
+    "name": "deezerSearch",
+    "path": "/deezer/search",
+    "summary": "Deezer Search API",
+    "description": "Deezer tracks, artists, albums or playlists for a search, with the total count. Tracks come with length, rank, explicit flag, preview, artist and album; artists with fans and album count; albums with artist and track count. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). next_index is the index for the next call, null on the last one. Deezer stops counting at about 300. total_capped is true from 250 on, because the real number may be higher. It is false when the answer holds every result Deezer returns for the search, and null when nothing in it tells. A search with no match answers an empty list. preview_url is Deezer's 30-second preview, a signed link that expires after a while.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 200 characters."
+      },
+      {
+        "name": "type",
+        "required": false,
+        "description": "What to search: track, artist, album or playlist. Defaults to track."
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "description": "Results per call, 1 to 100. Defaults to 25."
+      },
+      {
+        "name": "index",
+        "required": false,
+        "description": "How many results to skip, 0 to 2,000. Defaults to 0."
+      }
+    ]
+  },
+  {
+    "name": "deezerTrack",
+    "path": "/deezer/track",
+    "summary": "Deezer Track API",
+    "description": "One Deezer track: title, length, ISRC, BPM, release date, explicit flag, rank, preview, artist, album with cover, and contributors with their roles. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown track is a 404, which is not charged. preview_url is Deezer's 30-second preview, a signed link that expires after a while.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "id",
+        "required": true,
+        "description": "A track id like 3135556, or a deezer.com/track/<id> link."
       }
     ]
   },
@@ -3697,7 +4158,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": false,
-        "description": "A Facebook video or reel link (facebook.com/reel/<id>, /watch/?v=<id>, /<page>/videos/<id>) or the numeric video id. Share links (fb.watch, /share/) are not supported."
+        "description": "A Facebook video or reel link (facebook.com/reel/<id>, /watch/?v=<id>, /<page>/videos/<id>), a link from the Share button (facebook.com/share/r/, /share/v/ or fb.watch) or the numeric video id."
       },
       {
         "name": "video_id",
@@ -3990,12 +4451,12 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "outbound_date",
         "required": true,
-        "description": "Departure date, YYYY-MM-DD, from today to a year ahead."
+        "description": "Departure date, YYYY-MM-DD, from today to 330 days ahead."
       },
       {
         "name": "return_date",
         "required": false,
-        "description": "Return date for a round trip, YYYY-MM-DD, on or after outbound_date. Leave out for one way."
+        "description": "Return date for a round trip, YYYY-MM-DD, on or after outbound_date and at most 330 days ahead. Leave out for one way."
       },
       {
         "name": "adults",
@@ -4921,13 +5382,13 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "instagramProfileById",
     "path": "/instagram/profile/id",
     "summary": "Instagram Profile by ID API",
-    "description": "A public Instagram account looked up by its numeric user id: username, name, bio and links, profile picture, followers, following, post count, verified and private flags, and highlight count. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The answer matches the Instagram profile endpoint's, so a username can be read from an id. An unknown id is a 404. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+    "description": "A public Instagram account looked up by its numeric user id: username, name, bio and links, profile picture, followers, following, post count, verified and private flags, highlight count, and up to 6 newest posts. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The answer matches the Instagram profile endpoint's, so a username can be read from an id. recentPosts is an empty list when the account has no posts, and null when they could not be read or the account is private. An unknown id is a 404. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.",
     "credits": 10,
     "params": [
       {
         "name": "id",
         "required": true,
-        "description": "A numeric Instagram user id like 13460080 (the id field on other Instagram answers)."
+        "description": "A numeric Instagram user id like 528817151 (the id field on other Instagram answers)."
       }
     ]
   },
@@ -4935,7 +5396,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "instagramProfileEmbed",
     "path": "/instagram/profile/embed",
     "summary": "Instagram Profile Embed API",
-    "description": "A public account's embed widget data: name, followers, post count, verified flag, story flag and its 6 newest posts with likes, comments and dates. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown or hidden account is a 404. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+    "description": "A public account's embed widget data: name, followers, post count, verified flag, story flag and up to 6 newest posts with likes, comments and dates. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). recent_posts is null when Instagram sends no list or the posts belong to a private account. An unknown or hidden account is a 404. When Instagram rate-limits every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.",
     "credits": 10,
     "params": [
       {
@@ -4949,7 +5410,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "instagramProfileViewer",
     "path": "/instagram/profile",
     "summary": "Instagram Profile API",
-    "description": "View the public stats, bio and links of an Instagram profile. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Private accounts show their public header only. Counts are a snapshot and can differ slightly from the app.",
+    "description": "See a public Instagram profile and its newest posts without an account. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). recentPosts holds up to 6 of the newest posts, each with type, caption, likes, comments, date (taken_at), link and thumbnail. It is an empty list when the account has no posts, and null when the posts could not be read or the account is private. Picture addresses come from Instagram's own servers and expire after a few days. Save the picture if you need to keep it. Only public information is returned. Private accounts show their public header only. Counts are a snapshot and can differ slightly from the app.",
     "credits": 10,
     "params": [
       {
@@ -4975,6 +5436,25 @@ export const ENDPOINTS: readonly Endpoint[] = [
         "name": "cursor",
         "required": false,
         "description": "The next_cursor from the previous page."
+      }
+    ]
+  },
+  {
+    "name": "instagramReelsTrending",
+    "path": "/instagram/reels/trending",
+    "summary": "Instagram Trending Reels API",
+    "description": "The trending reels Instagram shows logged-out visitors in a country, 12 a page: id, shortcode, link, caption, time, creator, video and thumbnail links, size, likes, comments and audio type. Costs 100 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). About 50 reels in all over 5 pages; next_cursor is null on the last page. The feed has no play counts. Fetched through residential proxies in the chosen country on our side, which is why this costs more than the other Instagram endpoints. Each page is one call, charged separately.",
+    "credits": 100,
+    "params": [
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter code of the country whose feed to read: us, ca, mx, br, ar, cl, co, pe, gb, ie, fr, de, nl, be, lu, ch, at, it, es, pt, se, no, dk, fi, pl, cz, sk, hu, ro, bg, gr, hr, si, rs, ua, lt, lv, ee, tr, il, ae, sa, eg, ma, za, ng, ke, in, pk, bd, lk, jp, kr, tw, hk, sg, my, th, vn, ph, id, au, nz. Defaults to us."
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The next_cursor from the previous page (send the same country with it)."
       }
     ]
   },
@@ -5028,6 +5508,77 @@ export const ENDPOINTS: readonly Endpoint[] = [
         "name": "cursor",
         "required": false,
         "description": "The next_cursor of the previous page, for the next page."
+      }
+    ]
+  },
+  {
+    "name": "kickChannel",
+    "path": "/kick/channel",
+    "summary": "Kick Channel API",
+    "description": "A Kick channel: name, bio, followers, verified and banned flags, avatar, social links, whether it is live (with title, viewers, start time, language and categories) and recent categories. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown channel is a 404, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "channel",
+        "required": true,
+        "description": "A Kick channel name like xqc, or a kick.com/<name> link."
+      }
+    ]
+  },
+  {
+    "name": "kickClip",
+    "path": "/kick/clip",
+    "summary": "Kick Clip API",
+    "description": "One Kick clip: title, channel, creator, category, views, length, date, mature flag, thumbnail and video link (HLS). Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown clip is a 404, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "clip",
+        "required": true,
+        "description": "A Kick clip id like clip_01HENP2EGF195T4FFNH472YEEK, or a kick.com/<channel>/clips/<id> link."
+      }
+    ]
+  },
+  {
+    "name": "kickClips",
+    "path": "/kick/clips",
+    "summary": "Kick Clips API",
+    "description": "A Kick channel's clips, 20 a page, by views or date over a day, week, month or all time, with title, creator, category, views, length, date, thumbnail and video link. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. next_cursor is null on the last page. An unknown channel is a 404, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "channel",
+        "required": true,
+        "description": "A Kick channel name like xqc, or a kick.com/<name> link."
+      },
+      {
+        "name": "sort",
+        "required": false,
+        "description": "Most viewed or newest first. Defaults to view."
+      },
+      {
+        "name": "time",
+        "required": false,
+        "description": "Clips from the last day, week, month, or all time. Defaults to all."
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The next_cursor from the previous page with the same sort, sent back unchanged (URL-encode it)."
+      }
+    ]
+  },
+  {
+    "name": "kickVideos",
+    "path": "/kick/videos",
+    "summary": "Kick Past Broadcasts API",
+    "description": "A Kick channel's past broadcasts with title, start time, length, views, peak viewers, language and categories. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Kick returns every saved broadcast in one answer; there is no paging. An unknown channel is a 404, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "channel",
+        "required": true,
+        "description": "A Kick channel name like xqc, or a kick.com/<name> link."
       }
     ]
   },
@@ -5435,7 +5986,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Pinterest pin link like https://www.pinterest.com/pin/<id>/."
+        "description": "A Pinterest pin link like https://www.pinterest.com/pin/<id>/, a pin.it link from the app, or the pin's number."
       }
     ]
   },
@@ -5521,6 +6072,44 @@ export const ENDPOINTS: readonly Endpoint[] = [
         "name": "page",
         "required": false,
         "description": "Which page of videos, from 1. Defaults to 1."
+      }
+    ]
+  },
+  {
+    "name": "rumbleComments",
+    "path": "/rumble/comments",
+    "summary": "Rumble Comments API",
+    "description": "The comments and replies Rumble shows on a video, with author, time, text, likes, reply count and the comment each reply answers. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One call returns every comment Rumble sends for the video (not always all of them); there is no paging. Some channels show comments only to signed-in visitors, so their videos cannot be read: the call fails with a 502 UPSTREAM_ERROR and is not charged. An unknown video is a 404, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Rumble video link like https://rumble.com/v<id>-<title>.html."
+      }
+    ]
+  },
+  {
+    "name": "rumbleSearch",
+    "path": "/rumble/search",
+    "summary": "Rumble Video Search API",
+    "description": "Rumble videos for a search, 50 a page, with title, channel, followers, length, views, likes, dislikes, comments, upload date, thumbnail and short and live flags. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. next_page is null on the last page.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 100 characters."
+      },
+      {
+        "name": "sort",
+        "required": false,
+        "description": "Most relevant, newest or most viewed first. Defaults to relevance."
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 40. Defaults to 1."
       }
     ]
   },
@@ -5712,6 +6301,73 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ]
   },
   {
+    "name": "shopifyCollections",
+    "path": "/shopify/collections",
+    "summary": "Shopify Store Collections API",
+    "description": "The collections of a Shopify store: title, handle, product count, last update and link, up to 250 a page. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A site without a public product feed (not a Shopify store, or a store that switched the feed off) is a 404 or a 502 UPSTREAM_ERROR, depending on what the site answers; a store that blocks us is a 502. None of them is charged. Fetched through US residential exits on our side; the store's own domain is the only site read.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "store",
+        "required": true,
+        "description": "A Shopify store's domain like allbirds.com (a link to it works too). IP addresses and ports are refused."
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 20. Defaults to 1."
+      }
+    ]
+  },
+  {
+    "name": "shopifyProduct",
+    "path": "/shopify/product",
+    "summary": "Shopify Product API",
+    "description": "One product of a Shopify store by its handle or link: price range, availability, images, options, variants and the description HTML. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send store and handle, or url. An unknown handle is a 404, which is not charged. A price is null when the store sends none. A site without a public product feed (not a Shopify store, or a store that switched the feed off) is a 404 or a 502 UPSTREAM_ERROR, depending on what the site answers; a store that blocks us is a 502. None of them is charged. Fetched through US residential exits on our side; the store's own domain is the only site read.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "store",
+        "required": false,
+        "description": "A Shopify store's domain like allbirds.com (a link to it works too). IP addresses and ports are refused."
+      },
+      {
+        "name": "handle",
+        "required": false,
+        "description": "The product handle, the part after /products/ in its link."
+      },
+      {
+        "name": "url",
+        "required": false,
+        "description": "Instead of store and handle: the product link, https://<store>/products/<handle>."
+      }
+    ]
+  },
+  {
+    "name": "shopifyProducts",
+    "path": "/shopify/products",
+    "summary": "Shopify Store Products API",
+    "description": "Products of a Shopify store from its public product feed: title, vendor, type, tags, price range, availability, dates, images, options and variants with SKU, price and compare-at price. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A price is null when the store sends none. A site without a public product feed (not a Shopify store, or a store that switched the feed off) is a 404 or a 502 UPSTREAM_ERROR, depending on what the site answers; a store that blocks us is a 502. None of them is charged. Fetched through US residential exits on our side; the store's own domain is the only site read.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "store",
+        "required": true,
+        "description": "A Shopify store's domain like allbirds.com (a link to it works too). IP addresses and ports are refused."
+      },
+      {
+        "name": "page",
+        "required": false,
+        "description": "Results page, 1 to 100. Defaults to 1."
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "description": "Products per page, 1 to 250. Defaults to 50."
+      }
+    ]
+  },
+  {
     "name": "shopifyStore",
     "path": "/shopify/store",
     "summary": "Shopify Store Details API",
@@ -5890,7 +6546,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify album link like https://open.spotify.com/album/<id>."
+        "description": "A Spotify album link like https://open.spotify.com/album/<id>. The id alone or spotify:album:<id> works too."
       }
     ]
   },
@@ -5904,7 +6560,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify artist link like https://open.spotify.com/artist/<id>."
+        "description": "A Spotify artist link like https://open.spotify.com/artist/<id>. The id alone or spotify:artist:<id> works too."
       }
     ]
   },
@@ -5918,7 +6574,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify show link like https://open.spotify.com/show/<id>."
+        "description": "A Spotify show link like https://open.spotify.com/show/<id>. The id alone or spotify:show:<id> works too."
       },
       {
         "name": "offset",
@@ -5937,7 +6593,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify playlist link like https://open.spotify.com/playlist/<id>."
+        "description": "A Spotify playlist link like https://open.spotify.com/playlist/<id>. The id alone or spotify:playlist:<id> works too."
       },
       {
         "name": "offset",
@@ -5956,7 +6612,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify show link like https://open.spotify.com/show/<id>."
+        "description": "A Spotify show link like https://open.spotify.com/show/<id>. The id alone or spotify:show:<id> works too."
       }
     ]
   },
@@ -5994,7 +6650,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify track link like https://open.spotify.com/track/<id>."
+        "description": "A Spotify track link like https://open.spotify.com/track/<id>. The id alone or spotify:track:<id> works too."
       }
     ]
   },
@@ -6030,7 +6686,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "telegramPosts",
     "path": "/telegram/posts",
     "summary": "Telegram Posts API",
-    "description": "A public channel's newest posts, 20 per page, with text, date, views, media and link preview. Views are the rounded figure Telegram shows (like \"2.49M\"), and views_text holds that text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
+    "description": "A public channel's newest posts, 20 per page, with text, date, views, media and link preview. Views are the rounded figure Telegram shows (like \"2.49M\"), and views_text holds that text. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A video has a thumbnail; its url is null when Telegram shows no file for it. A successful answer with nothing in it (for example an account with no posts) is still charged 10 credits.",
     "credits": 10,
     "params": [
       {
@@ -6363,6 +7019,35 @@ export const ENDPOINTS: readonly Endpoint[] = [
     ]
   },
   {
+    "name": "tiktokSearchVideos",
+    "path": "/tiktok/search/videos",
+    "summary": "TikTok Video Search API",
+    "description": "TikTok videos for a keyword, as TikTok's discover page shows them: id, link, description, time, hashtags, ad and AI-generated flags, views, likes, comments, shares and saves, author with followers, cover, length and music. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each keyword has about 80 to 90 videos in all; next_cursor is null on the last page. Only keywords with a TikTok discover page have videos. For a query without one, the closest of TikTok's search suggestions is used and named in matched_keyword; when none matches, videos is empty. Each page is one call, charged separately.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "query",
+        "required": true,
+        "description": "Search words, up to 100 characters."
+      },
+      {
+        "name": "country",
+        "required": false,
+        "description": "Two-letter code of the country to search in. Defaults to US."
+      },
+      {
+        "name": "limit",
+        "required": false,
+        "description": "Videos per page, 1 to 100. Defaults to 30."
+      },
+      {
+        "name": "cursor",
+        "required": false,
+        "description": "The next_cursor from the previous page."
+      }
+    ]
+  },
+  {
     "name": "tiktokTranscript",
     "path": "/tiktok/transcript",
     "summary": "TikTok Transcript API",
@@ -6387,6 +7072,58 @@ export const ENDPOINTS: readonly Endpoint[] = [
         "name": "username",
         "required": true,
         "description": "TikTok username. Type a username with or without the @, or paste a profile or video link. Short links from the app work too."
+      }
+    ]
+  },
+  {
+    "name": "truthSocialPost",
+    "path": "/truthsocial/post",
+    "summary": "Truth Social Post API",
+    "description": "One Truth Social post: text, time, author, replies, reposts, likes, media, link card and the post it reposts or quotes. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A deleted or unknown post is a 404, which is not charged. Fetched through US residential exits on our side. When Truth Social blocks every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "url",
+        "required": true,
+        "description": "A Truth Social post link like https://truthsocial.com/@<user>/<id>, or the post id."
+      }
+    ]
+  },
+  {
+    "name": "truthSocialPosts",
+    "path": "/truthsocial/posts",
+    "summary": "Truth Social Posts API",
+    "description": "A Truth Social account's posts, 20 a page, newest first, with text, time, replies, reposts, likes, media, link card, and the post it reposts or quotes, plus the profile. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately. A repost's text starts with RT; the original post is under reblog_of or quote_of. An unknown account is a 404, which is not charged. Fetched through US residential exits on our side. When Truth Social blocks every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "A Truth Social username like realDonaldTrump (a leading @ is fine), or a truthsocial.com profile link."
+      },
+      {
+        "name": "max_id",
+        "required": false,
+        "description": "The next_max_id from the previous page."
+      },
+      {
+        "name": "include_replies",
+        "required": false,
+        "description": "true to include the account's replies to others. Defaults to false."
+      }
+    ]
+  },
+  {
+    "name": "truthSocialProfile",
+    "path": "/truthsocial/profile",
+    "summary": "Truth Social Profile API",
+    "description": "A public Truth Social profile: name, bio, website, avatar, header, verified flag, followers, following, post count, join date and last post date. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). An unknown account is a 404, which is not charged. Fetched through US residential exits on our side. When Truth Social blocks every exit we try, the answer is a 502 UPSTREAM_ERROR, which is not charged.",
+    "credits": 10,
+    "params": [
+      {
+        "name": "username",
+        "required": true,
+        "description": "A Truth Social username like realDonaldTrump (a leading @ is fine), or a truthsocial.com profile link."
       }
     ]
   },
@@ -6455,7 +7192,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "twitterProfile",
     "path": "/twitter/profile",
     "summary": "X (Twitter) Profile API",
-    "description": "A public X account: name, bio, location, website, avatar, banner, follower, following, post, like and media counts, verified and private flags, join date and pinned post ids. No X account needed. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. An unknown or suspended account is a 404.",
+    "description": "A public X account: name, bio, location, website, avatar, banner, follower, following, post, like and media counts, verified and private flags, join date and pinned post ids. No X account needed. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send username or url. An unknown, suspended or age-restricted account is a 404.",
     "credits": 10,
     "params": [
       {
