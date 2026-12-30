@@ -11,14 +11,14 @@ export interface RequestOptions {
 export interface AirbnbListingParams {
   /** The Airbnb listing id: the number after /rooms/ in its link. */
   listing_id?: string;
-  /** Instead of listing_id: an Airbnb listing link (…/rooms/<id>, any Airbnb country site). */
+  /** Instead of listing_id: an Airbnb listing link (…/rooms/<id>, any Airbnb country site). Short links from the app work too, like https://www.airbnb.com/l/<code>. */
   url?: string;
 }
 
 export interface AirbnbReviewsParams {
   /** The Airbnb listing id: the number after /rooms/ in its link. */
   listing_id?: string;
-  /** Instead of listing_id: an Airbnb listing link (…/rooms/<id>, any Airbnb country site). */
+  /** Instead of listing_id: an Airbnb listing link (…/rooms/<id>, any Airbnb country site). Short links from the app work too, like https://www.airbnb.com/l/<code>. */
   url?: string;
   /** Results page, 1 to 100. Defaults to 1. */
   page?: string;
@@ -594,7 +594,7 @@ export interface GoogleMapsLeadsParams {
 export interface GoogleMapsPhotosParams {
   /** The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result). */
   data_id?: string;
-  /** A Google Maps place link that contains the place's data id (0x...:0x...). */
+  /** A link to one Google Maps place: a maps.app.goo.gl link from the app, or a long link that contains the place's data id (0x...:0x...). */
   url?: string;
   /** The next_page_token from the previous page's response. */
   next_page_token?: string;
@@ -607,7 +607,7 @@ export interface GoogleMapsPlaceParams {
   query?: string;
   /** The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result). */
   data_id?: string;
-  /** A Google Maps place link that contains the place's data id (0x...:0x...). */
+  /** A link to one Google Maps place: a maps.app.goo.gl link from the app, or a long link that contains the place's data id (0x...:0x...). */
   url?: string;
   /** Two-letter country code, for example us. Defaults to us. */
   country?: string;
@@ -618,7 +618,7 @@ export interface GoogleMapsPlaceParams {
 export interface GoogleMapsReviewsParams {
   /** The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps result). */
   data_id?: string;
-  /** A Google Maps place link that contains the place's data id (0x...:0x...). */
+  /** A link to one Google Maps place: a maps.app.goo.gl link from the app, or a long link that contains the place's data id (0x...:0x...). */
   url?: string;
   /** relevant, newest, highest or lowest. Defaults to relevant. */
   sort?: string;
@@ -1244,19 +1244,19 @@ export interface SimilarwebWebsiteParams {
 }
 
 export interface SnapchatProfileViewerParams {
-  /** Snapchat username or profile link. Enter a username, with or without the @, or paste a snapchat.com/@name or snapchat.com/add/name link. */
+  /** Snapchat username or profile link. Send a username, with or without the @, or a snapchat.com/@name or snapchat.com/add/name link. A short link from the app is opened too, as long as Snapchat still knows it. */
   username: string;
   /** The sections to return, as a comma list without spaces: story, highlights, spotlight. Left out, you get all three, with a title, cover and snapCount for each highlight. Name highlights to also get the snaps inside them (a big account can have over 1,000, about 300 KB). A section you do not name is an empty list. */
   include?: string;
 }
 
 export interface SnapchatSpotlightParams {
-  /** A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>. */
+  /** A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>. A short link from the app (https://t.snapchat.com/<code>) is opened too, as long as Snapchat still knows it. */
   url: string;
 }
 
 export interface SnapchatSpotlightCommentsParams {
-  /** A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>. */
+  /** A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>. A short link from the app (https://t.snapchat.com/<code>) is opened too, as long as Snapchat still knows it. */
   url: string;
 }
 
@@ -1268,48 +1268,48 @@ export interface SocialProfilesAgeGenderParams {
 }
 
 export interface SoundcloudArtistParams {
-  /** A SoundCloud profile link like https://soundcloud.com/<user>. */
+  /** A SoundCloud profile link like https://soundcloud.com/<user>. Short links from the app work too, like https://on.soundcloud.com/<code>. */
   url: string;
 }
 
 export interface SoundcloudTrackParams {
-  /** A SoundCloud track link like https://soundcloud.com/<user>/<track>. */
+  /** A SoundCloud track link like https://soundcloud.com/<user>/<track>. Short links from the app work too, like https://on.soundcloud.com/<code>. */
   url: string;
 }
 
 export interface SoundcloudTracksParams {
-  /** A SoundCloud profile link like https://soundcloud.com/<user>. */
+  /** A SoundCloud profile link like https://soundcloud.com/<user>. Short links from the app work too, like https://on.soundcloud.com/<code>. */
   url: string;
   /** The next_cursor from the previous page's response. */
   cursor?: string;
 }
 
 export interface SpotifyAlbumParams {
-  /** A Spotify album link like https://open.spotify.com/album/<id>. The id alone or spotify:album:<id> works too. */
+  /** A Spotify album link like https://open.spotify.com/album/<id>. The id alone or spotify:album:<id> works too. Short links from the app work too, like https://spotify.link/<code>. */
   url: string;
 }
 
 export interface SpotifyArtistParams {
-  /** A Spotify artist link like https://open.spotify.com/artist/<id>. The id alone or spotify:artist:<id> works too. */
+  /** A Spotify artist link like https://open.spotify.com/artist/<id>. The id alone or spotify:artist:<id> works too. Short links from the app work too, like https://spotify.link/<code>. */
   url: string;
 }
 
 export interface SpotifyEpisodesParams {
-  /** A Spotify show link like https://open.spotify.com/show/<id>. The id alone or spotify:show:<id> works too. */
+  /** A Spotify show link like https://open.spotify.com/show/<id>. The id alone or spotify:show:<id> works too. Short links from the app work too, like https://spotify.link/<code>. */
   url: string;
   /** How many items to skip, for the next page. Defaults to 0. */
   offset?: string;
 }
 
 export interface SpotifyPlaylistParams {
-  /** A Spotify playlist link like https://open.spotify.com/playlist/<id>. The id alone or spotify:playlist:<id> works too. */
+  /** A Spotify playlist link like https://open.spotify.com/playlist/<id>. The id alone or spotify:playlist:<id> works too. Short links from the app work too, like https://spotify.link/<code>. */
   url: string;
   /** How many items to skip, for the next page. Defaults to 0. */
   offset?: string;
 }
 
 export interface SpotifyPodcastParams {
-  /** A Spotify show link like https://open.spotify.com/show/<id>. The id alone or spotify:show:<id> works too. */
+  /** A Spotify show link like https://open.spotify.com/show/<id>. The id alone or spotify:show:<id> works too. Short links from the app work too, like https://spotify.link/<code>. */
   url: string;
 }
 
@@ -1323,7 +1323,7 @@ export interface SpotifySearchParams {
 }
 
 export interface SpotifyTrackParams {
-  /** A Spotify track link like https://open.spotify.com/track/<id>. The id alone or spotify:track:<id> works too. */
+  /** A Spotify track link like https://open.spotify.com/track/<id>. The id alone or spotify:track:<id> works too. Short links from the app work too, like https://spotify.link/<code>. */
   url: string;
 }
 
@@ -1506,7 +1506,7 @@ export interface TwitchChannelParams {
 }
 
 export interface TwitchClipParams {
-  /** A Twitch clip link: https://clips.twitch.tv/<slug> or https://www.twitch.tv/<channel>/clip/<slug>. */
+  /** A Twitch clip link: https://clips.twitch.tv/<slug>, https://www.twitch.tv/<channel>/clip/<slug> or https://m.twitch.tv/clip/<slug>. */
   url: string;
 }
 
@@ -3133,7 +3133,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": false,
-        "description": "Instead of listing_id: an Airbnb listing link (…/rooms/<id>, any Airbnb country site)."
+        "description": "Instead of listing_id: an Airbnb listing link (…/rooms/<id>, any Airbnb country site). Short links from the app work too, like https://www.airbnb.com/l/<code>."
       }
     ]
   },
@@ -3152,7 +3152,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": false,
-        "description": "Instead of listing_id: an Airbnb listing link (…/rooms/<id>, any Airbnb country site)."
+        "description": "Instead of listing_id: an Airbnb listing link (…/rooms/<id>, any Airbnb country site). Short links from the app work too, like https://www.airbnb.com/l/<code>."
       },
       {
         "name": "page",
@@ -4694,7 +4694,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": false,
-        "description": "A Google Maps place link that contains the place's data id (0x...:0x...)."
+        "description": "A link to one Google Maps place: a maps.app.goo.gl link from the app, or a long link that contains the place's data id (0x...:0x...)."
       },
       {
         "name": "next_page_token",
@@ -4728,7 +4728,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": false,
-        "description": "A Google Maps place link that contains the place's data id (0x...:0x...)."
+        "description": "A link to one Google Maps place: a maps.app.goo.gl link from the app, or a long link that contains the place's data id (0x...:0x...)."
       },
       {
         "name": "country",
@@ -4757,7 +4757,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": false,
-        "description": "A Google Maps place link that contains the place's data id (0x...:0x...)."
+        "description": "A link to one Google Maps place: a maps.app.goo.gl link from the app, or a long link that contains the place's data id (0x...:0x...)."
       },
       {
         "name": "sort",
@@ -6433,7 +6433,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "username",
         "required": true,
-        "description": "Snapchat username or profile link. Enter a username, with or without the @, or paste a snapchat.com/@name or snapchat.com/add/name link."
+        "description": "Snapchat username or profile link. Send a username, with or without the @, or a snapchat.com/@name or snapchat.com/add/name link. A short link from the app is opened too, as long as Snapchat still knows it."
       },
       {
         "name": "include",
@@ -6452,7 +6452,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>."
+        "description": "A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>. A short link from the app (https://t.snapchat.com/<code>) is opened too, as long as Snapchat still knows it."
       }
     ]
   },
@@ -6466,7 +6466,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>."
+        "description": "A Spotlight link like https://www.snapchat.com/spotlight/<id> or https://www.snapchat.com/@<creator>/spotlight/<id>. A short link from the app (https://t.snapchat.com/<code>) is opened too, as long as Snapchat still knows it."
       }
     ]
   },
@@ -6499,7 +6499,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A SoundCloud profile link like https://soundcloud.com/<user>."
+        "description": "A SoundCloud profile link like https://soundcloud.com/<user>. Short links from the app work too, like https://on.soundcloud.com/<code>."
       }
     ]
   },
@@ -6513,7 +6513,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A SoundCloud track link like https://soundcloud.com/<user>/<track>."
+        "description": "A SoundCloud track link like https://soundcloud.com/<user>/<track>. Short links from the app work too, like https://on.soundcloud.com/<code>."
       }
     ]
   },
@@ -6527,7 +6527,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A SoundCloud profile link like https://soundcloud.com/<user>."
+        "description": "A SoundCloud profile link like https://soundcloud.com/<user>. Short links from the app work too, like https://on.soundcloud.com/<code>."
       },
       {
         "name": "cursor",
@@ -6546,7 +6546,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify album link like https://open.spotify.com/album/<id>. The id alone or spotify:album:<id> works too."
+        "description": "A Spotify album link like https://open.spotify.com/album/<id>. The id alone or spotify:album:<id> works too. Short links from the app work too, like https://spotify.link/<code>."
       }
     ]
   },
@@ -6560,7 +6560,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify artist link like https://open.spotify.com/artist/<id>. The id alone or spotify:artist:<id> works too."
+        "description": "A Spotify artist link like https://open.spotify.com/artist/<id>. The id alone or spotify:artist:<id> works too. Short links from the app work too, like https://spotify.link/<code>."
       }
     ]
   },
@@ -6574,7 +6574,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify show link like https://open.spotify.com/show/<id>. The id alone or spotify:show:<id> works too."
+        "description": "A Spotify show link like https://open.spotify.com/show/<id>. The id alone or spotify:show:<id> works too. Short links from the app work too, like https://spotify.link/<code>."
       },
       {
         "name": "offset",
@@ -6593,7 +6593,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify playlist link like https://open.spotify.com/playlist/<id>. The id alone or spotify:playlist:<id> works too."
+        "description": "A Spotify playlist link like https://open.spotify.com/playlist/<id>. The id alone or spotify:playlist:<id> works too. Short links from the app work too, like https://spotify.link/<code>."
       },
       {
         "name": "offset",
@@ -6612,7 +6612,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify show link like https://open.spotify.com/show/<id>. The id alone or spotify:show:<id> works too."
+        "description": "A Spotify show link like https://open.spotify.com/show/<id>. The id alone or spotify:show:<id> works too. Short links from the app work too, like https://spotify.link/<code>."
       }
     ]
   },
@@ -6650,7 +6650,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Spotify track link like https://open.spotify.com/track/<id>. The id alone or spotify:track:<id> works too."
+        "description": "A Spotify track link like https://open.spotify.com/track/<id>. The id alone or spotify:track:<id> works too. Short links from the app work too, like https://spotify.link/<code>."
       }
     ]
   },
@@ -7151,7 +7151,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "url",
         "required": true,
-        "description": "A Twitch clip link: https://clips.twitch.tv/<slug> or https://www.twitch.tv/<channel>/clip/<slug>."
+        "description": "A Twitch clip link: https://clips.twitch.tv/<slug>, https://www.twitch.tv/<channel>/clip/<slug> or https://m.twitch.tv/clip/<slug>."
       }
     ]
   },
