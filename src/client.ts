@@ -53,14 +53,12 @@ function sleep(ms: number, signal?: AbortSignal): Promise<void> {
 /** Milliseconds to wait before retrying, or undefined to give up. Refusals (4xx other than 429) are final. */
 function retryDelay(error: ScrapingRabbitError, attempt: number): number | undefined {
   if (error.code === "NETWORK_ERROR") return backoff(attempt);
-  if (error.status === 429) {
-    if (error.retryAfter === undefined) return backoff(attempt);
-    // Retrying sooner than the server asked only earns another 429; past our cap, the caller decides.
-    return error.retryAfter * 1000 <= MAX_WAIT_MS ? error.retryAfter * 1000 : undefined;
-  }
   // A 504 means a slow route already used its full time at the gateway, so repeating it rarely helps.
-  if (error.status !== undefined && error.status >= 500 && error.status !== 504) return backoff(attempt);
-  return undefined;
+  const retryable = error.status === 429 || (error.status !== undefined && error.status >= 500 && error.status !== 504);
+  if (!retryable) return undefined;
+  if (error.retryAfter === undefined) return backoff(attempt);
+  // Retrying sooner than the server asked only earns another refusal; past our cap, the caller decides.
+  return error.retryAfter * 1000 <= MAX_WAIT_MS ? error.retryAfter * 1000 : undefined;
 }
 
 /**

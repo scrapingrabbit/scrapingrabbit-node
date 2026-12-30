@@ -196,6 +196,17 @@ test("a Retry-After longer than 30 s is handed to the caller instead of retrying
   assert.equal(requests.length, 1);
 });
 
+test("a busy API (503) is asked again after its Retry-After, not sooner, and a long one goes to the caller", async () => {
+  const busy = (seconds) => ({ status: 503, body: { success: false, code: "SERVICE_UNAVAILABLE", message: "busy" }, headers: { "retry-after": seconds } });
+  reset(busy("2"), { status: 200, body: { success: true, data: { ok: 1 } } });
+  const started = Date.now();
+  assert.deepEqual(await client().accountCredits(), { ok: 1 });
+  assert.ok(Date.now() - started >= 1_990, `waited ${Date.now() - started} ms`);
+  reset(busy("600"));
+  await assert.rejects(client().accountCredits(), { code: "SERVICE_UNAVAILABLE", status: 503, retryAfter: 600 });
+  assert.equal(requests.length, 1);
+});
+
 test("every endpoint has a method, and CommonJS require works", () => {
   // A floor, not an exact count: the scheduled release adds endpoints without a person editing this file.
   assert.ok(METHOD_NAMES.length >= 144, `only ${METHOD_NAMES.length} methods`);
