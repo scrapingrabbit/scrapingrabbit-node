@@ -361,7 +361,7 @@ export interface FacebookAdLibrarySearchParams {
   active_status?: string;
   /** All ads, or only political and issue ads. Defaults to all. */
   ad_type?: string;
-  /** Only ads with this kind of media. Defaults to all. */
+  /** Only ads with this kind of media. Meta can file a picture ad as meme; image_and_meme finds both. Defaults to all. */
   media_type?: string;
 }
 
@@ -965,7 +965,7 @@ export interface KwaiProfileParams {
 export interface LinkedinAdLibrarySearchParams {
   /** Words in the ad, up to 500 characters. */
   keyword?: string;
-  /** The advertiser's name, up to 500 characters. */
+  /** The advertiser's name as its LinkedIn page shows it, not the page's link. Up to 500 characters. */
   company?: string;
   /** Up to 20 comma-separated two-letter country codes where the ads ran, or ALL. */
   country?: string;
@@ -1862,7 +1862,7 @@ export interface YoutubeTagExtractorParams {
 export interface YoutubeTranscriptParams {
   /** YouTube video link. Works with watch, youtu.be, Shorts and embed links, or a bare video ID. */
   url: string;
-  /** Caption language code, such as de or pt-BR. /youtube/transcript/languages lists the codes a video has. A language the video does not have is a 404 that names the ones it has. Without this parameter you get the captions with the code en or, when there are none, other captions the video has. */
+  /** Caption language code, such as de or pt-BR. /youtube/transcript/languages lists the codes a video has. A language the video does not have is a 404 that names the ones it has. Without this parameter you get the captions with the code en or, when there are none, other captions the video has; language in the answer says which. */
   language?: string;
   /** segments (timed lines) or text (the text only). Defaults to segments. */
   format?: string;
@@ -2136,7 +2136,7 @@ export abstract class Methods {
     return this.request<T>("/facebook/marketplace/item", params, options);
   }
 
-  /** Facebook Marketplace listings for a search in a city: title, price, location, photo, listing time and sold or pending status, about 15 a call. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only the first page Facebook shows logged-out visitors (about 15 listings); there is no next page. An unknown city is a 404. Fetched through residential proxies on our side. */
+  /** Facebook Marketplace listings for a search in a city: title, price, location, photo, listing time and sold or pending status, 11 to 24 a call. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only the first page Facebook shows logged-out visitors (11 to 24 listings); there is no next page. seller is null when Facebook leaves it out, which can be the case for a whole page. An unknown city is a 404. Fetched through residential proxies on our side. */
   facebookMarketplaceSearch<T = any>(params: FacebookMarketplaceSearchParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/facebook/marketplace/search", params, options);
   }
@@ -2296,12 +2296,12 @@ export abstract class Methods {
     return this.request<T>("/google/scholar/author", params, options);
   }
 
-  /** Organic Google results for a query, 10 a page, with title, link, real address (when Google opens the link), domain, displayed link, source, snippet and date, plus People Also Ask questions. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). resolved_url is the page's real address, or null when Google did not open its link within 2 seconds. Expect it on about a third of the results: Google opens only some links of each page, from almost none to nearly all. link is always Google's own /goto link and opens the page in a browser, so use resolved_url when it is there and link when it is not. /google/goto can resolve a link later, one per call; Google slows down many in a row. The srsltid tracking parameter Google adds to shop links is removed from resolved_url. domain comes from the real address when that is known, else from the results page. It is null when Google shows only a name that several addresses share, like Quora or LinkedIn (source then has the name). Read through a paid unblocker, so a call can take about 20 seconds. Each page is one call, charged separately. */
+  /** Organic Google results for a query, 10 a page, with title, link, real address (when Google opens the link), domain, displayed link, source, snippet and date, plus People Also Ask questions. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). resolved_url is the page's real address, or null when Google did not open its link within 2 seconds. Expect it on about a third of the results: Google opens only some links of each page, from almost none to nearly all. link is always Google's own /goto link and opens the page in a browser, so use resolved_url when it is there and link when it is not. /google/goto can resolve a link later, one per call; Google slows down many in a row. The srsltid tracking parameter Google adds to shop links is removed from resolved_url. If you need the real address of every result more than Google's own order, use /search/yahoo. domain comes from the real address when that is known, else from the results page. It is null when Google shows only a name that several addresses share, like Quora or LinkedIn (source then has the name). Read through a paid unblocker, so a call can take about 20 seconds. Each page is one call, charged separately. */
   googleSearch<T = any>(params: GoogleSearchParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/google/search", params, options);
   }
 
-  /** Google's organic web results only, from its lighter results page: position, title, link, resolved_url (the real address, when Google opens the link), domain (null when Google shows only the site's name), source (that name) and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). resolved_url is the page's real address, or null when Google did not open its link within 2 seconds. Expect it on about a third of the results: Google opens only some links of each page, from almost none to nearly all. link is always Google's own /goto link and opens the page in a browser, so use resolved_url when it is there and link when it is not. /google/goto can resolve a link later, one per call; Google slows down many in a row. The srsltid tracking parameter Google adds to shop links is removed from resolved_url. domain comes from the real address when that is known, else from the results page. It is null when Google shows only a name that several addresses share, like Quora or LinkedIn (source then has the name). Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds. */
+  /** Google's organic web results only, from its lighter results page: position, title, link, resolved_url (the real address, when Google opens the link), domain (null when Google shows only the site's name), source (that name) and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). resolved_url is the page's real address, or null when Google did not open its link within 2 seconds. Expect it on about a third of the results: Google opens only some links of each page, from almost none to nearly all. link is always Google's own /goto link and opens the page in a browser, so use resolved_url when it is there and link when it is not. /google/goto can resolve a link later, one per call; Google slows down many in a row. The srsltid tracking parameter Google adds to shop links is removed from resolved_url. If you need the real address of every result more than Google's own order, use /search/yahoo. domain comes from the real address when that is known, else from the results page. It is null when Google shows only a name that several addresses share, like Quora or LinkedIn (source then has the name). Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds. */
   googleSearchLight<T = any>(params: GoogleSearchLightParams, options?: RequestOptions): Promise<T> {
     return this.request<T>("/google/search/light", params, options);
   }
@@ -2446,7 +2446,7 @@ export abstract class Methods {
     return this.request<T>("/kwai/profile", params, options);
   }
 
-  /** Ads from LinkedIn's Ad Library for a keyword or advertiser, 24 a page, with advertiser, format, text, headline and images. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send keyword, company or both. Each page is one call, charged separately. */
+  /** Ads from LinkedIn's Ad Library for a keyword or advertiser, 24 a page, with advertiser, format, text, headline and images. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send keyword, company or both. LinkedIn's search cuts body at about 120 characters. The ad's page at url has the whole text. A company's list also holds posts by other people and pages that the company pays to promote. advertiser is the name the ad runs under. Each page is one call, charged separately. */
   linkedinAdLibrarySearch<T = any>(params: LinkedinAdLibrarySearchParams = {}, options?: RequestOptions): Promise<T> {
     return this.request<T>("/linkedin/ad-library/search", params, options);
   }
@@ -4077,7 +4077,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "media_type",
         "required": false,
-        "description": "Only ads with this kind of media. Defaults to all."
+        "description": "Only ads with this kind of media. Meta can file a picture ad as meme; image_and_meme finds both. Defaults to all."
       }
     ]
   },
@@ -4099,7 +4099,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "facebookMarketplaceSearch",
     "path": "/facebook/marketplace/search",
     "summary": "Facebook Marketplace Search API",
-    "description": "Facebook Marketplace listings for a search in a city: title, price, location, photo, listing time and sold or pending status, about 15 a call. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only the first page Facebook shows logged-out visitors (about 15 listings); there is no next page. An unknown city is a 404. Fetched through residential proxies on our side.",
+    "description": "Facebook Marketplace listings for a search in a city: title, price, location, photo, listing time and sold or pending status, 11 to 24 a call. Costs 10 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only the first page Facebook shows logged-out visitors (11 to 24 listings); there is no next page. seller is null when Facebook leaves it out, which can be the case for a whole page. An unknown city is a 404. Fetched through residential proxies on our side.",
     "credits": 10,
     "params": [
       {
@@ -5077,7 +5077,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "googleSearch",
     "path": "/google/search",
     "summary": "Google Search API",
-    "description": "Organic Google results for a query, 10 a page, with title, link, real address (when Google opens the link), domain, displayed link, source, snippet and date, plus People Also Ask questions. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). resolved_url is the page's real address, or null when Google did not open its link within 2 seconds. Expect it on about a third of the results: Google opens only some links of each page, from almost none to nearly all. link is always Google's own /goto link and opens the page in a browser, so use resolved_url when it is there and link when it is not. /google/goto can resolve a link later, one per call; Google slows down many in a row. The srsltid tracking parameter Google adds to shop links is removed from resolved_url. domain comes from the real address when that is known, else from the results page. It is null when Google shows only a name that several addresses share, like Quora or LinkedIn (source then has the name). Read through a paid unblocker, so a call can take about 20 seconds. Each page is one call, charged separately.",
+    "description": "Organic Google results for a query, 10 a page, with title, link, real address (when Google opens the link), domain, displayed link, source, snippet and date, plus People Also Ask questions. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). resolved_url is the page's real address, or null when Google did not open its link within 2 seconds. Expect it on about a third of the results: Google opens only some links of each page, from almost none to nearly all. link is always Google's own /goto link and opens the page in a browser, so use resolved_url when it is there and link when it is not. /google/goto can resolve a link later, one per call; Google slows down many in a row. The srsltid tracking parameter Google adds to shop links is removed from resolved_url. If you need the real address of every result more than Google's own order, use /search/yahoo. domain comes from the real address when that is known, else from the results page. It is null when Google shows only a name that several addresses share, like Quora or LinkedIn (source then has the name). Read through a paid unblocker, so a call can take about 20 seconds. Each page is one call, charged separately.",
     "credits": 25,
     "params": [
       {
@@ -5106,7 +5106,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "googleSearchLight",
     "path": "/google/search/light",
     "summary": "Google Search Light API",
-    "description": "Google's organic web results only, from its lighter results page: position, title, link, resolved_url (the real address, when Google opens the link), domain (null when Google shows only the site's name), source (that name) and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). resolved_url is the page's real address, or null when Google did not open its link within 2 seconds. Expect it on about a third of the results: Google opens only some links of each page, from almost none to nearly all. link is always Google's own /goto link and opens the page in a browser, so use resolved_url when it is there and link when it is not. /google/goto can resolve a link later, one per call; Google slows down many in a row. The srsltid tracking parameter Google adds to shop links is removed from resolved_url. domain comes from the real address when that is known, else from the results page. It is null when Google shows only a name that several addresses share, like Quora or LinkedIn (source then has the name). Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds.",
+    "description": "Google's organic web results only, from its lighter results page: position, title, link, resolved_url (the real address, when Google opens the link), domain (null when Google shows only the site's name), source (that name) and snippet. No ads, answer boxes or related searches. Costs 25 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). resolved_url is the page's real address, or null when Google did not open its link within 2 seconds. Expect it on about a third of the results: Google opens only some links of each page, from almost none to nearly all. link is always Google's own /goto link and opens the page in a browser, so use resolved_url when it is there and link when it is not. /google/goto can resolve a link later, one per call; Google slows down many in a row. The srsltid tracking parameter Google adds to shop links is removed from resolved_url. If you need the real address of every result more than Google's own order, use /search/yahoo. domain comes from the real address when that is known, else from the results page. It is null when Google shows only a name that several addresses share, like Quora or LinkedIn (source then has the name). Each page is one call, charged separately. Read through a paid unblocker, so a call can take about 20 seconds.",
     "credits": 25,
     "params": [
       {
@@ -5672,7 +5672,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
     "name": "linkedinAdLibrarySearch",
     "path": "/linkedin/ad-library/search",
     "summary": "LinkedIn Ad Library Search API",
-    "description": "Ads from LinkedIn's Ad Library for a keyword or advertiser, 24 a page, with advertiser, format, text, headline and images. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send keyword, company or both. Each page is one call, charged separately.",
+    "description": "Ads from LinkedIn's Ad Library for a keyword or advertiser, 24 a page, with advertiser, format, text, headline and images. Costs 10 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send keyword, company or both. LinkedIn's search cuts body at about 120 characters. The ad's page at url has the whole text. A company's list also holds posts by other people and pages that the company pays to promote. advertiser is the name the ad runs under. Each page is one call, charged separately.",
     "credits": 10,
     "params": [
       {
@@ -5683,7 +5683,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "company",
         "required": false,
-        "description": "The advertiser's name, up to 500 characters."
+        "description": "The advertiser's name as its LinkedIn page shows it, not the page's link. Up to 500 characters."
       },
       {
         "name": "country",
@@ -8118,7 +8118,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "language",
         "required": false,
-        "description": "Caption language code, such as de or pt-BR. /youtube/transcript/languages lists the codes a video has. A language the video does not have is a 404 that names the ones it has. Without this parameter you get the captions with the code en or, when there are none, other captions the video has."
+        "description": "Caption language code, such as de or pt-BR. /youtube/transcript/languages lists the codes a video has. A language the video does not have is a 404 that names the ones it has. Without this parameter you get the captions with the code en or, when there are none, other captions the video has; language in the answer says which."
       },
       {
         "name": "format",
