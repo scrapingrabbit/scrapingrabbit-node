@@ -1,7 +1,7 @@
 {
   "name": "scrapingrabbit",
   "version": "0.9.2",
-  "description": "Node.js and TypeScript client for the ScrapingRabbit web data API: YouTube transcripts and comments, TikTok, Instagram, X, Amazon, Google and SEO data. Typed, zero dependencies.",
+  "description": "Web scraping API client for Node.js and TypeScript: YouTube transcripts and comments, TikTok, Instagram, LinkedIn, X, Amazon, Google search (SERP), Google Maps and SEO data as JSON. Typed, zero dependencies.",
   "type": "module",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
@@ -45,9 +45,17 @@
     "twitter",
     "amazon",
     "seo",
-    "typescript"
+    "typescript",
+    "scraper",
+    "scraping-api",
+    "serp-api",
+    "google-maps",
+    "google-maps-scraper",
+    "linkedin",
+    "facebook-ad-library",
+    "youtube"
   ],
-  "homepage": "https://scrapingrabbit.com/docs",
+  "homepage": "https://scrapingrabbit.com/integrations/nodejs",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/scrapingrabbit/scrapingrabbit-node.git"
