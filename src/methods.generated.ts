@@ -711,7 +711,7 @@ export interface GoogleNewsSearchParams {
 export interface GooglePatentDetailsParams {
   /** The patent number, like US10000000B2 (a patent/US10000000B2/en id from a search works too). */
   patent_id: string;
-  /** Two-letter language code. Defaults to en. */
+  /** Two-letter language code. Defaults to en. Google has the abstract, claims and description in English and in the languages the patent was published in. With another language these fields can be empty. */
   language?: string;
 }
 
@@ -5218,7 +5218,7 @@ export const ENDPOINTS: readonly Endpoint[] = [
       {
         "name": "language",
         "required": false,
-        "description": "Two-letter language code. Defaults to en."
+        "description": "Two-letter language code. Defaults to en. Google has the abstract, claims and description in English and in the languages the patent was published in. With another language these fields can be empty."
       }
     ]
   },
